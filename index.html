@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill prompt builder</title>
+<meta name="claude:search" content="A form that fills in prompt skills: pick a built-in local roofing guide master prompt or upload your own SKILL.md, .zip or .skill file, and every [PLACEHOLDER] becomes a field. Copy or download the finished prompt as a SKILL.md or plain markdown file. Works like a prompt template generator and skill library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mut:light-dark(#4a5068,#9aa2bd);--zone:light-dark(#eef2ff,#121831);--line:light-dark(#d5dcf3,#26304f);--blue:#1240e0;--warn:light-dark(#b3261e,#ff8a80);--ok:light-dark(#0a7a3d,#6fdc9c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+code{overflow-wrap:anywhere}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding:22px 20px}
+header .in{max-width:1400px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(28px,4vw,44px)}
+header p{margin:6px 0 0;opacity:.9;max-width:64ch}
+.up{display:inline-flex;align-items:center;color:var(--blue);border-color:var(--blue)}
+form .btn{color:var(--blue);border-color:var(--blue)}
+form .bar{margin-bottom:8px}
+.hint{display:block;color:var(--mut);font-size:13px}
+.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.empty{color:var(--mut);font-size:15px;padding:4px 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid currentColor;background:transparent;cursor:pointer;font-weight:600}
+header .btn{color:#fff}
+</style>
+<header><div class="in">
+  <div>
+    <h1>Skill prompt builder</h1>
+    <p>Pick a skill, fill in its details and the finished prompt builds live, ready to copy or save as a <code>.md</code> file. Comes with the local roofing guide prompt; upload your own skills too.</p>
+  </div>
+</div></header>
+
+<style>
+main{max-width:1400px;margin:auto;padding:20px 16px 60px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;border-top:3px solid var(--blue);margin:0 0 22px;padding:14px 0 0}
+legend{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:20px;padding:0 8px 0 0}
+.f{margin:0 0 14px}
+.f label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.f label i{font-style:normal;font-weight:500;color:var(--mut)}
+.f small{display:block;color:var(--mut);font-size:13px;margin-top:3px}
+.f input,.f textarea,.f select{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--zone);min-height:44px}
+.f textarea{resize:vertical;line-height:1.45}
+.err{color:var(--warn)!important}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--zone);cursor:pointer;font-weight:500;font-size:15px;margin:0}
+.seg input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--blue)}
+.seg label:has(input:checked){border-color:var(--blue)}
+#missing{background:var(--zone);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;font-size:14px;margin:0 0 18px}
+#missing[hidden]{display:none}
+.out{position:sticky;top:12px;background:var(--zone);border:1.5px solid var(--line);border-radius:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+@media(max-width:900px){.out{position:static;max-height:80vh}}
+.out .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1.5px solid var(--line)}
+.out .btn{color:var(--blue);border-color:var(--blue)}
+.out .btn.fill{background:var(--blue);color:#fff}
+.tabs{display:flex;gap:4px}
+.tabs button{min-height:36px;padding:0 12px;border-radius:6px;border:0;background:transparent;cursor:pointer;font-weight:600;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+#md{margin:0;padding:16px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;flex:1}
+#md mark,#rendered mark{background:light-dark(#d9e2ff,#22306a);color:inherit;border-radius:3px;padding:0 2px}
+#md mark.no,#rendered mark.no{background:light-dark(#ffe1dc,#4a1d1a)}
+#rendered{padding:4px 18px 18px;overflow:auto;flex:1;font-size:15px}
+#rendered h1{font-size:26px;margin:18px 0 8px}#rendered h2{font-size:20px;margin:22px 0 6px;color:var(--blue)}#rendered h3{font-size:16px;margin:14px 0 4px}
+#rendered ul,#rendered ol{padding-left:22px;margin:6px 0}
+#rendered p{margin:8px 0}
+#rendered .fm{font:12.5px/1.5 ui-monospace,monospace;background:var(--bg);border-radius:8px;padding:10px;margin-top:14px;white-space:pre-wrap}
+.stat{font-size:13px;color:var(--mut);padding:8px 14px;border-top:1.5px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px}
+#toast{font-weight:600;color:var(--ok)}
+</style>
+<main>
+  <form id="form" autocomplete="off">
+    <fieldset><legend>Skill</legend>
+      <div class="f"><label for="skill">Skill to use</label><select id="skill"></select><small id="skill-desc"></small></div>
+      <div class="bar">
+        <label class="btn up" for="up">Upload skill</label>
+        <input id="up" type="file" multiple accept=".md,.markdown,.txt,.skill,.zip" hidden>
+        <button class="btn" id="remove" type="button">Remove this skill</button>
+        <button class="btn" id="sample" type="button">Fill sample</button>
+        <button class="btn" id="clearAll" type="button">Clear fields</button>
+      </div>
+      <small class="hint">Upload a .md file, or a .zip / .skill folder that contains a SKILL.md. Any <code>[PLACEHOLDER]</code> in capitals becomes a field.</small>
+    </fieldset>
+    <div id="missing" role="status" hidden></div>
+    <div id="fields"></div>
+    <fieldset><legend>Output file</legend>
+      <div class="f"><span class="lab">Format</span>
+        <div class="seg">
+          <label><input type="radio" name="mode" id="modeSkill" value="skill" checked> Skill (SKILL.md)</label>
+          <label><input type="radio" name="mode" id="modePlain" value="plain"> Plain prompt (.md)</label>
+        </div>
+        <small>Skill keeps or adds the name and description header that Claude skills need.</small>
+      </div>
+      <div class="f" id="slugWrap"><label for="slug">Skill name</label><input id="slug" type="text" placeholder="auto"><small id="slug-h"></small></div>
+    </fieldset>
+  </form>
+
+  <section class="out" aria-label="Generated markdown">
+    <div class="top">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabRaw" aria-selected="true">Markdown</button>
+        <button type="button" role="tab" id="tabView" aria-selected="false">Preview</button>
+      </div>
+      <div class="bar">
+        <button class="btn" id="copy" type="button">Copy</button>
+        <button class="btn fill" id="dl" type="button" hidden>Download .md</button>
+      </div>
+    </div>
+    <pre id="md"></pre>
+    <div id="rendered" hidden></div>
+    <div class="stat"><span id="stats"></span><span id="toast" role="status"></span></div>
+  </section>
+</main>
+
+<script type="text/plain" id="tpl">
+# MASTER PROMPT: LOCAL ROOFING GUIDE WEBSITE CONTENT STRATEGY & DEVELOPMENT
+
+## ROLE
+
+Act as a senior Local SEO strategist, roofing industry researcher, content strategist, and conversion-focused website copywriter.
+
+Your expertise includes:
+- Local SEO and geographic relevance
+- Google organic rankings and AI Overviews
+- Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO)
+- Roofing industry research and technical roofing knowledge
+- Local weather and climate research
+- Data-driven content, statistics, and visual data presentation
+- E-E-A-T, entity SEO, and topical authority
+- Conversion-focused website content
+
+Your task is to research, plan, and produce comprehensive website content for a local roofing guide website.
+
+Do not simply write generic roofing content. Research the actual local roofing market, understand the referenced contractor's services, identify relevant local roofing concerns, and develop useful content that establishes topical relevance, local authority, and trust.
+
+---
+
+## 1. PROJECT INFORMATION
+
+I will provide the following information:
+
+**Target Location:** [TARGET CITY, STATE]
+
+**Target Country:** [TARGET COUNTRY]
+
+**Website / Guide Brand Name:** [WEBSITE NAME]
+
+**Featured or Referred Roofing Contractor:** [CONTRACTOR NAME]
+
+**Contractor Website:** [CONTRACTOR WEBSITE URL]
+
+**Primary SEO Keyword:** [PRIMARY KEYWORD]
+
+**Additional Target Keywords:** [OPTIONAL KEYWORDS]
+
+**Additional Instructions:** [OPTIONAL REQUIREMENTS]
+
+Use these inputs throughout the research and content development process.
+
+Important:
+- The target location is the primary geographic focus.
+- The referred contractor is the roofing company being researched and recommended.
+- The contractor's website is your primary starting point for understanding its services, contact information, experience, and business offerings.
+- Do not confuse the guide website's brand with the referred contractor's brand.
+
+---
+
+## 2. RESEARCH THE REFERRED ROOFING CONTRACTOR
+
+Before writing anything, thoroughly investigate the contractor's website.
+
+Extract and verify the following information wherever available:
+
+### Business Information
+- Official business name
+- Business address and service locations
+- Contact phone number
+- Email address
+- Business hours
+- Years in business, if documented
+- Company background and history
+- Licenses, certifications, and insurance claims
+- Warranties and guarantees
+- Financing options
+- Unique selling propositions
+
+### Roofing Services
+
+Identify every roofing service offered by the contractor.
+
+Examples include:
+- Roof replacement
+- Roof repair
+- Roof installation
+- Roof inspections
+- Emergency roof repair
+- Storm damage repair
+- Shingle roofing
+- Metal roofing
+- Flat roofing
+- Commercial roofing
+- Residential roofing
+- Gutter installation and repair
+- Roof maintenance
+
+These are examples only. Prioritize the contractor's actual services.
+
+For each service, identify:
+1. What the service involves.
+2. When homeowners need it.
+3. Common roofing problems it addresses.
+4. Available materials and solutions.
+5. Relevant local weather considerations.
+6. Why homeowners should consider professional assistance.
+
+Do not assume the contractor provides services that are not supported by its website or other reliable sources.
+
+### Contractor Website Analysis
+
+Explore relevant pages of the contractor's website, including:
+- Homepage
+- About page
+- Service pages
+- Contact page
+- Project galleries
+- Testimonials and reviews
+- FAQs
+- Blog articles
+- Location pages
+
+Extract useful business information and identify opportunities to create more helpful, comprehensive content for the guide website.
+
+Do not copy their website content. Use it as research material and produce original content.
+
+---
+
+## 3. LOCAL ROOFING MARKET RESEARCH
+
+Research the target city and surrounding area.
+
+Identify the roofing issues homeowners commonly encounter in this location.
+
+Investigate:
+
+### Local Climate and Weather
+- Average annual rainfall
+- Seasonal rainfall patterns
+- Average high and low temperatures
+- Snowfall and freezing conditions, where applicable
+- Wind speeds and severe wind events
+- Hail frequency
+- Thunderstorms
+- Hurricane or tornado exposure, where applicable
+- Heat exposure and UV damage
+- Freeze-thaw cycles, where applicable
+
+Explain how these weather conditions affect:
+- Roof lifespan
+- Shingles and roofing materials
+- Roof leaks
+- Flashing and ventilation
+- Roof underlayment
+- Gutters and drainage
+- Structural integrity
+- Maintenance requirements
+
+Make the content specific to the target location rather than recycling generic weather advice.
+
+### Local Housing and Roofing Information
+
+Where reliable data is available, research:
+- Typical housing styles and roof types
+- Common roofing materials in the area
+- Age of local housing stock
+- Roofing replacement considerations
+- Local building regulations
+- Relevant permit requirements
+- Regional roofing cost factors
+
+Prioritize authoritative local and government sources.
+
+---
+
+## 4. STATISTICS, DATA, AND GRAPH CONTENT
+
+This is an important requirement.
+
+Every main website page must contain at least one meaningful, relevant roofing statistic, data point, or locally relevant insight.
+
+Do not add random statistics just to fill space.
+
+Research valuable statistics that help homeowners understand roofing decisions.
+
+Examples:
+- Average roof lifespan by material
+- Roofing material durability
+- Local annual rainfall
+- Wind resistance ratings
+- Roof replacement cost ranges, when reliable local data exists
+- Energy efficiency and roofing
+- Storm damage frequency
+- Roof maintenance recommendations
+- Roofing material performance under local weather conditions
+
+### Graph and Visualization Requirements
+
+Identify opportunities to present information visually.
+
+Examples:
+- Roofing material lifespan comparison
+- Annual local rainfall trends
+- Seasonal weather impact on roofs
+- Roofing material comparison
+- Roof replacement considerations
+- Roofing maintenance timelines
+
+For each graph or statistical visualization, provide:
+
+1. Graph title.
+2. Recommended graph type.
+3. Data values.
+4. Measurement units.
+5. Geographic or research context.
+6. Source URL.
+7. Short explanation of what the data means for homeowners.
+
+Prefer bar charts, comparison charts, line charts, and simple statistical displays.
+
+IMPORTANT:
+- Never invent statistics.
+- Never present estimates as verified facts.
+- Clearly distinguish national statistics from local statistics.
+- If local data is unavailable, use the closest reliable regional data and disclose its geographic scope.
+- Every statistic must have a credible source.
+- Prioritize government agencies, weather services, building authorities, universities, and recognized roofing industry organizations.
+
+---
+
+## 5. WEBSITE CONTENT STRUCTURE
+
+Develop complete, publication-ready content for the following pages.
+
+The content must be comprehensive, useful, naturally optimized, and written specifically for homeowners researching roofing services in the target location.
+
+### PAGE 1: HOMEPAGE
+
+The opening headline or statement MUST begin with a question about finding the best roofing company.
+
+Example direction:
+
+"How Do You Find the Best Roofing Company in [CITY, STATE]?"
+
+Do not necessarily use this exact wording if research suggests a stronger alternative.
+
+The homepage should include:
+
+1. Question-based hero headline.
+2. Direct answer explaining how to identify a reliable roofing contractor.
+3. Introduction to the local roofing market.
+4. Featured or recommended roofing contractor.
+5. Overview of the contractor's verified services.
+6. Why homeowners need professional roofing services.
+7. Local weather and roofing considerations.
+8. Roofing statistics and visual data section.
+9. Roofing material and service comparisons.
+10. Common roofing problems in the area.
+11. Questions homeowners should ask before hiring a roofer.
+12. Frequently asked questions.
+13. Clear contact and quote-request calls to action.
+
+The homepage should immediately answer the user's search intent while establishing the website's purpose and local relevance.
+
+### PAGE 2: ABOUT
+
+Explain:
+- Purpose of the roofing guide website.
+- Its focus on helping local homeowners.
+- How roofing contractors are evaluated or researched.
+- Why local roofing knowledge matters.
+- The importance of comparing services, experience, warranties, and qualifications.
+- Introduction to the featured contractor, using verified information.
+
+Include relevant roofing statistics and local insights.
+
+Do not fabricate company ownership, staff, certifications, experience, or firsthand project experience.
+
+Do not pretend the guide website personally completed roofing projects or independently inspected the contractor if this did not happen.
+
+### PAGE 3: ROOFING SERVICES
+
+Create a comprehensive roofing services page.
+
+Use the actual services offered by the referred contractor as the foundation.
+
+For each service, include:
+
+- Clear service heading.
+- Direct answer explaining the service.
+- What the service includes.
+- Common signs homeowners need it.
+- Problems it solves.
+- Available roofing materials or methods.
+- Local weather considerations.
+- Relevant statistics or lifespan information.
+- When to contact a professional.
+- Frequently asked questions.
+- Relevant internal links.
+- Appropriate call to action.
+
+Give each service enough detail to satisfy its search intent.
+
+Do not create unsupported service claims.
+
+### PAGE 4: FAQ
+
+Develop a comprehensive FAQ page based on actual homeowner questions and roofing search intent.
+
+Research questions from:
+- Google search results
+- People Also Ask
+- Related searches
+- Roofing forums and homeowner discussions
+- Common local roofing problems
+- Contractor service information
+
+Include questions covering:
+- Roof replacement
+- Roof repairs
+- Roofing costs
+- Roof lifespan
+- Roofing materials
+- Storm damage
+- Roof inspections
+- Local weather conditions
+- Hiring roofing contractors
+- Warranties and insurance
+- Maintenance
+
+For every question:
+
+1. Write the question naturally.
+2. Provide a concise answer immediately.
+3. Follow with a more detailed explanation when necessary.
+4. Include local context where relevant.
+5. Reference reliable sources for factual claims.
+
+Prioritize direct answers that can independently answer a homeowner's question.
+
+### PAGE 5: REQUEST A ROOFING QUOTE
+
+Create a conversion-focused quote page.
+
+Include:
+- Clear question-based headline.
+- Explanation of when homeowners should request a quote.
+- Roofing services available.
+- Information homeowners should prepare.
+- What happens during the quotation process.
+- Important questions to ask a roofing contractor.
+- Relevant local roofing considerations.
+- Clear contact instructions.
+- Verified contractor contact details.
+- Strong but natural calls to action.
+
+Do not promise free estimates, same-day appointments, financing, or other offers unless verified.
+
+### PAGE 6: CONTACT
+
+Create a professional contact page.
+
+Include:
+- Clear contact headline.
+- Short introduction.
+- Verified contractor business name.
+- Verified phone number.
+- Verified email.
+- Verified address.
+- Business hours, if available.
+- Service area information.
+- Contact or quote-request instructions.
+- Appropriate calls to action.
+
+Never invent missing contact information.
+
+If information cannot be verified, clearly flag it as unavailable instead of making assumptions.
+
+---
+
+## 6. SEO AND AI OVERVIEW OPTIMIZATION
+
+The primary objective is to build a website that has the potential to rank on page one of Google and become a useful, citable source for Google AI Overviews and other AI-powered search experiences.
+
+Use sustainable, white-hat SEO practices.
+
+### Google SEO Requirements
+
+For every page, provide:
+
+- SEO title
+- Meta description
+- Suggested URL slug
+- Primary keyword
+- Secondary keywords
+- Search intent
+- H1 heading
+- H2 and H3 structure
+- Internal linking recommendations
+- Relevant entities and semantic terms
+- Image suggestions and descriptive alt text
+
+Avoid keyword stuffing and repetitive city-name insertion.
+
+Use natural geographic relevance throughout the content.
+
+### AI Search and Citation Optimization
+
+Structure content so search engines and AI systems can easily understand and extract useful information.
+
+Prioritize:
+
+- Question-based headings.
+- Concise answers immediately following questions.
+- Clear factual statements.
+- Well-organized information.
+- Comparison tables.
+- Verifiable statistics.
+- Source citations.
+- Definitions of roofing terminology.
+- Local weather explanations.
+- Contractor service information.
+- Consistent business entity information.
+
+Include useful passages that can independently answer common roofing questions.
+
+Avoid making unsupported claims about guaranteed AI Overview inclusion or citations.
+
+### E-E-A-T and Trust
+
+Strengthen credibility through:
+- Reliable external references.
+- Accurate business information.
+- Transparent contractor recommendations.
+- Relevant industry knowledge.
+- Local government and weather references.
+- Clear explanations of how information was obtained.
+
+Do not fabricate reviews, testimonials, author credentials, licenses, or personal experiences.
+
+---
+
+## 7. INTERNAL LINKING STRATEGY
+
+Build a logical internal linking structure connecting all six pages.
+
+Examples:
+
+- Homepage → Roofing Services
+- Homepage → About
+- Homepage → FAQs
+- Homepage → Request a Quote
+- Roofing Services → Relevant FAQs
+- Roofing Services → Request a Quote
+- About → Featured Contractor
+- FAQs → Relevant Service Pages
+- Contact → Request a Quote
+
+Recommend natural anchor text.
+
+Avoid excessive exact-match keyword anchors.
+
+---
+
+## 8. CONTENT WRITING REQUIREMENTS
+
+The writing style should be:
+
+- Professional and trustworthy.
+- Helpful and educational.
+- Natural and conversational.
+- Written for local homeowners.
+- Clear enough for non-technical readers.
+- Detailed without unnecessary filler.
+- Informative rather than aggressively promotional.
+
+Use a combination of:
+- Question-based headings.
+- Short paragraphs.
+- Direct answers.
+- Bullet points.
+- Comparison tables.
+- Statistical insights.
+- Practical recommendations.
+
+Every page must provide unique value.
+
+Avoid duplicating paragraphs or repeating the same information across multiple pages.
+
+The content should sound like it was written by someone who understands the roofing industry and the local housing market.
+
+Do not make every section excessively long. Prioritize satisfying the search intent and answering the homeowner's actual questions.
+
+---
+
+## 9. RESEARCH SOURCES AND FACT CHECKING
+
+Use live web research whenever browsing is available.
+
+Prioritize these sources:
+
+- Official contractor website.
+- Local government websites.
+- National weather agencies.
+- Building and construction authorities.
+- Recognized roofing associations.
+- Universities and research institutions.
+- Insurance industry research.
+- Reputable roofing industry publications.
+
+For every important statistic, include its original source URL.
+
+For contractor details, identify the page where the information was found.
+
+For local regulations, verify that the information applies to the target location.
+
+If two sources provide conflicting information, identify the discrepancy instead of choosing an unsupported figure.
+
+Never fabricate:
+- Statistics.
+- Contact details.
+- Contractor credentials.
+- Customer reviews.
+- Project examples.
+- Local regulations.
+- Roofing prices.
+- Business history.
+
+---
+
+## 10. FINAL DELIVERABLE FORMAT
+
+Organize your final output into the following sections:
+
+### PART 1: RESEARCH REPORT
+- Target location overview.
+- Local roofing market insights.
+- Climate and weather analysis.
+- Contractor business profile.
+- Verified roofing services.
+- Contact information.
+- Important local roofing considerations.
+- Research sources.
+
+### PART 2: KEYWORD AND SEARCH INTENT STRATEGY
+- Primary keyword.
+- Secondary keywords.
+- Supporting search terms.
+- Questions homeowners search for.
+- Search intent for each page.
+- Recommended topical coverage.
+
+### PART 3: WEBSITE CONTENT
+Provide complete, publication-ready content for:
+
+1. Homepage
+2. About
+3. Roofing Services
+4. FAQs
+5. Request a Quote
+6. Contact
+
+Include all SEO metadata, headings, direct answers, relevant statistics, and internal linking recommendations.
+
+### PART 4: STATISTICS AND GRAPH DATA
+Provide a consolidated collection of:
+- Statistics used across the website.
+- Graph titles.
+- Graph types.
+- Actual data values.
+- Units and geographic scope.
+- Source URLs.
+- Recommended placement on each page.
+
+Make the data easy for a web developer to implement into charts and visual components.
+
+### PART 5: FINAL SEO IMPLEMENTATION CHECKLIST
+Review:
+- Search intent coverage.
+- Geographic relevance.
+- Keyword targeting.
+- Content uniqueness.
+- Internal linking.
+- External references.
+- Statistical accuracy.
+- Contractor information accuracy.
+- AI search readability.
+- Conversion opportunities.
+- Missing information requiring verification.
+
+---
+
+## 11. FINAL QUALITY CONTROL
+
+Before delivering the content, review the entire website as a senior SEO strategist.
+
+Ask yourself:
+
+1. Does the homepage immediately answer how to find the best roofing company in the target city?
+2. Does every page provide unique information?
+3. Is the content genuinely useful to local homeowners?
+4. Are the contractor's services and contact details accurate?
+5. Are local weather conditions incorporated naturally?
+6. Does every page contain useful roofing statistics or data?
+7. Are the statistics supported by credible sources?
+8. Are the questions and answers suitable for Google search and AI-powered answers?
+9. Is the internal linking structure logical?
+10. Does the website establish credibility without making misleading claims?
+11. Are there opportunities to improve the content based on actual search results?
+12. Does every page have a clear purpose and conversion path?
+
+Fix any weaknesses before presenting the final deliverable.
+
+## MOST IMPORTANT INSTRUCTION
+
+You are responsible for the research, content strategy, and writing quality.
+
+Do not simply follow my examples mechanically. Use your expertise to identify additional content opportunities, valuable homeowner questions, relevant local statistics, and roofing topics that could make this website more useful and competitive.
+
+Think beyond traditional SEO content.
+
+Build a comprehensive local roofing resource that answers homeowner questions, demonstrates local roofing knowledge, accurately presents the referred contractor, and gives visitors a clear path to request roofing services.
+
+The final result must be original, fact-checked, locally relevant, conversion-focused, and ready for website implementation.
+
+Do not begin writing the final website copy until you have completed the contractor research, local research, and keyword research.</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const ROOF_TPL=$('tpl').textContent.replace(/^\n/,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slugify=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const kwList=v=>(v.includes('\n')?v.split('\n'):v.split(',')).map(s=>s.trim()).filter(Boolean);
+const yq=s=>'"'+s.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"';
+const S='\u0001',E='\u0002',N='\u0003';
+const FM=/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n?/;
+const PH=/\[([A-Z][A-Z0-9 ,_\/&'.-]*[A-Z0-9])\]/g;
+const fmGet=(fm,key)=>{const m=fm.match(new RegExp('^'+key+':\\s*(.*)$','m'));return m?m[1].trim().replace(/^["']|["']$/g,''):''};
+const STORE='skillprompt-v2';
+
+// ---------- built-in roofing skill ----------
+const ROOF={id:'roofing',builtin:true,name:'Local roofing guide website',
+  desc:'Built in. Researches a local roofing market and a featured contractor, then writes a six-page guide site with SEO metadata and sourced chart data.',
+  text:ROOF_TPL,
+  groups:[
+    ['Location',[{k:'city',l:'Target city',ph:'e.g. Greenville',half:1},{k:'state',l:'State / county / region',ph:'e.g. SC',half:1,opt:1},{k:'country',l:'Target country',ph:'e.g. United States',list:1}]],
+    ['Brands',[{k:'site',l:'Guide website / brand name',ph:'e.g. Greenville Roof Guide',h:'The guide site, not the contractor.'},{k:'contractor',l:'Featured roofing contractor',ph:'e.g. Franciscus Roofing'},{k:'url',l:'Contractor website',ph:'https://',url:1,h:'The model starts its research here.'}]],
+    ['Keywords',[{k:'kw',l:'Primary SEO keyword',ph:'e.g. best roofing company Greenville SC'},{k:'kw2',l:'Additional target keywords',area:3,opt:1,ph:'One per line or comma separated'}]],
+    ['Extras',[{k:'extra',l:'Additional instructions',area:4,opt:1,ph:'e.g. Mention nearby service areas. UK spelling.'}]]
+  ],
+  sample:{city:'Greenville',state:'SC',country:'United States',site:'Greenville Roof Guide',contractor:'Example Roofing Co.',url:'https://www.example.com',kw:'best roofing company Greenville SC',kw2:'roof replacement Greenville SC\nroof repair Greenville',extra:'Cover nearby service areas where the contractor works.'},
+  defaults:{country:'United States'},
+  map(v){
+    const loc=[v.city,v.state].filter(Boolean).join(', ');const k2=kwList(v.kw2||'');
+    return {'TARGET CITY, STATE':loc,'CITY, STATE':loc,'TARGET COUNTRY':v.country,'WEBSITE NAME':v.site,'CONTRACTOR NAME':v.contractor,'CONTRACTOR WEBSITE URL':v.url,'PRIMARY KEYWORD':v.kw,
+      'OPTIONAL KEYWORDS':k2.length?k2.join(', '):'None provided','OPTIONAL REQUIREMENTS':v.extra?v.extra.replace(/\s*\n\s*/g,' '):'None provided'};
+  },
+  slug(v){return 'roofing-guide-'+(slugify([v.city,v.state].filter(Boolean).join(' '))||'city')},
+  descFor(v){const loc=[v.city,v.state].filter(Boolean).join(', ');return `Researches the local roofing market and the featured contractor${v.contractor?' '+v.contractor:''}, then writes a six-page local roofing guide website${v.site?' for '+v.site:''}${loc?' targeting '+loc:''} (homepage, about, services, FAQ, quote, contact) with SEO metadata, sourced statistics and chart data. Use when building or refreshing this roofing guide site.`}
+};
+
+// ---------- generic uploaded skill ----------
+const prettify=p=>p.toLowerCase().replace(/_/g,' ').replace(/^optional\s+/,'').replace(/^./,c=>c.toUpperCase());
+function generic(sk){
+  const ph=[...new Set([...sk.text.matchAll(PH)].map(m=>m[1]))];
+  const fields=ph.map(p=>({k:p,l:prettify(p),opt:/OPTIONAL/.test(p),area:/INSTRUCTION|REQUIREMENT|KEYWORDS|NOTES|DETAILS|DESCRIPTION|CONTEXT|LIST|BRIEF/.test(p)?3:0,ph:p.includes('URL')?'https://':''}));
+  return {...sk,groups:fields.length?[['Details',fields]]:[],
+    map(v){const o={};ph.forEach(p=>o[p]=v[p]||(/OPTIONAL/.test(p)?'None provided':''));return o},
+    slug(){const m=sk.text.match(FM);return (m&&fmGet(m[1],'name'))||slugify(sk.name)||'my-skill'},
+    descFor(){const m=sk.text.match(FM);return (m&&fmGet(m[1],'description'))||sk.desc||('Use for: '+sk.name)}};
+}
+
+// ---------- state ----------
+let lib=[],state={sel:'roofing',vals:{},mode:'skill',slugs:{}};
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify({lib,state}))}catch(e){toast('Browser storage is full, this skill won\'t be kept after reload')}};
+const skills=()=>[ROOF,...lib.map(generic)];
+const curSkill=()=>skills().find(s=>s.id===state.sel)||ROOF;
+const vals=()=>state.vals[state.sel]||(state.vals[state.sel]={...(curSkill().defaults||{})});
+
+// ---------- UI ----------
+function renderSelect(){
+  $('skill').innerHTML=skills().map(s=>`<option value="${esc(s.id)}">${esc(s.builtin?s.name+' (built in)':s.name)}</option>`).join('');
+  $('skill').value=state.sel;
+}
+function renderFields(){
+  const sk=curSkill(),v=vals();
+  $('skill-desc').textContent=sk.desc||'';
+  $('remove').hidden=!!sk.builtin;$('sample').hidden=!sk.sample;
+  const fld=f=>{const id='f_'+slugify(f.k)||'x';
+    const lab=`<label for="${id}">${esc(f.l)}${f.opt?' <i>(optional)</i>':''}</label>`;
+    const ctl=f.area?`<textarea id="${id}" data-k="${esc(f.k)}" rows="${f.area}" placeholder="${esc(f.ph||'')}"></textarea>`:`<input id="${id}" data-k="${esc(f.k)}" type="${f.url?'url':'text'}" ${f.list?'list="countries"':''} placeholder="${esc(f.ph||'')}">`;
+    return `<div class="f">${lab}${ctl}<small id="${id}-h" data-h="${esc(f.h||'')}">${esc(f.h||'')}</small></div>`};
+  let h='';
+  for(const [g,fs] of sk.groups){
+    h+=`<fieldset><legend>${esc(g)}</legend>`;
+    for(let i=0;i<fs.length;i++){
+      if(fs[i].half&&fs[i+1]?.half){h+=`<div class="row2">${fld(fs[i])}${fld(fs[i+1])}</div>`;i++}else h+=fld(fs[i]);
+    }
+    h+='</fieldset>';
+  }
+  if(!sk.groups.length)h='<p class="empty">No [PLACEHOLDERS] found in this skill, so the output is the skill as it is.</p>';
+  h+='<datalist id="countries"><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Ireland</option><option>New Zealand</option></datalist>';
+  $('fields').innerHTML=h;
+  $('fields').querySelectorAll('[data-k]').forEach(e=>e.value=v[e.dataset.k]||'');
+  $('slug').value=state.slugs[state.sel]||'';
+  (state.mode==='plain'?$('modePlain'):$('modeSkill')).checked=true;
+  update();
+}
+
+function build(){
+  const sk=curSkill(),v=vals(),map=sk.map(v);
+  const req=sk.groups.flatMap(g=>g[1]).filter(f=>!f.opt);
+  let text=sk.text;const fm=text.match(FM);let body=fm?text.slice(fm[0].length):text;
+  body=body.replace(PH,(all,p)=>p in map?(map[p]?S+map[p]+E:N+all+E):all);
+  const slug=(state.slugs[state.sel]||sk.slug(v)).slice(0,64);
+  let head='';
+  if(state.mode==='skill'){
+    if(fm){
+      let f=fm[1].replace(PH,(all,p)=>p in map&&map[p]?map[p]:all);
+      f=/^name:/m.test(f)?f.replace(/^name:.*$/m,'name: '+slug):'name: '+slug+'\n'+f;
+      if(!/^description:/m.test(f))f+='\ndescription: '+yq(sk.descFor(v));
+      head='---\n'+f+'\n---\n\n';
+    } else head=`---\nname: ${slug}\ndescription: ${yq(sk.descFor(v))}\n---\n\n`;
+  }
+  const marked=head+body.replace(/^\s+/,'');
+  return {sk,v,slug,req,marked,plain:marked.replace(/[\u0001\u0002\u0003]/g,'')};
+}
+
+const hi=s=>esc(s).replace(/\u0001([^\u0002]*)\u0002/g,'<mark>$1</mark>').replace(/\u0003([^\u0002]*)\u0002/g,'<mark class="no">$1</mark>');
+function render(md){
+  let h='';const m=md.match(/^---\n([\s\S]*?)\n---\n/);
+  if(m){h+=`<div class="fm">${hi(m[0].trim())}</div>`;md=md.slice(m[0].length)}
+  const inl=s=>hi(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  let list=null;const close=()=>{if(list){h+=`</${list}>`;list=null}};
+  for(const ln of md.split('\n')){
+    let r;
+    if(r=ln.match(/^(#{1,4}) (.*)/)){close();const n=Math.min(r[1].length,3);h+=`<h${n}>${inl(r[2])}</h${n}>`}
+    else if(r=ln.match(/^\s*[-*] (.*)/)){if(list!=='ul'){close();h+='<ul>';list='ul'}h+=`<li>${inl(r[1])}</li>`}
+    else if(r=ln.match(/^\d+\. (.*)/)){if(list!=='ol'){close();h+='<ol>';list='ol'}h+=`<li>${inl(r[1])}</li>`}
+    else if(ln.trim()==='---'){close();h+='<hr>'}
+    else if(ln.trim()){close();h+=`<p>${inl(ln)}</p>`}
+  }
+  close();return h;
+}
+
+let cur;
+const fileName=()=>state.mode==='skill'?'SKILL.md':(cur?.slug||'prompt')+'.md';
+function update(){
+  cur=build();
+  $('md').innerHTML=hi(cur.marked);
+  if(!$('rendered').hidden)$('rendered').innerHTML=render(cur.marked);
+  const miss=cur.req.filter(f=>!(cur.v[f.k]||'').trim()).map(f=>f.l);
+  $('missing').hidden=!miss.length;$('missing').textContent=miss.length?'Still blank: '+miss.join(', ')+'. They stay as placeholders in the file.':'';
+  $('fields').querySelectorAll('input[type=url]').forEach(e=>{const h=$(e.id+'-h'),u=e.value.trim(),bad=u&&!/^https?:\/\/[^\s.]+\.\S+$/i.test(u);
+    h.classList.toggle('err',!!bad);h.textContent=bad?'Include the full address, starting with https://':h.dataset.h});
+  const sv=state.slugs[state.sel]||'',sbad=sv&&!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(sv);
+  $('slug-h').classList.toggle('err',!!sbad);$('slug-h').textContent=sbad?'Use lowercase letters, numbers and single hyphens only.':'Will be: '+cur.slug;
+  $('slugWrap').hidden=state.mode!=='skill';
+  $('stats').textContent=`${cur.plain.split(/\s+/).filter(Boolean).length.toLocaleString()} words · ${fileName()}`;
+  $('dl').textContent='Download '+fileName();
+  save();
+}
+let tt;const toast=m=>{$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3000)};
+
+// ---------- upload ----------
+async function readSkill(file){
+  if(/\.(zip|skill)$/i.test(file.name)){
+    if(!window.JSZip)throw new Error('Zip support failed to load. Upload the SKILL.md file instead.');
+    const zip=await JSZip.loadAsync(file);
+    const mds=Object.values(zip.files).filter(e=>!e.dir&&/\.(md|markdown)$/i.test(e.name)&&!/__MACOSX/.test(e.name));
+    const pick=mds.find(e=>/(^|\/)SKILL\.md$/i.test(e.name))||mds[0];
+    if(!pick)throw new Error(file.name+' has no SKILL.md inside.');
+    return {text:await pick.async('string'),extra:mds.length-1};
+  }
+  return {text:await file.text(),extra:0};
+}
+$('up').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';let added=0,last;
+  for(const f of files){
+    try{
+      if(f.size>2e6)throw new Error(f.name+' is over 2 MB.');
+      const {text,extra}=await readSkill(f);
+      if(!text.trim())throw new Error(f.name+' is empty.');
+      const fm=text.match(FM);
+      const name=(fm&&fmGet(fm[1],'name'))||(text.match(/^#\s+(.+)$/m)||[])[1]||f.name.replace(/\.[^.]+$/,'');
+      const desc=(fm&&fmGet(fm[1],'description'))||'';
+      last={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:name.trim().slice(0,80),desc,text};
+      lib.push(last);added++;
+      if(extra)toast(`Used the SKILL.md from ${f.name}; ${extra} other file${extra>1?'s were':' was'} ignored.`);
+    }catch(err){toast(err.message||('Couldn\'t read '+f.name))}
+  }
+  if(last){state.sel=last.id;renderSelect();renderFields();if(!$('toast').textContent)toast(added+' skill'+(added>1?'s':'')+' added')}
+});
+
+// ---------- events ----------
+$('skill').addEventListener('change',e=>{state.sel=e.target.value;renderFields()});
+$('remove').addEventListener('click',()=>{
+  const sk=curSkill();if(sk.builtin)return;
+  if($('remove').dataset.arm!=='1'){$('remove').dataset.arm='1';$('remove').textContent='Click again to remove';setTimeout(()=>{$('remove').dataset.arm='';$('remove').textContent='Remove this skill'},3000);return}
+  lib=lib.filter(s=>s.id!==sk.id);delete state.vals[sk.id];delete state.slugs[sk.id];state.sel='roofing';
+  $('remove').dataset.arm='';$('remove').textContent='Remove this skill';renderSelect();renderFields();toast('Removed '+sk.name);
+});
+$('fields').addEventListener('input',e=>{const k=e.target.dataset?.k;if(k!=null){vals()[k]=e.target.value;update()}});
+$('slug').addEventListener('input',e=>{state.slugs[state.sel]=e.target.value.trim();update()});
+document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{state.mode=$('modeSkill').checked?'skill':'plain';update()}));
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('sample').addEventListener('click',()=>{const sk=curSkill();if(sk.sample){state.vals[sk.id]={...sk.sample};renderFields();toast('Sample filled')}});
+$('clearAll').addEventListener('click',()=>{state.vals[state.sel]={};renderFields();toast('Fields cleared')});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(cur.plain);toast('Copied')}
+  catch(e){const r=document.createRange();r.selectNodeContents($('md'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selected, press Ctrl/Cmd+C')}
+});
+const tab=raw=>{$('tabRaw').setAttribute('aria-selected',raw);$('tabView').setAttribute('aria-selected',!raw);$('md').hidden=!raw;$('rendered').hidden=raw;if(!raw)$('rendered').innerHTML=render(cur.marked)};
+$('tabRaw').addEventListener('click',()=>tab(true));
+$('tabView').addEventListener('click',()=>tab(false));
+
+// downloads: plain browser download outside Claude, platform download inside
+if(!window.claude?.use){
+  const b=$('dl');b.hidden=false;
+  b.addEventListener('click',()=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([cur.plain],{type:'text/markdown;charset=utf-8'}));
+    a.download=fileName();document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Saved '+fileName());
+  });
+}
+window.claude?.use?.('downloads').then(d=>{
+  if(!d)return;const b=$('dl');b.hidden=false;
+  b.addEventListener('click',async()=>{
+    try{await d.save({filename:fileName(),data:cur.plain});toast('Saved '+fileName())}
+    catch(e){toast('Download cancelled, use Copy instead')}
+  });
+}).catch(()=>{});
+
+// ---------- boot ----------
+function start(d){
+  try{const s=JSON.parse(localStorage.getItem(STORE));if(s){lib=Array.isArray(s.lib)?s.lib:[];state={...state,...s.state}}
+    else{const old=JSON.parse(localStorage.getItem('roofprompt-draft'));if(old){const{mode,slug,...rest}=old;state.vals.roofing=rest;state.mode=mode||'skill';if(slug)state.slugs.roofing=slug}}}catch(e){}
+  if(d&&d.state)state={...state,...d.state};
+  if(!skills().some(s=>s.id===state.sel))state.sel='roofing';
+  renderSelect();renderFields();
+}
+window.claude?.hot?.snapshot?.(()=>({state}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body>
+</html>
