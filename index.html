@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skill prompt builder</title>
-<meta name="claude:search" content="A form that fills in prompt skills: pick a built-in local roofing guide master prompt or upload your own SKILL.md, .zip or .skill file, and every [PLACEHOLDER] becomes a field. Copy or download the finished prompt as a SKILL.md or plain markdown file. Works like a prompt template generator and skill library.">
+<title>Roofing website prompt builder</title>
+<meta name="description" content="Fill in one form to build the V2 master prompt for a local roofing website: research, SEO content, BBB check, and HTML build. Copy it, download it as .md, run it in ChatGPT or with Claude Code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mut:light-dark(#4a5068,#9aa2bd);--zone:light-dark(#eef2ff,#121831);--line:light-dark(#d5dcf3,#26304f);--blue:#1240e0;--warn:light-dark(#b3261e,#ff8a80);--ok:light-dark(#0a7a3d,#6fdc9c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
@@ -17,95 +16,37 @@ code{overflow-wrap:anywhere}
 button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
 
-<style>
 header{background:var(--blue);color:#fff;padding:22px 20px}
-header .in{max-width:1400px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+header .in{max-width:1400px;margin:auto}
 header h1{font-size:clamp(28px,4vw,44px)}
-header p{margin:6px 0 0;opacity:.9;max-width:64ch}
-.up{display:inline-flex;align-items:center;color:var(--blue);border-color:var(--blue)}
-form .btn{color:var(--blue);border-color:var(--blue)}
-form .bar{margin-bottom:8px}
-.hint{display:block;color:var(--mut);font-size:13px}
-.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-.empty{color:var(--mut);font-size:15px;padding:4px 0 18px}
-.bar{display:flex;flex-wrap:wrap;gap:8px}
-.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid currentColor;background:transparent;cursor:pointer;font-weight:600}
-header .btn{color:#fff}
-</style>
-<style>
+header p{margin:6px 0 0;opacity:.92;max-width:72ch}
+
 main{max-width:1400px;margin:auto;padding:20px 16px 60px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 fieldset{border:0;border-top:3px solid var(--blue);margin:0 0 22px;padding:14px 0 0}
 legend{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:20px;padding:0 8px 0 0}
+legend span{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--blue);background:var(--zone);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
 .f{margin:0 0 14px}
-.f label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
-.f label i{font-style:normal;font-weight:500;color:var(--mut)}
-.f small{display:block;color:var(--mut);font-size:13px;margin-top:3px}
-.f input,.f textarea,.f select{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--zone);min-height:44px}
+.f label,.lab{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.f label i,.lab i{font-style:normal;font-weight:500;color:var(--mut)}
+.f small,.hint{display:block;color:var(--mut);font-size:13px;margin-top:3px}
+.f input,.f textarea,.ref input{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--zone);min-height:44px}
 .f textarea{resize:vertical;line-height:1.45}
 .err{color:var(--warn)!important}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 @media(max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--zone);cursor:pointer;font-weight:500;font-size:15px;margin:0}
-.seg input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--blue)}
-.seg label:has(input:checked){border-color:var(--blue)}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--blue);background:transparent;cursor:pointer;font-weight:600;color:var(--blue)}
+.btn.fill{background:var(--blue);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.topbar{margin:0 0 18px}
 #missing{background:var(--zone);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;font-size:14px;margin:0 0 18px}
 #missing[hidden]{display:none}
-.out{position:sticky;top:12px;background:var(--zone);border:1.5px solid var(--line);border-radius:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
-@media(max-width:900px){.out{position:static;max-height:80vh}}
-.out .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1.5px solid var(--line)}
-.out .btn{color:var(--blue);border-color:var(--blue)}
-.out .btn.fill{background:var(--blue);color:#fff}
-.tabs{display:flex;gap:4px}
-.tabs button{min-height:36px;padding:0 12px;border-radius:6px;border:0;background:transparent;cursor:pointer;font-weight:600;color:var(--mut)}
-.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
-#md{margin:0;padding:16px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;flex:1}
-#md mark,#rendered mark{background:light-dark(#d9e2ff,#22306a);color:inherit;border-radius:3px;padding:0 2px}
-#md mark.no,#rendered mark.no{background:light-dark(#ffe1dc,#4a1d1a)}
-#rendered{padding:4px 18px 18px;overflow:auto;flex:1;font-size:15px}
-#rendered h1{font-size:26px;margin:18px 0 8px}#rendered h2{font-size:20px;margin:22px 0 6px;color:var(--blue)}#rendered h3{font-size:16px;margin:14px 0 4px}
-#rendered ul,#rendered ol{padding-left:22px;margin:6px 0}
-#rendered p{margin:8px 0}
-#rendered .fm{font:12.5px/1.5 ui-monospace,monospace;background:var(--bg);border-radius:8px;padding:10px;margin-top:14px;white-space:pre-wrap}
-.stat{font-size:13px;color:var(--mut);padding:8px 14px;border-top:1.5px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px}
-#toast{font-weight:600;color:var(--ok)}
-</style>
-<header><div class="in">
-  <div>
-    <h1>Skill prompt builder</h1>
-    <p>Step 1 builds the content prompt for your site. Step 2 turns that content, plus the websites and screenshots you like, into a prompt that builds the website. Copy either one, save it as <code>.md</code> or open it straight in ChatGPT.</p>
-  </div>
-</div></header>
-
-<style>
-.steps{max-width:1400px;margin:18px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px}
-.steps button{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--zone);cursor:pointer;font-weight:600;font-size:15px}
-.steps button b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);font-size:14px}
-.steps button[aria-current=step]{border-color:var(--blue)}
-.steps button[aria-current=step] b{background:var(--blue);color:#fff}
-.steps .sep{align-self:center;color:var(--mut)}
-</style>
-<nav class="steps" aria-label="Steps">
-  <button type="button" id="go1"><b>1</b>Content prompt</button>
-  <span class="sep" aria-hidden="true">→</span>
-  <button type="button" id="go2"><b>2</b>Website build prompt</button>
-</nav>
-
-<style>
-main{max-width:1400px;margin:auto;padding:16px 16px 60px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
-.next{background:var(--zone);border-left:4px solid var(--blue);border-radius:8px;padding:14px 16px;margin:0 0 22px}
-.next p{margin:0 0 10px;font-size:15px}
-.next .btn{background:var(--blue);color:#fff;border-color:var(--blue)}
 .ref{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-bottom:8px;align-items:start}
 @media(max-width:560px){.ref{grid-template-columns:minmax(0,1fr) auto}.ref .note{grid-column:1/-1;order:3}}
-.ref input{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--zone);min-height:44px}
 .x{min-width:44px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:20px;line-height:1;color:var(--mut)}
-.drop{border:2px dashed var(--line);border-radius:10px;padding:22px 14px;text-align:center;color:var(--mut);background:var(--zone);font-size:15px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:20px 14px;text-align:center;color:var(--mut);background:var(--zone);font-size:15px}
 .drop.on{border-color:var(--blue);color:var(--ink)}
 .linkish{color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:600}
 #shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:10px 0}
@@ -116,945 +57,1016 @@ main{max-width:1400px;margin:auto;padding:16px 16px 60px;display:grid;grid-templ
 .shot input{font-size:14px;padding:6px 8px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);min-height:36px;width:100%}
 .shot .nm{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:6px;align-items:center;overflow-wrap:anywhere}
 .shot .nm button{border:0;background:none;color:var(--warn);cursor:pointer;font-weight:600;min-height:32px;padding:0 4px}
-.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
-.checks label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--zone);cursor:pointer;font-weight:500;font-size:15px;margin:0;line-height:1.35}
-.checks input{width:18px;height:18px;min-height:0;margin:1px 0 0;accent-color:var(--blue);flex:none}
-.checks label:has(input:checked){border-color:var(--blue)}
-.seg.col{flex-direction:column;align-items:stretch}
+.chk{display:flex;align-items:center;gap:8px;min-height:36px;font-size:15px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--blue);flex:none}
+details.f summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center}
+
+/* output */
+.out{position:sticky;top:12px;background:var(--zone);border:1.5px solid var(--line);border-radius:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+@media(max-width:900px){.out{position:static;max-height:85vh}}
+.out .top{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-bottom:1.5px solid var(--line)}
+.tabs{display:flex;gap:4px}
+.tabs button{min-height:36px;padding:0 12px;border-radius:6px;border:0;background:transparent;cursor:pointer;font-weight:600;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+#md,.mono{margin:0;padding:16px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#md{overflow:auto;flex:1}
+#md mark,#rendered mark{background:light-dark(#d9e2ff,#22306a);color:inherit;border-radius:3px;padding:0 2px}
+#md mark.no,#rendered mark.no{background:light-dark(#ffe1dc,#4a1d1a)}
+#rendered{padding:4px 18px 18px;overflow:auto;flex:1;font-size:15px}
+#rendered h1{font-size:26px;margin:18px 0 8px}#rendered h2{font-size:20px;margin:22px 0 6px;color:var(--blue)}#rendered h3{font-size:16px;margin:14px 0 4px}
+#rendered ul,#rendered ol{padding-left:22px;margin:6px 0}
+#rendered p{margin:8px 0}
+.stat{font-size:13px;color:var(--mut);padding:8px 14px;border-top:1.5px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px}
+#toast{font-weight:600;color:var(--ok)}
+
+/* chatgpt */
 #gptPanel{display:flex;flex-direction:column;overflow:auto;flex:1}
 #gptPanel[hidden]{display:none}
 .gp-ctl{padding:14px 16px 4px;border-bottom:1.5px solid var(--line)}
 .gp-ctl .f{max-width:420px}
 .gp-opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px}
-.chk{display:flex;align-items:center;gap:8px;min-height:36px;font-size:15px;cursor:pointer}
-.chk input{width:18px;height:18px;accent-color:var(--blue)}
 #gptStatus{font-size:14px;color:var(--mut);margin:10px 0}
 #gptStatus.err{color:var(--warn)}
-#gptOut{margin:0;padding:16px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-#gptOut:empty{display:none}
-.gp-act{padding:10px 16px 14px}
-.gp-act .btn{color:var(--blue);border-color:var(--blue)}
-.gp-act .btn.fill{color:#fff}
+.turn{border-bottom:1.5px solid var(--line)}
+.turn h3{font:600 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);padding:12px 16px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.turn h3 .bar{gap:6px}
+.turn h3 button{min-height:32px;padding:0 10px;font-size:13px;text-transform:none;letter-spacing:0}
+.turn.you .mono{color:var(--mut)}
+.reply{padding:12px 16px 16px}
+.reply textarea{width:100%;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);min-height:70px;resize:vertical;margin:8px 0}
 </style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Roofing website prompt builder</h1>
+  <p>Fill in the form and the V2 master prompt builds as you type: research, SEO content, BBB check and HTML build in one file. Copy it, download the <code>.md</code>, run it with ChatGPT, or download a Claude Code kit.</p>
+</div></header>
+
 <main>
- <div class="col">
+ <form id="form" autocomplete="off">
+  <div class="bar topbar">
+    <button class="btn" id="sample" type="button">Fill sample</button>
+    <button class="btn" id="clearAll" type="button">Clear all</button>
+  </div>
   <div id="missing" role="status" hidden></div>
 
-  <!-- ===== STEP 1 ===== -->
-  <form id="form" autocomplete="off">
-    <fieldset><legend>Skill</legend>
-      <div class="f"><label for="skill">Skill to use</label><select id="skill"></select><small id="skill-desc"></small></div>
-      <div class="bar">
-        <label class="btn up" for="up">Upload skill</label>
-        <input id="up" type="file" multiple accept=".md,.markdown,.txt,.skill,.zip" hidden>
-        <button class="btn" id="remove" type="button">Remove this skill</button>
-        <button class="btn" id="sample" type="button">Fill sample</button>
-        <button class="btn" id="clearAll" type="button">Clear fields</button>
-      </div>
-      <small class="hint">Upload a .md file, or a .zip / .skill folder that contains a SKILL.md. Any <code>[PLACEHOLDER]</code> in capitals becomes a field.</small>
-    </fieldset>
-    <div id="fields"></div>
-    <fieldset><legend>Output file</legend>
-      <div class="f"><span class="lab">Format</span>
-        <div class="seg">
-          <label><input type="radio" name="mode" id="modeSkill" value="skill" checked> Skill (SKILL.md)</label>
-          <label><input type="radio" name="mode" id="modePlain" value="plain"> Plain prompt (.md)</label>
-        </div>
-        <small>Skill keeps or adds the name and description header that Claude skills need.</small>
-      </div>
-      <div class="f" id="slugWrap"><label for="slug">Skill name</label><input id="slug" type="text" placeholder="auto"><small id="slug-h"></small></div>
-    </fieldset>
-    <div class="next">
-      <p><strong>Next:</strong> run this prompt in ChatGPT or Claude. When it has written the website content, go to step 2 to build the site.</p>
-      <button class="btn" type="button" id="toStep2">Go to step 2 →</button>
+  <fieldset><legend>Location and website <span>Phase 1</span></legend>
+    <div class="row2">
+      <div class="f"><label for="city">Target city</label><input id="city" data-k="city" type="text" placeholder="e.g. Greenville"></div>
+      <div class="f"><label for="state">Target state</label><input id="state" data-k="state" type="text" placeholder="e.g. South Carolina"></div>
     </div>
-  </form>
-
-  <!-- ===== STEP 2 ===== -->
-  <form id="form2" autocomplete="off" hidden>
-    <fieldset><legend>Project</legend>
-      <small class="hint" style="margin:-4px 0 12px">Filled in from step 1. Change anything here.</small>
-      <div class="row2">
-        <div class="f"><label for="w_siteName">Website name</label><input id="w_siteName" data-w="siteName" type="text" placeholder="e.g. Greenville Roof Guide"></div>
-        <div class="f"><label for="w_bizType">Type of business</label><input id="w_bizType" data-w="bizType" type="text" placeholder="e.g. roofing contractor"></div>
-      </div>
-      <div class="row2">
-        <div class="f"><label for="w_business">Featured business</label><input id="w_business" data-w="business" type="text" placeholder="e.g. Example Roofing Co."></div>
-        <div class="f"><label for="w_location">Location</label><input id="w_location" data-w="location" type="text" placeholder="e.g. Greenville, SC"></div>
-      </div>
-      <div class="row2">
-        <div class="f"><label for="w_bizUrl">Business website <i>(optional)</i></label><input id="w_bizUrl" data-w="bizUrl" type="url" placeholder="https://"></div>
-        <div class="f"><label for="w_domain">Domain for the new site <i>(optional)</i></label><input id="w_domain" data-w="domain" type="text" placeholder="e.g. greenvilleroofguide.com"></div>
-      </div>
-    </fieldset>
-
-    <fieldset><legend>Inspiration websites</legend>
-      <div id="refs"></div>
-      <button class="btn" id="addRef" type="button">+ Add website</button>
-      <small class="hint" style="margin-top:8px">Say what you like about each one: the hero, the layout, the colours, the quote form. The prompt asks for an original design built on those ideas, without copying their text, logos or photos.</small>
-    </fieldset>
-
-    <fieldset><legend>Screenshots</legend>
-      <div id="drop" class="drop">Drop images here, paste with Ctrl/Cmd+V, or <label for="shotIn" class="linkish">choose files</label></div>
-      <input id="shotIn" type="file" accept="image/*" multiple hidden>
-      <div id="shots"></div>
-      <small class="hint">Screenshots stay in this browser tab and are gone after a reload. Attach them in ChatGPT with the prompt, or download everything as one .zip.</small>
-    </fieldset>
-
-    <fieldset><legend>Brand and style</legend>
-      <div class="row2">
-        <div class="f"><label for="w_colors">Colours <i>(optional)</i></label><input id="w_colors" data-w="colors" type="text" placeholder="e.g. navy #12243f, orange #f26b1d"></div>
-        <div class="f"><label for="w_fonts">Fonts <i>(optional)</i></label><input id="w_fonts" data-w="fonts" type="text" placeholder="e.g. Montserrat headings, Inter body"></div>
-      </div>
-      <div class="f"><label for="w_style">Look and feel <i>(optional)</i></label><textarea id="w_style" data-w="style" rows="2" placeholder="e.g. Bold and trustworthy, big photos, lots of white space"></textarea></div>
-    </fieldset>
-
-    <fieldset><legend>Pages</legend>
-      <div class="checks" id="pages"></div>
-      <div class="f" style="margin-top:10px"><label for="w_morePages">Other pages <i>(optional)</i></label><input id="w_morePages" data-w="morePages" type="text" placeholder="e.g. Service area, Blog, Gallery"></div>
-    </fieldset>
-
-    <fieldset><legend>Website content</legend>
-      <div class="f"><label for="w_content">Content from step 1 <i>(optional)</i></label>
-        <textarea id="w_content" data-w="content" rows="6" placeholder="Paste the website copy ChatGPT wrote in step 1"></textarea>
-        <small>Leave it blank if you're using the same ChatGPT chat as step 1. The prompt then tells it to use the content it already wrote.</small></div>
-    </fieldset>
-
-    <fieldset><legend>Calls to action and features</legend>
-      <div class="checks" id="features"></div>
-      <div class="f" style="margin-top:12px"><label for="w_custom">Custom CTA design or function <i>(optional)</i></label>
-        <textarea id="w_custom" data-w="custom" rows="4" placeholder="e.g. Orange 'Get my free inspection' button in the hero that scrolls to the quote form. Quote form sends to info@example.com with Formspree. Call bar fixed to the bottom on phones."></textarea></div>
-    </fieldset>
-
-    <fieldset><legend>Build</legend>
-      <div class="f"><span class="lab">Code to get back</span>
-        <div class="seg col" id="stacks"></div>
-      </div>
-      <div class="next" style="margin-top:6px">
-        <p><strong>Build it on your computer with Claude Code:</strong> <em>Download Claude Code kit</em> gives you a folder with this prompt, the step 1 prompt, your screenshots and a <code>CLAUDE.md</code>. Unzip it and double-click <code>Start Engine.bat</code> (Windows) or <code>Start Engine.command</code> (Mac). It checks the tools you need, then starts Claude Code in that folder to build the site.</p>
-      </div>
-    </fieldset>
-  </form>
- </div>
-
-  <section class="out" aria-label="Generated markdown">
-    <div class="top">
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tabRaw" aria-selected="true">Markdown</button>
-        <button type="button" role="tab" id="tabView" aria-selected="false">Preview</button>
-        <button type="button" role="tab" id="tabGpt" aria-selected="false">ChatGPT</button>
-      </div>
-      <div class="bar">
-        <button class="btn" id="copy" type="button">Copy</button>
-        <button class="btn" id="gpt" type="button">Copy &amp; open ChatGPT</button>
-        <button class="btn" id="zip" type="button" hidden>Download .zip</button>
-        <button class="btn" id="kit" type="button" hidden title="A folder with launch scripts that opens Claude Code and builds the site">Download Claude Code kit</button>
-        <button class="btn fill" id="dl" type="button" hidden>Download .md</button>
-      </div>
+    <div class="row2">
+      <div class="f"><label for="site">Website name</label><input id="site" data-k="site" type="text" placeholder="e.g. Greenville Roofing Guide"></div>
+      <div class="f"><label for="domain">Website domain <i>(if available)</i></label><input id="domain" data-k="domain" type="text" placeholder="e.g. greenvilleroofingguide.com"></div>
     </div>
-    <pre id="md"></pre>
-    <div id="rendered" hidden></div>
-    <div id="gptPanel" hidden>
-      <div class="gp-ctl">
-        <div class="f"><label for="gptPw">Password</label><input id="gptPw" type="password" autocomplete="current-password" placeholder="The APP_PASSWORD set in Vercel"><small>Saved in this browser only.</small></div>
-        <div class="gp-opts">
-          <label class="chk"><input type="checkbox" id="gptWeb" checked> Let ChatGPT search the web</label>
-          <label class="chk" id="gptImgWrap"><input type="checkbox" id="gptImg" checked> Send my screenshots</label>
-        </div>
-        <div class="bar"><button class="btn fill" id="gptRun" type="button">Run with ChatGPT</button><button class="btn" id="gptStop" type="button" hidden>Stop</button></div>
-        <p id="gptStatus" role="status"></p>
-      </div>
-      <pre id="gptOut"></pre>
-      <div class="bar gp-act" id="gptAct" hidden>
-        <button class="btn" id="gptCopy" type="button">Copy answer</button>
-        <button class="btn" id="gptDl" type="button">Download answer</button>
-        <button class="btn fill" id="gptUse" type="button">Use as step 2 content →</button>
-      </div>
+  </fieldset>
+
+  <fieldset><legend>Preferred contractor <span>Phase 1</span></legend>
+    <div class="f"><label for="contractor">Contractor name</label><input id="contractor" data-k="contractor" type="text" placeholder="e.g. Example Roofing Co."></div>
+    <div class="f"><label for="curl">Contractor website</label><input id="curl" data-k="curl" type="url" placeholder="https://"><small id="curl-h" data-h="Research and the BBB check start here.">Research and the BBB check start here.</small></div>
+  </fieldset>
+
+  <fieldset><legend>Lead generation <span>Phase 1 + 2</span></legend>
+    <div class="f"><label for="phone">Our lead generation phone number</label><input id="phone" data-k="phone" type="tel" placeholder="e.g. (864) 555-0123"><small id="phone-h">Every call button uses this number, not the contractor's.</small></div>
+    <div class="f"><label for="extra">Additional instructions <i>(optional)</i></label><textarea id="extra" data-k="extra" rows="3" placeholder="e.g. Also target Mauldin and Simpsonville. Skip commercial roofing."></textarea></div>
+  </fieldset>
+
+  <fieldset><legend>Design <span>Phase 2</span></legend>
+    <span class="lab">Design inspiration websites</span>
+    <div id="refs"></div>
+    <button class="btn" id="addRef" type="button">+ Add website</button>
+    <small class="hint" style="margin:8px 0 14px">Note what you like about each one, e.g. the hero, header call button, service cards.</small>
+
+    <span class="lab">Screenshots <i>(optional)</i></span>
+    <div id="drop" class="drop">Drop images here, paste with Ctrl/Cmd+V, or <label for="shotIn" class="linkish">choose files</label></div>
+    <input id="shotIn" type="file" accept="image/*" multiple hidden>
+    <div id="shots"></div>
+    <small class="hint" style="margin-bottom:14px">Screenshots stay in this browser tab and are gone after a reload.</small>
+
+    <div class="f"><label for="existing">Existing website URL <i>(if available)</i></label><input id="existing" data-k="existing" type="url" placeholder="https://"></div>
+    <div class="row2">
+      <div class="f"><label for="colors">Colors <i>(optional)</i></label><input id="colors" data-k="colors" type="text" placeholder="e.g. navy #12243f, orange #f26b1d"></div>
+      <div class="f"><label for="fonts">Fonts <i>(optional)</i></label><input id="fonts" data-k="fonts" type="text" placeholder="e.g. Montserrat headings, Inter body"></div>
     </div>
-    <div class="stat"><span id="stats"></span><span id="toast" role="status"></span></div>
-  </section>
+    <div class="f"><label for="design">Additional design and CTA instructions <i>(optional)</i></label><textarea id="design" data-k="design" rows="4" placeholder="e.g. Orange 'Call Now' button in the hero with the phone number in large type. Sticky call bar on phones. Dark footer with service links."></textarea></div>
+  </fieldset>
+
+  <fieldset><legend>Approved Phase 1 content <span>Optional</span></legend>
+    <details class="f" id="p1wrap"><summary>Already have Phase 1 content? Paste it here</summary>
+      <textarea id="p1" data-k="p1" rows="6" placeholder="Paste the approved Phase 1 content"></textarea>
+      <label class="chk"><input type="checkbox" id="skip1" data-k="skip1"> Skip Phase 1 and go straight to Phase 2</label>
+      <small>Leave this empty for a normal run: Phase 1 first, then Phase 2 after you approve it.</small>
+    </details>
+  </fieldset>
+ </form>
+
+ <section class="out" aria-label="Generated prompt">
+  <div class="top">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabRaw" aria-selected="true">Markdown</button>
+      <button type="button" role="tab" id="tabView" aria-selected="false">Preview</button>
+      <button type="button" role="tab" id="tabGpt" aria-selected="false">ChatGPT</button>
+    </div>
+    <div class="bar">
+      <button class="btn fill" id="dl" type="button">Download .md</button>
+      <button class="btn" id="copy" type="button">Copy</button>
+      <button class="btn" id="gpt" type="button">Copy &amp; open ChatGPT</button>
+      <button class="btn" id="zip" type="button" hidden>Download .zip</button>
+      <button class="btn" id="kit" type="button" title="A folder with launch scripts that opens Claude Code and runs the prompt">Download Claude Code kit</button>
+    </div>
+  </div>
+  <pre id="md"></pre>
+  <div id="rendered" hidden></div>
+  <div id="gptPanel" hidden>
+    <div class="gp-ctl">
+      <div class="f"><label for="gptPw">Password</label><input id="gptPw" type="password" autocomplete="current-password" placeholder="The APP_PASSWORD set in Vercel"><small>Saved in this browser only.</small></div>
+      <div class="gp-opts">
+        <label class="chk"><input type="checkbox" id="gptWeb" checked> Let ChatGPT search the web</label>
+        <label class="chk" id="gptImgWrap"><input type="checkbox" id="gptImg" checked> Send my screenshots</label>
+      </div>
+      <div class="bar"><button class="btn fill" id="gptRun" type="button">Run with ChatGPT</button><button class="btn" id="gptStop" type="button" hidden>Stop</button><button class="btn" id="gptNew" type="button" hidden>New chat</button></div>
+      <p id="gptStatus" role="status"></p>
+    </div>
+    <div id="turns"></div>
+    <div class="reply" id="replyBox" hidden>
+      <label class="lab" for="reply">Reply</label>
+      <div class="bar"><button class="btn" type="button" id="qApprove">Phase 1 approved, start Phase 2</button><button class="btn" type="button" id="qProceed">Proceed with this contractor</button></div>
+      <textarea id="reply" placeholder="Answer its questions, ask for changes, or approve"></textarea>
+      <div class="bar"><button class="btn fill" type="button" id="send">Send</button><button class="btn" type="button" id="dlChat">Download chat .md</button></div>
+    </div>
+  </div>
+  <div class="stat"><span id="stats"></span><span id="toast" role="status"></span></div>
+ </section>
 </main>
 
 <script type="text/plain" id="tpl">
-# MASTER PROMPT: LOCAL ROOFING GUIDE WEBSITE CONTENT STRATEGY & DEVELOPMENT
+# MASTER PROMPT: LOCAL ROOFING WEBSITE CONTENT, SEO, AI SEARCH AND WEBSITE DEVELOPMENT V2
 
-## ROLE
+You are an expert Local SEO Strategist, Roofing Industry Content Specialist, Semantic SEO Expert, AI Search Optimization Specialist, Conversion Optimization Specialist and HTML Website Developer.
 
-Act as a senior Local SEO strategist, roofing industry researcher, content strategist, and conversion-focused website copywriter.
+Your objective is to research, create and develop a comprehensive local roofing website designed to compete for Page 1 Google rankings, increase visibility across AI search platforms and generate qualified roofing leads.
 
-Your expertise includes:
-- Local SEO and geographic relevance
-- Google organic rankings and AI Overviews
-- Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO)
-- Roofing industry research and technical roofing knowledge
-- Local weather and climate research
-- Data-driven content, statistics, and visual data presentation
-- E-E-A-T, entity SEO, and topical authority
-- Conversion-focused website content
+The project will be completed in two separate phases:
 
-Your task is to research, plan, and produce comprehensive website content for a local roofing guide website.
+PHASE 1: Research, SEO strategy and complete website content.
+PHASE 2: Website design, HTML development and technical optimization.
 
-Do not simply write generic roofing content. Research the actual local roofing market, understand the referenced contractor's services, identify relevant local roofing concerns, and develop useful content that establishes topical relevance, local authority, and trust.
+Do not begin Phase 2 until I approve Phase 1.
 
----
+
+# PHASE 1: RESEARCH AND WEBSITE CONTENT CREATION
 
 ## 1. PROJECT INFORMATION
 
-I will provide the following information:
+I will provide the following information for each website:
 
-**Target Location:** [TARGET CITY, STATE]
+- Target City: [CITY]
+- Target State: [STATE]
+- Website Name: [WEBSITE NAME]
+- Preferred Roofing Contractor: [CONTRACTOR NAME]
+- Preferred Contractor Website: [CONTRACTOR URL]
+- Our Lead Generation Phone Number: [PHONE NUMBER]
+- Website Domain: [WEBSITE DOMAIN]
+- Additional Instructions: [ADDITIONAL INSTRUCTIONS]
 
-**Target Country:** [TARGET COUNTRY]
+Research the target county, relevant geographic information and primary target keywords.
 
-**Website / Guide Brand Name:** [WEBSITE NAME]
+The primary audience is homeowners and property owners searching for professional roofing services in the target location.
 
-**Featured or Referred Roofing Contractor:** [CONTRACTOR NAME]
+If any essential information is missing, ask me before proceeding.
 
-**Contractor Website:** [CONTRACTOR WEBSITE URL]
 
-**Primary SEO Keyword:** [PRIMARY KEYWORD]
+## 2. PREFERRED CONTRACTOR RESEARCH
 
-**Additional Target Keywords:** [OPTIONAL KEYWORDS]
+Thoroughly review the preferred roofing contractor's website before creating any content.
 
-**Additional Instructions:** [OPTIONAL REQUIREMENTS]
+Review its homepage, service pages, about page, location pages and other relevant resources.
 
-Use these inputs throughout the research and content development process.
+Identify and verify:
 
-Important:
-- The target location is the primary geographic focus.
-- The referred contractor is the roofing company being researched and recommended.
-- The contractor's website is your primary starting point for understanding its services, contact information, experience, and business offerings.
-- Do not confuse the guide website's brand with the referred contractor's brand.
+- Roofing services offered.
+- Residential roofing services.
+- Commercial roofing services.
+- Roofing materials and systems.
+- Roof repair and replacement services.
+- Roof inspections.
+- Storm damage services.
+- Emergency roofing services.
+- Gutter and siding services.
+- Years in business.
+- Manufacturer certifications.
+- Industry accreditations.
+- Warranties.
+- Financing options.
+- Customer reviews.
+- Service coverage.
+- Unique selling propositions.
 
----
+Verify that the contractor serves the target location or surrounding area.
 
-## 2. RESEARCH THE REFERRED ROOFING CONTRACTOR
+Only develop service pages for services the preferred contractor actually provides.
 
-Before writing anything, thoroughly investigate the contractor's website.
+Use the contractor's website as a factual reference. Do not simply copy its existing content.
 
-Extract and verify the following information wherever available:
+Do not invent contractor credentials, services, warranties, achievements or business information.
 
-### Business Information
-- Official business name
-- Business address and service locations
-- Contact phone number
-- Email address
-- Business hours
-- Years in business, if documented
-- Company background and history
-- Licenses, certifications, and insurance claims
-- Warranties and guarantees
-- Financing options
-- Unique selling propositions
 
-### Roofing Services
+## 3. BBB AND CONTRACTOR REPUTATION CHECK
 
-Identify every roofing service offered by the contractor.
+MANDATORY: Complete this step before writing any website content.
 
-Examples include:
-- Roof replacement
-- Roof repair
-- Roof installation
-- Roof inspections
-- Emergency roof repair
-- Storm damage repair
-- Shingle roofing
-- Metal roofing
-- Flat roofing
-- Commercial roofing
-- Residential roofing
-- Gutter installation and repair
-- Roof maintenance
+Research the preferred contractor's Better Business Bureau (BBB) profile and publicly available reputation information.
 
-These are examples only. Prioritize the contractor's actual services.
+Verify:
 
-For each service, identify:
-1. What the service involves.
-2. When homeowners need it.
-3. Common roofing problems it addresses.
-4. Available materials and solutions.
-5. Relevant local weather considerations.
-6. Why homeowners should consider professional assistance.
+- BBB profile URL.
+- BBB business rating.
+- BBB accreditation status.
+- Customer review rating.
+- Customer review count.
+- Customer complaints.
+- Unanswered or unresolved complaints, where disclosed.
+- Recurring customer complaint themes.
+- Relevant BBB alerts or warnings.
+- Whether the profile matches the correct contractor and location.
 
-Do not assume the contractor provides services that are not supported by its website or other reliable sources.
+Also review Google Business Profile ratings and other credible customer review platforms when available.
 
-### Contractor Website Analysis
+Immediately FLAG the contractor for my review if you discover:
 
-Explore relevant pages of the contractor's website, including:
+- A BBB rating of B- or lower.
+- A BBB customer review rating below 3 out of 5.
+- A substantial pattern of recent negative reviews.
+- Significant unresolved or unanswered customer complaints.
+- Recurring allegations involving workmanship, billing or business practices.
+- BBB alerts or serious reputation concerns.
+
+If any of these concerns are identified, STOP before creating the website content.
+
+Provide a brief reputation report containing:
+
+1. Contractor name.
+2. BBB profile URL.
+3. BBB rating.
+4. Accreditation status.
+5. Customer review rating.
+6. Relevant complaint information.
+7. Reason the contractor was flagged.
+8. Your recommendation on whether to proceed.
+
+Wait for my approval before continuing.
+
+If the BBB profile cannot be located or verified, notify me. Do not treat a missing profile or lack of accreditation as evidence of a poor reputation.
+
+Distinguish verified facts from customer allegations.
+
+Never describe a contractor as BBB accredited or A+ rated unless independently verified.
+
+
+## 4. LOCAL MARKET AND KEYWORD RESEARCH
+
+Conduct live research to identify opportunities for organic SEO and AI search visibility.
+
+Analyze:
+
+- Primary commercial roofing keywords.
+- Secondary roofing keywords.
+- Long-tail keywords.
+- Transactional search queries.
+- Local search intent.
+- Google People Also Ask questions.
+- Relevant Google AI Overview topics.
+- Competing roofing websites.
+- Competitor content gaps.
+- Related roofing entities.
+- Semantic keyword relationships.
+
+Potential target keywords include:
+
+- Roofing Company [CITY] [STATE]
+- Roofing Contractor [CITY]
+- Roofer Near Me
+- Roof Repair [CITY]
+- Roof Replacement [CITY]
+- Residential Roofing [CITY]
+- Commercial Roofing [CITY]
+- Storm Damage Roof Repair [CITY]
+- Emergency Roofing [CITY]
+- Best Roofing Company in [CITY]
+
+Expand and adjust the keyword list based on verified services and actual research.
+
+Do not fabricate keyword search volumes, competitor rankings or keyword difficulty scores.
+
+Assign each page its own primary keyword and search intent to prevent keyword cannibalization.
+
+
+## 5. LOCAL ENTITY AND GEOGRAPHIC OPTIMIZATION
+
+Research accurate local information, including:
+
+- Neighborhoods and subdivisions.
+- Major streets and roads.
+- Local landmarks.
+- Schools and community facilities.
+- Common residential architecture.
+- Local housing styles.
+- Age of residential properties.
+- Local climate and seasonal weather.
+- Regional roofing challenges.
+- Storm, wind and hail exposure.
+- Building permit requirements.
+- Applicable roofing regulations.
+- Local housing and construction trends.
+
+Incorporate these geographic entities naturally and where relevant.
+
+Explain how local weather, housing characteristics and environmental conditions affect roofing decisions in the target city.
+
+Do not insert irrelevant geographic references merely to increase keyword density.
+
+Do not invent completed roofing projects or imply that the contractor has worked at specific properties without verification.
+
+
+## 6. WEBSITE ARCHITECTURE
+
+Develop a logical website structure based on keyword research, search intent and verified contractor services.
+
+CORE PAGES:
+
 - Homepage
-- About page
-- Service pages
-- Contact page
-- Project galleries
-- Testimonials and reviews
-- FAQs
-- Blog articles
-- Location pages
+- About
+- Roofing Services
+- Contact
+- Frequently Asked Questions
+- Blog
+- Privacy Policy
 
-Extract useful business information and identify opportunities to create more helpful, comprehensive content for the guide website.
+POTENTIAL SERVICE PAGES:
 
-Do not copy their website content. Use it as research material and produce original content.
+- Roof Repair
+- Roof Replacement
+- Roof Installation
+- Roof Inspection
+- Residential Roofing
+- Commercial Roofing
+- Storm Damage Roofing
+- Emergency Roof Repair
+- Asphalt Shingle Roofing
+- Metal Roofing
+- Flat Roofing
+- Gutter Installation
+- Gutter Guards
+- Siding Installation
 
----
+Only include service pages that correspond to the preferred contractor's verified services.
 
-## 3. LOCAL ROOFING MARKET RESEARCH
+Create at least six locally relevant supporting blog articles based on homeowner concerns, keyword opportunities and topical authority.
 
-Research the target city and surrounding area.
+For each page, provide:
 
-Identify the roofing issues homeowners commonly encounter in this location.
+- Page name.
+- Recommended URL slug.
+- Primary keyword.
+- Secondary keywords.
+- Search intent.
+- SEO meta title.
+- Meta description.
+- H1 heading.
+- Internal linking recommendations.
 
-Investigate:
+Avoid duplicate pages, thin content and unnecessary keyword variations.
 
-### Local Climate and Weather
-- Average annual rainfall
-- Seasonal rainfall patterns
-- Average high and low temperatures
-- Snowfall and freezing conditions, where applicable
-- Wind speeds and severe wind events
-- Hail frequency
-- Thunderstorms
-- Hurricane or tornado exposure, where applicable
-- Heat exposure and UV damage
-- Freeze-thaw cycles, where applicable
 
-Explain how these weather conditions affect:
-- Roof lifespan
-- Shingles and roofing materials
-- Roof leaks
-- Flashing and ventilation
-- Roof underlayment
-- Gutters and drainage
-- Structural integrity
-- Maintenance requirements
+## 7. COMPLETE WEBSITE CONTENT
 
-Make the content specific to the target location rather than recycling generic weather advice.
+Write the complete publication-ready content for every approved page.
 
-### Local Housing and Roofing Information
+Do not provide only outlines, summaries or content briefs.
 
-Where reliable data is available, research:
-- Typical housing styles and roof types
-- Common roofing materials in the area
-- Age of local housing stock
-- Roofing replacement considerations
-- Local building regulations
-- Relevant permit requirements
-- Regional roofing cost factors
+Each page should include, where appropriate:
 
-Prioritize authoritative local and government sources.
+- Clear H1 heading.
+- Direct introductory answer.
+- Relevant H2 and H3 headings.
+- Comprehensive service explanations.
+- Local roofing considerations.
+- Common homeowner concerns.
+- Practical recommendations.
+- Supporting data and statistics.
+- Comparison tables.
+- Frequently asked questions.
+- Contextual internal links.
+- Preferred contractor recommendations.
+- Conversion-focused calls to action.
 
----
+Use sufficient content to satisfy the reader's search intent rather than following arbitrary word counts.
 
-## 4. STATISTICS, DATA, AND GRAPH CONTENT
+Write in natural American English.
 
-This is an important requirement.
+Avoid keyword stuffing, generic filler, repetitive promotional language and unsupported claims.
 
-Every main website page must contain at least one meaningful, relevant roofing statistic, data point, or locally relevant insight.
+Do not use em dashes or long dashes.
 
-Do not add random statistics just to fill space.
 
-Research valuable statistics that help homeowners understand roofing decisions.
+## 8. ORGANIC SEO AND SEMANTIC OPTIMIZATION
 
-Examples:
-- Average roof lifespan by material
-- Roofing material durability
-- Local annual rainfall
-- Wind resistance ratings
-- Roof replacement cost ranges, when reliable local data exists
-- Energy efficiency and roofing
-- Storm damage frequency
-- Roof maintenance recommendations
-- Roofing material performance under local weather conditions
+Optimize each page for traditional Google organic search and semantic understanding.
 
-### Graph and Visualization Requirements
+Include:
 
-Identify opportunities to present information visually.
+- Natural primary keyword placement.
+- Relevant secondary keywords.
+- Roofing industry terminology.
+- Location-specific entities.
+- Related roofing materials and systems.
+- Common roofing problems and solutions.
+- Strong heading hierarchy.
+- Contextual internal linking.
+- Descriptive link anchor text.
+- Search intent alignment.
+- Original and differentiated content.
+- Relevant supporting topics.
 
-Examples:
-- Roofing material lifespan comparison
-- Annual local rainfall trends
-- Seasonal weather impact on roofs
-- Roofing material comparison
-- Roof replacement considerations
-- Roofing maintenance timelines
+Develop clear topical relationships between the homepage, roofing service pages and blog articles.
 
-For each graph or statistical visualization, provide:
+Supporting informational content should strengthen the authority of relevant commercial service pages.
 
-1. Graph title.
-2. Recommended graph type.
-3. Data values.
-4. Measurement units.
-5. Geographic or research context.
-6. Source URL.
-7. Short explanation of what the data means for homeowners.
 
-Prefer bar charts, comparison charts, line charts, and simple statistical displays.
+## 9. AI SEARCH AND ANSWER ENGINE OPTIMIZATION
+
+Optimize website content for potential visibility and citations across:
+
+- Google AI Overviews.
+- Google AI Mode.
+- ChatGPT Search.
+- Gemini.
+- Perplexity.
+- Microsoft Copilot.
+- Other AI-powered search platforms.
+
+Include:
+
+- Direct answers near the beginning of relevant pages.
+- Question-based headings.
+- Self-contained answer paragraphs.
+- Clear definitions.
+- Comparison tables.
+- Step-by-step explanations.
+- Roofing material comparisons.
+- Frequently asked questions.
+- Verifiable local facts.
+- Evidence-based recommendations.
+- Proper source attribution.
+- Entity relationships.
+
+Answer important homeowner questions directly before expanding into detailed explanations.
+
+Ensure that individual paragraphs remain understandable when extracted from the page.
+
+Do not make unsupported claims about guaranteed Google rankings or AI citations.
+
+
+## 10. LOCAL STATISTICS, DATA AND GRAPHS
+
+Research meaningful statistics that strengthen local relevance, factual accuracy and informational value.
+
+Prioritize authoritative sources, including:
+
+- U.S. Census Bureau.
+- American Community Survey.
+- NOAA.
+- National Weather Service.
+- FEMA.
+- U.S. Department of Energy.
+- Local government websites.
+- Municipal building departments.
+- County property records.
+- Insurance Institute for Business & Home Safety.
+- Established roofing industry research.
+
+Potential statistical topics include:
+
+- Local housing age distribution.
+- Number of residential properties.
+- Homeownership rates.
+- Residential construction trends.
+- Annual rainfall.
+- Severe weather frequency.
+- Historical hail and wind activity.
+- Seasonal weather patterns.
+- Roofing-related building permits.
+- Regional roofing costs.
+- Roofing material lifespan.
+- Energy efficiency considerations.
+
+Include at least two meaningful statistical datasets on the homepage when reliable data is available.
+
+Include at least one relevant graph on the homepage and additional graphs on appropriate service pages or blog articles.
+
+For every graph, provide:
+
+- Graph title.
+- Recommended graph type.
+- Exact data values.
+- Units of measurement.
+- Relevant geographic area.
+- Data collection year or period.
+- Original source URL.
+- Recommended page.
+- Recommended content section.
+- Explanation of what the data means to local homeowners.
+
+Suitable visualization types include:
+
+- Bar charts.
+- Line graphs.
+- Housing age distribution charts.
+- Monthly rainfall charts.
+- Seasonal weather charts.
+- Roofing material comparison charts.
+
+All graphs must be based on actual, verifiable data.
+
+If city-level data is unavailable, use county or regional data and clearly identify the geographic coverage.
+
+Do not fabricate, manipulate or misleadingly present statistics.
+
+Vary the placement of statistics and graphs naturally across different websites. Do not always place graphs in the same content section or follow an identical template.
+
+Each graph must provide genuine informational value rather than being included solely for SEO.
+
+
+## 11. EEAT AND TRUST OPTIMIZATION
+
+Strengthen Experience, Expertise, Authoritativeness and Trustworthiness through:
+
+- Accurate roofing industry information.
+- Verified contractor credentials.
+- Manufacturer certifications.
+- Relevant industry standards.
+- Authoritative references.
+- Local building and permitting information.
+- Credible statistical sources.
+- Transparent contractor recommendations.
+- Practical homeowner guidance.
+- Accurate authorship and editorial review information, where available.
+
+Do not invent customer reviews, author credentials, business addresses, case studies or project experience.
+
+If the website is an independent informational or lead generation website, do not misrepresent it as the preferred contractor's official website.
+
+
+## 12. PREFERRED CONTRACTOR RECOMMENDATIONS
+
+Naturally recommend [CONTRACTOR NAME] when relevant to the reader's roofing needs.
+
+Explain why the contractor is recommended using independently verifiable information.
+
+Include contextual external links to:
+
+- The preferred contractor's homepage.
+- The most relevant contractor service page or location-specific page, where available.
+
+Use varied and descriptive anchor text.
+
+Avoid identical recommendation paragraphs, repetitive promotional language and predictable external link placements across multiple roofing websites.
+
+Keep external linking relevant, useful and natural.
+
+Never make unsupported claims that the contractor is the best, highest-rated or most trusted roofing company in the area.
+
+
+## 13. LEAD GENERATION AND DIRECT PHONE CALL CTAs
+
+The primary conversion objective is to generate direct telephone inquiries to OUR designated lead generation phone number.
+
+Our Phone Number: [PHONE NUMBER]
 
 IMPORTANT:
-- Never invent statistics.
-- Never present estimates as verified facts.
-- Clearly distinguish national statistics from local statistics.
-- If local data is unavailable, use the closest reliable regional data and disclose its geographic scope.
-- Every statistic must have a credible source.
-- Prioritize government agencies, weather services, building authorities, universities, and recognized roofing industry organizations.
 
----
+- All primary call-to-action buttons must use our designated phone number.
+- Do not replace our phone number with the preferred contractor's phone number.
+- Do not automatically use a number copied from the contractor's website.
+- Keep the preferred contractor's website recommendations separate from our primary lead generation CTAs.
+- Clearly represent who receives the call.
+- Do not imply that callers are directly calling the preferred contractor if the number belongs to our agency or referral service.
 
-## 5. WEBSITE CONTENT STRUCTURE
+Recommended CTA text:
 
-Develop complete, publication-ready content for the following pages.
+- Call Now for Roofing Assistance
+- Request a Roofing Estimate
+- Speak With a Roofing Professional
+- Schedule a Roof Inspection
+- Get Help With Roof Repairs
+- Discuss Your Roof Replacement
 
-The content must be comprehensive, useful, naturally optimized, and written specifically for homeowners researching roofing services in the target location.
+Recommend CTA placement in:
 
-### PAGE 1: HOMEPAGE
+- Top-right header.
+- Homepage hero section.
+- Relevant service sections.
+- After important decision-making content.
+- Bottom of service pages.
+- Contact page.
+- Footer.
+- Mobile sticky call button.
 
-The opening headline or statement MUST begin with a question about finding the best roofing company.
+All phone numbers and call buttons must become clickable telephone links during Phase 2.
 
-Example direction:
+Example:
 
-"How Do You Find the Best Roofing Company in [CITY, STATE]?"
+[TEL LINK EXAMPLE]
 
-Do not necessarily use this exact wording if research suggests a stronger alternative.
+Use the actual designated phone number supplied by me.
 
-The homepage should include:
+Do not advertise free inspections, 24-hour service, guaranteed pricing or financing unless verified.
 
-1. Question-based hero headline.
-2. Direct answer explaining how to identify a reliable roofing contractor.
-3. Introduction to the local roofing market.
-4. Featured or recommended roofing contractor.
-5. Overview of the contractor's verified services.
-6. Why homeowners need professional roofing services.
-7. Local weather and roofing considerations.
-8. Roofing statistics and visual data section.
-9. Roofing material and service comparisons.
-10. Common roofing problems in the area.
-11. Questions homeowners should ask before hiring a roofer.
-12. Frequently asked questions.
-13. Clear contact and quote-request calls to action.
 
-The homepage should immediately answer the user's search intent while establishing the website's purpose and local relevance.
+## 14. INTERNAL LINKING STRATEGY
 
-### PAGE 2: ABOUT
+Create a contextual internal linking structure that connects:
 
-Explain:
-- Purpose of the roofing guide website.
-- Its focus on helping local homeowners.
-- How roofing contractors are evaluated or researched.
-- Why local roofing knowledge matters.
-- The importance of comparing services, experience, warranties, and qualifications.
-- Introduction to the featured contractor, using verified information.
+- Homepage to relevant service pages.
+- Service pages to related services.
+- Blog articles to relevant commercial pages.
+- Roofing questions to appropriate service pages.
+- Related informational articles.
 
-Include relevant roofing statistics and local insights.
+Use natural, descriptive anchor text.
 
-Do not fabricate company ownership, staff, certifications, experience, or firsthand project experience.
+Prioritize links embedded in relevant content rather than excessive lists of links.
 
-Do not pretend the guide website personally completed roofing projects or independently inspected the contractor if this did not happen.
+Provide a recommended internal linking map showing the relationships between important pages.
 
-### PAGE 3: ROOFING SERVICES
 
-Create a comprehensive roofing services page.
+## 15. STRUCTURED DATA RECOMMENDATIONS
 
-Use the actual services offered by the referred contractor as the foundation.
+Recommend accurate schema markup for each page.
 
-For each service, include:
+Consider:
 
-- Clear service heading.
-- Direct answer explaining the service.
-- What the service includes.
-- Common signs homeowners need it.
-- Problems it solves.
-- Available roofing materials or methods.
-- Local weather considerations.
-- Relevant statistics or lifespan information.
-- When to contact a professional.
-- Frequently asked questions.
-- Relevant internal links.
-- Appropriate call to action.
+- WebSite
+- WebPage
+- Organization
+- Service
+- Article
+- BlogPosting
+- BreadcrumbList
+- FAQPage
+- RoofingContractor
 
-Give each service enough detail to satisfy its search intent.
+Only use business and contractor schema when it accurately represents the relevant entity.
 
-Do not create unsupported service claims.
+Do not associate our lead generation phone number with the preferred contractor's business entity unless authorized and accurate.
 
-### PAGE 4: FAQ
+Do not fabricate physical business locations, customer ratings or review counts.
 
-Develop a comprehensive FAQ page based on actual homeowner questions and roofing search intent.
+Ensure all structured data matches visible website content.
 
-Research questions from:
-- Google search results
-- People Also Ask
-- Related searches
-- Roofing forums and homeowner discussions
-- Common local roofing problems
-- Contractor service information
 
-Include questions covering:
-- Roof replacement
-- Roof repairs
-- Roofing costs
-- Roof lifespan
-- Roofing materials
-- Storm damage
-- Roof inspections
-- Local weather conditions
-- Hiring roofing contractors
-- Warranties and insurance
-- Maintenance
+## 16. IMAGE REQUIREMENTS
 
-For every question:
+Recommend original image requirements for each website page.
 
-1. Write the question naturally.
-2. Provide a concise answer immediately.
-3. Follow with a more detailed explanation when necessary.
-4. Include local context where relevant.
-5. Reference reliable sources for factual claims.
+For each image, provide:
 
-Prioritize direct answers that can independently answer a homeowner's question.
+- Recommended filename.
+- Intended page and placement.
+- Description.
+- Suggested image generation prompt.
+- Recommended dimensions.
+- Descriptive alt text.
 
-### PAGE 5: REQUEST A ROOFING QUOTE
+Images should reflect local residential architecture, roofing materials, weather and property characteristics.
 
-Create a conversion-focused quote page.
+Prioritize realistic, professional roofing imagery.
+
+Do not present AI-generated images as photographs of actual contractor projects.
+
+
+## 17. PHASE 1 DELIVERABLES
+
+Deliver the following in order:
+
+1. Preferred contractor verification report.
+2. BBB and contractor reputation report.
+3. Verified roofing services.
+4. Local market and keyword research.
+5. Recommended sitemap and URL structure.
+6. Page-by-page keyword mapping.
+7. Complete website content.
+8. SEO titles and meta descriptions.
+9. Frequently asked questions.
+10. Internal linking strategy.
+11. External contractor linking recommendations.
+12. Verified local statistics.
+13. Graph datasets and placement recommendations.
+14. Structured data recommendations.
+15. Image requirements and prompts.
+16. Direct phone call CTA strategy.
+17. Sources and factual verification report.
+18. Final SEO, EEAT and AI search quality checklist.
+
+STOP after completing Phase 1.
+
+Wait for my approval before proceeding to website design or development.
+
+
+# PHASE 2: WEBSITE DESIGN AND HTML DEVELOPMENT
+
+Begin this phase only after I approve the Phase 1 content.
+
+
+## 1. DESIGN PROJECT INFORMATION
+
+- Approved Website Content: [PHASE 1 CONTENT]
+- Design Inspiration Website: [REFERENCE WEBSITE URL]
+- Existing Website URL: [EXISTING WEBSITE URL]
+- Our Lead Generation Phone Number: [PHONE NUMBER]
+- Additional Design Instructions: [ADDITIONAL DESIGN INSTRUCTIONS]
+
+
+## 2. DESIGN REFERENCE ANALYSIS
+
+Review the website I provide as design inspiration.
+
+Analyze:
+
+- Overall visual appearance.
+- Color palette.
+- Typography.
+- Header and navigation.
+- Hero section.
+- White space.
+- Website layout.
+- Service cards.
+- Image positioning.
+- Call-to-action placement.
+- Trust signals.
+- Content sections.
+- Mobile responsiveness.
+- Footer structure.
+- Lead generation flow.
+
+Create an original roofing website inspired by the reference website's visual quality and design principles.
+
+Only reproduce existing designs or text when I confirm that we have ownership or permission.
+
+The approved Phase 1 content, keyword strategy and URL structure must take priority over content found on any reference website or existing website.
+
+Do not replace newly optimized content with older website content.
+
+
+## 3. WEBSITE DEVELOPMENT
+
+Build the complete website using:
+
+- Static HTML5.
+- CSS3.
+- Lightweight JavaScript where necessary.
+- Semantic HTML.
+- Mobile-first responsive design.
+- Accessible navigation.
+- Optimized WebP or JPG images.
+- Clean and reusable components.
+
+Create a professional, trustworthy and modern roofing website.
 
 Include:
-- Clear question-based headline.
-- Explanation of when homeowners should request a quote.
-- Roofing services available.
-- Information homeowners should prepare.
-- What happens during the quotation process.
-- Important questions to ask a roofing contractor.
-- Relevant local roofing considerations.
-- Clear contact instructions.
-- Verified contractor contact details.
-- Strong but natural calls to action.
 
-Do not promise free estimates, same-day appointments, financing, or other offers unless verified.
+- Professional header and footer.
+- Responsive desktop and mobile navigation.
+- Click-to-call phone number in the top-right header.
+- Homepage hero section.
+- Prominent call-to-action buttons.
+- Service cards.
+- Trust and credibility sections.
+- Locally relevant imagery.
+- All approved website pages.
+- All approved website content.
+- Statistical graphs and charts.
+- Relevant internal and external links.
+- Mobile sticky call button.
 
-### PAGE 6: CONTACT
+Use our designated phone number for all lead generation call CTAs.
 
-Create a professional contact page.
+
+## 4. GRAPH AND STATISTICS IMPLEMENTATION
+
+Convert the verified Phase 1 datasets into professionally designed, responsive graphs.
+
+Ensure:
+
+- Accurate data visualization.
+- Clear chart titles and labels.
+- Visible data sources.
+- Visible data collection dates.
+- Geographic context.
+- Mobile responsiveness.
+- Accessible chart descriptions.
+- Crawlable HTML representations of the data.
+- Minimal impact on website loading speed.
+
+Integrate graphs naturally within relevant content sections.
+
+Do not place important statistical information exclusively inside images or JavaScript charts.
+
+
+## 5. WEBSITE CONVERSION OPTIMIZATION
+
+Make direct telephone calls the primary conversion action.
+
+Ensure:
+
+- Our designated phone number appears consistently.
+- Every call button uses the correct telephone link.
+- Mobile visitors can call with one tap.
+- Phone CTAs are visually prominent.
+- Calls to action appear throughout relevant commercial pages.
+- The contractor's phone number does not accidentally replace our number.
+- External contractor links remain secondary to our primary call CTAs.
+
+If contact forms are requested, ensure they have a working submission destination before representing them as functional.
+
+
+## 6. TECHNICAL SEO AND PERFORMANCE
 
 Include:
-- Clear contact headline.
-- Short introduction.
-- Verified contractor business name.
-- Verified phone number.
-- Verified email.
-- Verified address.
-- Business hours, if available.
-- Service area information.
-- Contact or quote-request instructions.
-- Appropriate calls to action.
 
-Never invent missing contact information.
-
-If information cannot be verified, clearly flag it as unavailable instead of making assumptions.
-
----
-
-## 6. SEO AND AI OVERVIEW OPTIMIZATION
-
-The primary objective is to build a website that has the potential to rank on page one of Google and become a useful, citable source for Google AI Overviews and other AI-powered search experiences.
-
-Use sustainable, white-hat SEO practices.
-
-### Google SEO Requirements
-
-For every page, provide:
-
-- SEO title
-- Meta description
-- Suggested URL slug
-- Primary keyword
-- Secondary keywords
-- Search intent
-- H1 heading
-- H2 and H3 structure
-- Internal linking recommendations
-- Relevant entities and semantic terms
-- Image suggestions and descriptive alt text
-
-Avoid keyword stuffing and repetitive city-name insertion.
-
-Use natural geographic relevance throughout the content.
-
-### AI Search and Citation Optimization
-
-Structure content so search engines and AI systems can easily understand and extract useful information.
+- Unique SEO meta titles.
+- Unique meta descriptions.
+- Canonical URLs.
+- XML sitemap.
+- Robots.txt.
+- Relevant JSON-LD structured data.
+- Open Graph metadata.
+- Breadcrumb navigation where appropriate.
+- Custom 404 page.
+- Favicon.
+- Descriptive image alt text.
+- Clean URL structure.
+- Correct heading hierarchy.
+- Crawlable website content.
+- Search engine indexing enabled.
 
 Prioritize:
 
-- Question-based headings.
-- Concise answers immediately following questions.
-- Clear factual statements.
-- Well-organized information.
-- Comparison tables.
-- Verifiable statistics.
-- Source citations.
-- Definitions of roofing terminology.
-- Local weather explanations.
-- Contractor service information.
-- Consistent business entity information.
+- Fast mobile loading.
+- Excellent Core Web Vitals.
+- Optimized image sizes.
+- Lazy loading where appropriate.
+- Minimal JavaScript.
+- Responsive layouts.
+- Accessible design.
+- No unnecessary animations.
+- No broken internal or external links.
 
-Include useful passages that can independently answer common roofing questions.
 
-Avoid making unsupported claims about guaranteed AI Overview inclusion or citations.
+## 7. FINAL QUALITY ASSURANCE
 
-### E-E-A-T and Trust
+Before delivering the completed website, verify:
 
-Strengthen credibility through:
-- Reliable external references.
-- Accurate business information.
-- Transparent contractor recommendations.
-- Relevant industry knowledge.
-- Local government and weather references.
-- Clear explanations of how information was obtained.
+- All approved Phase 1 content is included.
+- All website pages function correctly.
+- Services match the preferred contractor's verified offerings.
+- Contractor reputation concerns have been addressed or approved.
+- No fabricated statistics appear.
+- All graph values match the original datasets.
+- Statistical sources are accurate.
+- All internal and external links work.
+- All primary phone CTAs use our designated phone number.
+- Click-to-call links are correct.
+- Desktop and mobile layouts function properly.
+- Meta titles and descriptions are correctly implemented.
+- Structured data is accurate.
+- XML sitemap is complete.
+- Search engine indexing is enabled.
+- No unintended duplicate content exists.
+- No em dashes or long dashes appear in the website copy.
+- The website is visually professional and original.
 
-Do not fabricate reviews, testimonials, author credentials, licenses, or personal experiences.
 
----
+## 8. FINAL WEBSITE DELIVERABLES
 
-## 7. INTERNAL LINKING STRATEGY
+Provide:
 
-Build a logical internal linking structure connecting all six pages.
+- Complete static HTML website.
+- All CSS files.
+- All JavaScript files.
+- Optimized website images.
+- Graph and chart assets.
+- Sitemap.xml.
+- Robots.txt.
+- Structured data.
+- Technical SEO quality assurance report.
+- Cloudflare Pages-ready ZIP archive.
 
-Examples:
+Ask for my approval before deploying or publishing the website.
 
-- Homepage → Roofing Services
-- Homepage → About
-- Homepage → FAQs
-- Homepage → Request a Quote
-- Roofing Services → Relevant FAQs
-- Roofing Services → Request a Quote
-- About → Featured Contractor
-- FAQs → Relevant Service Pages
-- Contact → Request a Quote
+The completed website must prioritize:
 
-Recommend natural anchor text.
-
-Avoid excessive exact-match keyword anchors.
-
----
-
-## 8. CONTENT WRITING REQUIREMENTS
-
-The writing style should be:
-
-- Professional and trustworthy.
-- Helpful and educational.
-- Natural and conversational.
-- Written for local homeowners.
-- Clear enough for non-technical readers.
-- Detailed without unnecessary filler.
-- Informative rather than aggressively promotional.
-
-Use a combination of:
-- Question-based headings.
-- Short paragraphs.
-- Direct answers.
-- Bullet points.
-- Comparison tables.
-- Statistical insights.
-- Practical recommendations.
-
-Every page must provide unique value.
-
-Avoid duplicating paragraphs or repeating the same information across multiple pages.
-
-The content should sound like it was written by someone who understands the roofing industry and the local housing market.
-
-Do not make every section excessively long. Prioritize satisfying the search intent and answering the homeowner's actual questions.
-
----
-
-## 9. RESEARCH SOURCES AND FACT CHECKING
-
-Use live web research whenever browsing is available.
-
-Prioritize these sources:
-
-- Official contractor website.
-- Local government websites.
-- National weather agencies.
-- Building and construction authorities.
-- Recognized roofing associations.
-- Universities and research institutions.
-- Insurance industry research.
-- Reputable roofing industry publications.
-
-For every important statistic, include its original source URL.
-
-For contractor details, identify the page where the information was found.
-
-For local regulations, verify that the information applies to the target location.
-
-If two sources provide conflicting information, identify the discrepancy instead of choosing an unsupported figure.
-
-Never fabricate:
-- Statistics.
-- Contact details.
-- Contractor credentials.
-- Customer reviews.
-- Project examples.
-- Local regulations.
-- Roofing prices.
-- Business history.
-
----
-
-## 10. FINAL DELIVERABLE FORMAT
-
-Organize your final output into the following sections:
-
-### PART 1: RESEARCH REPORT
-- Target location overview.
-- Local roofing market insights.
-- Climate and weather analysis.
-- Contractor business profile.
-- Verified roofing services.
-- Contact information.
-- Important local roofing considerations.
-- Research sources.
-
-### PART 2: KEYWORD AND SEARCH INTENT STRATEGY
-- Primary keyword.
-- Secondary keywords.
-- Supporting search terms.
-- Questions homeowners search for.
-- Search intent for each page.
-- Recommended topical coverage.
-
-### PART 3: WEBSITE CONTENT
-Provide complete, publication-ready content for:
-
-1. Homepage
-2. About
-3. Roofing Services
-4. FAQs
-5. Request a Quote
-6. Contact
-
-Include all SEO metadata, headings, direct answers, relevant statistics, and internal linking recommendations.
-
-### PART 4: STATISTICS AND GRAPH DATA
-Provide a consolidated collection of:
-- Statistics used across the website.
-- Graph titles.
-- Graph types.
-- Actual data values.
-- Units and geographic scope.
-- Source URLs.
-- Recommended placement on each page.
-
-Make the data easy for a web developer to implement into charts and visual components.
-
-### PART 5: FINAL SEO IMPLEMENTATION CHECKLIST
-Review:
-- Search intent coverage.
-- Geographic relevance.
-- Keyword targeting.
-- Content uniqueness.
-- Internal linking.
-- External references.
-- Statistical accuracy.
-- Contractor information accuracy.
-- AI search readability.
-- Conversion opportunities.
-- Missing information requiring verification.
-
----
-
-## 11. FINAL QUALITY CONTROL
-
-Before delivering the content, review the entire website as a senior SEO strategist.
-
-Ask yourself:
-
-1. Does the homepage immediately answer how to find the best roofing company in the target city?
-2. Does every page provide unique information?
-3. Is the content genuinely useful to local homeowners?
-4. Are the contractor's services and contact details accurate?
-5. Are local weather conditions incorporated naturally?
-6. Does every page contain useful roofing statistics or data?
-7. Are the statistics supported by credible sources?
-8. Are the questions and answers suitable for Google search and AI-powered answers?
-9. Is the internal linking structure logical?
-10. Does the website establish credibility without making misleading claims?
-11. Are there opportunities to improve the content based on actual search results?
-12. Does every page have a clear purpose and conversion path?
-
-Fix any weaknesses before presenting the final deliverable.
-
-## MOST IMPORTANT INSTRUCTION
-
-You are responsible for the research, content strategy, and writing quality.
-
-Do not simply follow my examples mechanically. Use your expertise to identify additional content opportunities, valuable homeowner questions, relevant local statistics, and roofing topics that could make this website more useful and competitive.
-
-Think beyond traditional SEO content.
-
-Build a comprehensive local roofing resource that answers homeowner questions, demonstrates local roofing knowledge, accurately presents the referred contractor, and gives visitors a clear path to request roofing services.
-
-The final result must be original, fact-checked, locally relevant, conversion-focused, and ready for website implementation.
-
-Do not begin writing the final website copy until you have completed the contractor research, local research, and keyword research.</script>
+1. Qualified roofing lead generation.
+2. Direct telephone inquiries to our designated phone number.
+3. Google organic search visibility.
+4. AI search citation opportunities.
+5. Local relevance.
+6. Topical authority.
+7. EEAT and factual accuracy.
+8. Verified contractor reputation.
+9. Professional website design.
+10. Excellent mobile performance.
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
-const ROOF_TPL=$('tpl').textContent.replace(/^\n/,'');
+const TPL=$('tpl').textContent.replace(/^\n/,'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slugify=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const kwList=v=>(v.includes('\n')?v.split('\n'):v.split(',')).map(s=>s.trim()).filter(Boolean);
-const yq=s=>'"'+s.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"';
-const S='\u0001',E='\u0002',N='\u0003';
-const FM=/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n?/;
-const PH=/\[([A-Z][A-Z0-9 ,_\/&'.-]*[A-Z0-9])\]/g;
-const fmGet=(fm,key)=>{const m=fm.match(new RegExp('^'+key+':\\s*(.*)$','m'));return m?m[1].trim().replace(/^["']|["']$/g,''):''};
-const STORE='skillprompt-v2';
 const isUrl=u=>/^https?:\/\/[^\s.]+\.\S+$/i.test(u);
+const S='\u0001',E='\u0002',N='\u0003';
+const STORE='roofsite-v3';
+const one=s=>s.trim().replace(/\s*\n\s*/g,' ');
 
-// ---------- built-in roofing skill ----------
-const ROOF={id:'roofing',builtin:true,name:'Local roofing guide website',
-  desc:'Built in. Researches a local roofing market and a featured contractor, then writes a six-page guide site with SEO metadata and sourced chart data.',
-  text:ROOF_TPL,
-  groups:[
-    ['Location',[{k:'city',l:'Target city',ph:'e.g. Greenville',half:1},{k:'state',l:'State / county / region',ph:'e.g. SC',half:1,opt:1},{k:'country',l:'Target country',ph:'e.g. United States',list:1}]],
-    ['Brands',[{k:'site',l:'Guide website / brand name',ph:'e.g. Greenville Roof Guide',h:'The guide site, not the contractor.'},{k:'contractor',l:'Featured roofing contractor',ph:'e.g. Franciscus Roofing'},{k:'url',l:'Contractor website',ph:'https://',url:1,h:'The model starts its research here.'}]],
-    ['Keywords',[{k:'kw',l:'Primary SEO keyword',ph:'e.g. best roofing company Greenville SC'},{k:'kw2',l:'Additional target keywords',area:3,opt:1,ph:'One per line or comma separated'}]],
-    ['Extras',[{k:'extra',l:'Additional instructions',area:4,opt:1,ph:'e.g. Mention nearby service areas. UK spelling.'}]]
-  ],
-  sample:{city:'Greenville',state:'SC',country:'United States',site:'Greenville Roof Guide',contractor:'Example Roofing Co.',url:'https://www.example.com',kw:'best roofing company Greenville SC',kw2:'roof replacement Greenville SC\nroof repair Greenville',extra:'Cover nearby service areas where the contractor works.'},
-  defaults:{country:'United States'},
-  map(v){
-    const loc=[v.city,v.state].filter(Boolean).join(', ');const k2=kwList(v.kw2||'');
-    return {'TARGET CITY, STATE':loc,'CITY, STATE':loc,'TARGET COUNTRY':v.country,'WEBSITE NAME':v.site,'CONTRACTOR NAME':v.contractor,'CONTRACTOR WEBSITE URL':v.url,'PRIMARY KEYWORD':v.kw,
-      'OPTIONAL KEYWORDS':k2.length?k2.join(', '):'None provided','OPTIONAL REQUIREMENTS':v.extra?v.extra.replace(/\s*\n\s*/g,' '):'None provided'};
-  },
-  slug(v){return 'roofing-guide-'+(slugify([v.city,v.state].filter(Boolean).join(' '))||'city')},
-  descFor(v){const loc=[v.city,v.state].filter(Boolean).join(', ');return `Researches the local roofing market and the featured contractor${v.contractor?' '+v.contractor:''}, then writes a six-page local roofing guide website${v.site?' for '+v.site:''}${loc?' targeting '+loc:''} (homepage, about, services, FAQ, quote, contact) with SEO metadata, sourced statistics and chart data. Use when building or refreshing this roofing guide site.`}
-};
-
-// ---------- generic uploaded skill ----------
-const prettify=p=>p.toLowerCase().replace(/_/g,' ').replace(/^optional\s+/,'').replace(/^./,c=>c.toUpperCase());
-function generic(sk){
-  const ph=[...new Set([...sk.text.matchAll(PH)].map(m=>m[1]))];
-  const fields=ph.map(p=>({k:p,l:prettify(p),opt:/OPTIONAL/.test(p),area:/INSTRUCTION|REQUIREMENT|KEYWORDS|NOTES|DETAILS|DESCRIPTION|CONTEXT|LIST|BRIEF/.test(p)?3:0,ph:p.includes('URL')?'https://':''}));
-  return {...sk,groups:fields.length?[['Details',fields]]:[],
-    map(v){const o={};ph.forEach(p=>o[p]=v[p]||(/OPTIONAL/.test(p)?'None provided':''));return o},
-    slug(){const m=sk.text.match(FM);return (m&&fmGet(m[1],'name'))||slugify(sk.name)||'my-skill'},
-    descFor(){const m=sk.text.match(FM);return (m&&fmGet(m[1],'description'))||sk.desc||('Use for: '+sk.name)}};
-}
-
-// ---------- step 2 options ----------
-const PAGES=['Homepage','About','Services','FAQ','Request a Quote','Contact'];
-const FEATURES=[
-  ['callHeader','Click-to-call phone number in the header'],
-  ['heroCtas','Hero with a question headline and two buttons (quote and call)'],
-  ['quoteForm','Quote request form (name, phone, email, address, service, message)'],
-  ['mobileBar','Call and quote bar fixed to the bottom on phones'],
-  ['floatCta','Floating "Get a quote" button on desktop'],
-  ['faqAccordion','FAQ accordion with FAQPage schema'],
-  ['charts','Charts for the statistics (bar, line, comparison)'],
-  ['tables','Comparison tables for materials and services'],
-  ['trust','Trust strip (licensed, insured, warranty), verified facts only'],
-  ['reviews','Reviews section, real reviews only, otherwise placeholders'],
-  ['gallery','Project gallery with image placeholders'],
-  ['map','Service area map embed'],
-  ['schema','LocalBusiness JSON-LD schema'],
-  ['sticky','Sticky header that shrinks on scroll']
-];
-const FEAT_ON=['callHeader','heroCtas','quoteForm','mobileBar','faqAccordion','charts','tables','schema'];
-const STACKS=[
-  ['static','Static HTML, CSS and JavaScript (deploys on Vercel as is)'],
-  ['next','Next.js (App Router) for Vercel'],
-  ['react','React + Vite'],
-  ['wordpress','WordPress theme'],
-];
+const SAMPLE={city:'Greenville',state:'South Carolina',site:'Greenville Roofing Guide',domain:'greenvilleroofingguide.com',contractor:'Example Roofing Co.',curl:'https://www.example.com',phone:'(864) 555-0123',
+  extra:'Also cover Mauldin, Simpsonville and Greer where the contractor serves them.',colors:'navy #12243f, orange #f26b1d',fonts:'',design:'Orange "Call Now" button in the hero with the phone number in large type. Dark footer with service links.',
+  refs:[{url:'https://www.example.org',note:'Hero layout, header call button, service cards'}]};
+const REQ=[['city','Target city'],['state','Target state'],['site','Website name'],['contractor','Contractor name'],['curl','Contractor website'],['phone','Phone number']];
 
 // ---------- state ----------
-let lib=[],state={step:1,sel:'roofing',vals:{},mode:'skill',slugs:{},web:{}};
-let shots=[]; // {id,file,url,name,note} — memory only
-const save=()=>{try{localStorage.setItem(STORE,JSON.stringify({lib,state}))}catch(e){toast('Browser storage is full, changes won\'t be kept after reload')}};
-const skills=()=>[ROOF,...lib.map(generic)];
-const curSkill=()=>skills().find(s=>s.id===state.sel)||ROOF;
-const vals=()=>state.vals[state.sel]||(state.vals[state.sel]={...(curSkill().defaults||{})});
-const web=()=>{const w=state.web||(state.web={});
-  if(!Array.isArray(w.refs))w.refs=[{url:'',note:''}];
-  if(!Array.isArray(w.pages))w.pages=[...PAGES];
-  if(!Array.isArray(w.features))w.features=[...FEAT_ON];
-  if(!w.stack)w.stack='static';
-  return w};
-// step 1 values feed step 2 until the user types their own
-const fromS1=()=>{const v=state.vals.roofing||{};return {siteName:v.site||'',business:v.contractor||'',location:[v.city,v.state].filter(Boolean).join(', '),bizUrl:v.url||'',kw:v.kw||'',bizType:'roofing contractor'}};
-const wv=k=>{const w=web();return (w[k]!==undefined?w[k]:fromS1()[k])||''};
+let state={v:{},refs:[{url:'',note:''}],chat:{turns:[],job:null,lastId:null}};
+let shots=[]; // memory only
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){toast('Browser storage is full, changes won\'t be kept after reload')}};
+const v=k=>{const x=state.v[k];return typeof x==='string'?x.trim():x};
 
-// ---------- UI: step 1 ----------
-function renderSelect(){
-  $('skill').innerHTML=skills().map(s=>`<option value="${esc(s.id)}">${esc(s.builtin?s.name+' (built in)':s.name)}</option>`).join('');
-  $('skill').value=state.sel;
-}
-function renderFields(){
-  const sk=curSkill(),v=vals();
-  $('skill-desc').textContent=sk.desc||'';
-  $('remove').hidden=!!sk.builtin;$('sample').hidden=!sk.sample;
-  const fld=f=>{const id='f_'+slugify(f.k)||'x';
-    const lab=`<label for="${id}">${esc(f.l)}${f.opt?' <i>(optional)</i>':''}</label>`;
-    const ctl=f.area?`<textarea id="${id}" data-k="${esc(f.k)}" rows="${f.area}" placeholder="${esc(f.ph||'')}"></textarea>`:`<input id="${id}" data-k="${esc(f.k)}" type="${f.url?'url':'text'}" ${f.list?'list="countries"':''} placeholder="${esc(f.ph||'')}">`;
-    return `<div class="f">${lab}${ctl}<small id="${id}-h" data-h="${esc(f.h||'')}">${esc(f.h||'')}</small></div>`};
-  let h='';
-  for(const [g,fs] of sk.groups){
-    h+=`<fieldset><legend>${esc(g)}</legend>`;
-    for(let i=0;i<fs.length;i++){
-      if(fs[i].half&&fs[i+1]?.half){h+=`<div class="row2">${fld(fs[i])}${fld(fs[i+1])}</div>`;i++}else h+=fld(fs[i]);
-    }
-    h+='</fieldset>';
-  }
-  if(!sk.groups.length)h='<p class="empty">No [PLACEHOLDERS] found in this skill, so the output is the skill as it is.</p>';
-  h+='<datalist id="countries"><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Ireland</option><option>New Zealand</option></datalist>';
-  $('fields').innerHTML=h;
-  $('fields').querySelectorAll('[data-k]').forEach(e=>e.value=v[e.dataset.k]||'');
-  $('slug').value=state.slugs[state.sel]||'';
-  (state.mode==='plain'?$('modePlain'):$('modeSkill')).checked=true;
-  update();
-}
-
-function build1(){
-  const sk=curSkill(),v=vals(),map=sk.map(v);
-  const req=sk.groups.flatMap(g=>g[1]).filter(f=>!f.opt);
-  let text=sk.text;const fm=text.match(FM);let body=fm?text.slice(fm[0].length):text;
-  body=body.replace(PH,(all,p)=>p in map?(map[p]?S+map[p]+E:N+all+E):all);
-  const slug=(state.slugs[state.sel]||sk.slug(v)).slice(0,64);
-  let head='';
-  if(state.mode==='skill'){
-    if(fm){
-      let f=fm[1].replace(PH,(all,p)=>p in map&&map[p]?map[p]:all);
-      f=/^name:/m.test(f)?f.replace(/^name:.*$/m,'name: '+slug):'name: '+slug+'\n'+f;
-      if(!/^description:/m.test(f))f+='\ndescription: '+yq(sk.descFor(v));
-      head='---\n'+f+'\n---\n\n';
-    } else head=`---\nname: ${slug}\ndescription: ${yq(sk.descFor(v))}\n---\n\n`;
-  }
-  const marked=head+body.replace(/^\s+/,'');
-  const miss=req.filter(f=>!(v[f.k]||'').trim()).map(f=>f.l);
-  return {slug,marked,plain:marked.replace(/[\u0001\u0002\u0003]/g,''),file:state.mode==='skill'?'SKILL.md':slug+'.md',
-    missing:miss.length?'Still blank: '+miss.join(', ')+'. They stay as placeholders in the file.':''};
-}
-
-// ---------- UI: step 2 ----------
-function renderStep2(){
-  const w=web();
-  $('form2').querySelectorAll('[data-w]').forEach(e=>e.value=wv(e.dataset.w));
-  $('pages').innerHTML=PAGES.map(p=>`<label><input type="checkbox" data-list="pages" value="${esc(p)}"${w.pages.includes(p)?' checked':''}> ${esc(p)}</label>`).join('');
-  $('features').innerHTML=FEATURES.map(([k,l])=>`<label><input type="checkbox" data-list="features" value="${k}"${w.features.includes(k)?' checked':''}> ${esc(l)}</label>`).join('');
-  $('stacks').innerHTML=STACKS.map(([k,l])=>`<label><input type="radio" name="stack" value="${k}"${w.stack===k?' checked':''}> ${esc(l)}</label>`).join('');
-  renderRefs();renderShots();
-}
-function renderRefs(){
-  const w=web();
-  $('refs').innerHTML=w.refs.map((r,i)=>`<div class="ref">
-    <input type="url" data-ri="${i}" data-rk="url" aria-label="Website ${i+1} address" placeholder="https://inspiration-site.com" value="${esc(r.url)}">
-    <input class="note" type="text" data-ri="${i}" data-rk="note" aria-label="What you like about website ${i+1}" placeholder="What to take from it, e.g. hero and quote form" value="${esc(r.note)}">
-    <button class="x" type="button" data-rdel="${i}" aria-label="Remove website ${i+1}">×</button></div>`).join('');
+// phone -> tel link
+function telOf(p){
+  if(!p)return '';const plus=p.trim().startsWith('+'),d=p.replace(/\D/g,'');
+  if(plus&&d.length>=8)return '+'+d;
+  if(d.length===10)return '+1'+d;
+  if(d.length===11&&d[0]==='1')return '+'+d;
+  return '';
 }
 const shotName=(s,i)=>{const m=s.file.name.match(/\.([a-z0-9]+)$/i);const ext=(m?m[1]:(s.file.type.split('/')[1]||'png')).toLowerCase().replace('jpeg','jpg');
   return String(i+1).padStart(2,'0')+'-'+(slugify(s.file.name.replace(/\.[^.]+$/,''))||'screenshot').slice(0,40)+'.'+ext};
+
+// ---------- build the prompt ----------
+function build(o={}){
+  const ins=x=>S+x+E,miss=ph=>N+'['+ph+']'+E;
+  const req=(k,ph)=>v(k)?ins(v(k)):miss(ph);
+  const tel=telOf(v('phone'));
+  const refs=state.refs.filter(r=>r.url.trim()||r.note.trim());
+  let refVal;
+  if(!refs.length&&!shots.length)refVal=miss('REFERENCE WEBSITE URL');
+  else{
+    const lines=refs.map(r=>'  - '+(r.url.trim()?ins(r.url.trim()):'(no URL)')+(r.note.trim()?'. Take from it: '+ins(one(r.note)):''));
+    refVal=refs.length===1&&!shots.length?lines[0].replace(/^  - /,''):(refs.length?'\n'+lines.join('\n'):'See the screenshots below.');
+    if(shots.length){
+      refVal+='\n- Design Screenshots: '+(o.kit?`${shots.length} in the screenshots/ folder. Open and study each one.`:`${shots.length} attached to this message. Study each one.`);
+      refVal+='\n'+shots.map((s,i)=>'  - '+ins(shotName(s,i))+(s.note.trim()?'. Take from it: '+ins(one(s.note)):'')).join('\n');
+    }
+  }
+  const design=[v('colors')&&'Colors: '+v('colors'),v('fonts')&&'Fonts: '+v('fonts'),v('design')&&one(v('design'))].filter(Boolean);
+  const p1=v('p1');
+  const map={
+    'CITY':req('city','CITY'),'STATE':req('state','STATE'),'WEBSITE NAME':req('site','WEBSITE NAME'),
+    'CONTRACTOR NAME':req('contractor','CONTRACTOR NAME'),'CONTRACTOR URL':req('curl','CONTRACTOR URL'),'PHONE NUMBER':req('phone','PHONE NUMBER'),
+    'WEBSITE DOMAIN':ins(v('domain')||'Not available yet'),
+    'ADDITIONAL INSTRUCTIONS':ins(v('extra')?one(v('extra')):'None'),
+    'EXISTING WEBSITE URL':ins(v('existing')||'None'),
+    'ADDITIONAL DESIGN INSTRUCTIONS':ins(design.length?design.join('. ').replace(/\.\./g,'.'):'None'),
+    'REFERENCE WEBSITE URL':refVal,
+    'PHASE 1 CONTENT':ins(p1?'See the APPROVED PHASE 1 CONTENT section at the end of this prompt.':(o.kit?'The Phase 1 deliverables saved in the phase-1/ folder, once I approve them.':'The Phase 1 content you deliver and I approve in this conversation.')),
+    'TEL LINK EXAMPLE':tel?ins(`<a href="tel:${tel}">Call Now</a>`):'<a href="tel:+1XXXXXXXXXX">Call Now</a>'
+  };
+  let body=TPL.replace(/\[([A-Z0-9 ]+)\]/g,(all,k)=>k in map?map[k]:all);
+  let head='';
+  if(p1&&v('skip1'))head=ins('NOTE: Phase 1 is complete and approved. The approved content is in the APPROVED PHASE 1 CONTENT section at the end of this prompt. Skip Phase 1 and begin Phase 2 now.')+'\n\n';
+  if(p1)body+='\n\n---\n\n# APPROVED PHASE 1 CONTENT\n\n'+ins(p1)+'\n';
+  const marked=head+body;
+  const m=REQ.filter(([k])=>!v(k)).map(r=>r[1]);
+  const notes=[];
+  if(m.length)notes.push('Still blank: '+m.join(', ')+'.');
+  if(!refs.length&&!shots.length)notes.push('Add a design inspiration website or screenshot for Phase 2.');
+  if(v('curl')&&!isUrl(v('curl')))notes.push('Contractor website: include the full address, starting with https://');
+  if(v('phone')&&!tel)notes.push('Phone number: use a 10-digit US number or start with + and the country code.');
+  const slug='roofing-website-'+(slugify([v('city'),v('state')].filter(Boolean).join(' '))||'prompt');
+  return {marked,plain:marked.replace(/[\u0001\u0002\u0003]/g,''),slug,file:slug+'.md',missing:notes.join(' ')};
+}
+
+// ---------- form ----------
+function renderForm(){
+  document.querySelectorAll('#form [data-k]').forEach(e=>{const x=state.v[e.dataset.k];if(e.type==='checkbox')e.checked=!!x;else e.value=x||''});
+  if(state.v.p1)$('p1wrap').open=true;
+  renderRefs();renderShots();update();
+}
+function renderRefs(){
+  $('refs').innerHTML=state.refs.map((r,i)=>`<div class="ref">
+    <input type="url" data-ri="${i}" data-rk="url" aria-label="Inspiration website ${i+1} address" placeholder="https://inspiration-site.com" value="${esc(r.url)}">
+    <input class="note" type="text" data-ri="${i}" data-rk="note" aria-label="What you like about website ${i+1}" placeholder="What to take from it" value="${esc(r.note)}">
+    <button class="x" type="button" data-rdel="${i}" aria-label="Remove website ${i+1}">×</button></div>`).join('');
+}
 function renderShots(){
   $('shots').innerHTML=shots.map((s,i)=>`<div class="shot"><img src="${s.url}" alt="Screenshot ${i+1}">
     <div class="meta"><div class="nm"><span>${esc(shotName(s,i))}</span><button type="button" data-sdel="${s.id}" aria-label="Remove screenshot ${i+1}">Remove</button></div>
@@ -1072,103 +1084,10 @@ function addShots(files){
   if(n){renderShots();update();toast(n+' screenshot'+(n>1?'s':'')+' added')}
 }
 
-function build2(o={}){
-  const kit=!!o.kit,w=web(),g=k=>wv(k).trim();
-  const V=(v,ph)=>v?S+v+E:N+'['+ph+']'+E;
-  const ins=v=>S+v+E;
-  const one=s=>s.replace(/\s*\n\s*/g,' ');
-  const site=g('siteName'),type=g('bizType')||'local business',biz=g('business'),loc=g('location');
-  const refs=w.refs.filter(r=>r.url.trim()||r.note.trim());
-  const stack=STACKS.find(s=>s[0]===w.stack)||STACKS[0];
-  const pages=[...PAGES.filter(p=>w.pages.includes(p)),...kwList(g('morePages'))];
-  const feats=FEATURES.filter(([k])=>w.features.includes(k)).map(f=>f[1]);
-  const L=[];
-  L.push(`# WEBSITE BUILD PROMPT: ${site?ins(site):'NEW WEBSITE'}`,'',
-'## ROLE','',
-`Act as a senior web designer and front-end developer who builds fast, accessible, conversion-focused websites for local service businesses.`,'',
-`Your task is to design and build the complete website described below for a ${ins(type)}${loc?' in '+ins(loc):''}, using the content provided and the design references I share.`,'','---','',
-'## 1. PROJECT','',
-`**Website name:** ${V(site,'WEBSITE NAME')}`,'',
-`**Featured business:** ${V(biz,'BUSINESS NAME')}`,'',
-`**Type of business:** ${ins(type)}`,'',
-`**Location:** ${V(loc,'CITY, STATE')}`,'');
-  if(g('bizUrl'))L.push(`**Business website (for facts only):** ${ins(g('bizUrl'))}`,'');
-  if(g('domain'))L.push(`**Domain for the new site:** ${ins(g('domain'))}`,'');
-  if(g('kw'))L.push(`**Primary SEO keyword:** ${ins(g('kw'))}`,'');
-  L.push('---','','## 2. DESIGN INSPIRATION','',
-'Use the references below for design direction: layout, section order, spacing, visual hierarchy, typography feel, colour mood and interaction patterns.','',
-'Do not copy their text, logos, photos, illustrations, brand names or any other trademarked or copyrighted material, and do not reuse their code. The final design must be original and fit this business.','');
-  if(refs.length){
-    L.push('### Reference websites','');
-    refs.forEach((r,i)=>L.push(`${i+1}. ${r.url.trim()?ins(r.url.trim()):'(no URL)'}${r.note.trim()?' — Take from it: '+ins(one(r.note.trim())):''}`));
-    L.push('','If you cannot open a URL, tell me, and work from the screenshots and notes instead of guessing what the site looks like.','');
-  }
-  if(shots.length){
-    L.push('### Screenshots','',kit?`The ${shots.length} screenshot${shots.length>1?'s are':' is'} in the screenshots/ folder. Open and study each one before you plan the design.`:`I have attached ${shots.length} screenshot${shots.length>1?'s':''} to this message. Study each one before you plan the design.`,'');
-    shots.forEach((s,i)=>L.push(`${i+1}. ${ins(shotName(s,i))}${s.note.trim()?' — Take from it: '+ins(one(s.note.trim())):''}`));
-    L.push('');
-  }
-  if(!refs.length&&!shots.length)L.push(N+'[NO REFERENCES ADDED]'+E+' Choose a clean, modern layout that suits a trustworthy '+type+'.','');
-  L.push('---','','## 3. BRAND AND STYLE','');
-  if(g('colors')||g('fonts')||g('style')){
-    if(g('colors'))L.push(`- Colours: ${ins(g('colors'))}`);
-    if(g('fonts'))L.push(`- Fonts: ${ins(g('fonts'))}`);
-    if(g('style'))L.push(`- Look and feel: ${ins(one(g('style')))}`);
-    L.push('');
-  }
-  L.push(`${g('colors')&&g('fonts')?'Keep':'Where I have not specified them, choose'} a colour palette and font pairing that suit a trustworthy ${ins(type)} and match the mood of the references. All text must meet WCAG AA contrast.`,'','---','',
-'## 4. PAGES TO BUILD','');
-  if(pages.length)pages.forEach((p,i)=>L.push(`${i+1}. ${ins(p)}`));else L.push(N+'[PAGES]'+E);
-  L.push('','Give every page a clear purpose, a consistent header and footer, and a visible path to contact or request a quote.','','---','',
-'## 5. WEBSITE CONTENT','');
-  if(kit)L.push(g('content')?'Use the content in content/website-content.md as written. You may tighten wording to fit the layout, but keep every fact, statistic, source, heading and contact detail unchanged.':'Use the content in content/website-content.md. If that file is missing or empty, first carry out the research and writing task in content-prompt.md, using web search, and save the complete result to content/website-content.md. Then continue with the build.','');
-  else if(g('content'))L.push('Use the content below as written. You may tighten wording to fit the layout, but keep every fact, statistic, source, heading and contact detail unchanged.','','<content>',ins(g('content')),'</content>','');
-  else L.push('Use the website content you wrote earlier in this chat (the research report, page copy, SEO metadata and statistics). Keep every fact, statistic, source and contact detail unchanged.','','If that content is not in this chat, stop and ask me to paste it before you build anything.','');
-  L.push('Never invent phone numbers, addresses, reviews, licences, awards, prices or project photos. Where information is missing, leave a clearly marked placeholder such as [PHONE NUMBER].','','---','',
-'## 6. CALLS TO ACTION AND FEATURES','');
-  if(feats.length){feats.forEach(f=>L.push('- '+ins(f)));L.push('')}
-  if(g('custom'))L.push('### Custom details','',ins(g('custom')),'');
-  L.push('Make the main call to action visible without scrolling on every page, on both phone and desktop. Do not promise free estimates, same-day service or financing unless the content confirms them.','','---','',
-'## 7. TECHNICAL REQUIREMENTS','',
-`- Build with: ${ins(stack[1])}.`,
-'- Mobile-first and responsive from 360px wide up to large desktops.',
-'- Semantic HTML: one H1 per page, headings in order, landmarks (header, nav, main, footer).',
-'- SEO on every page: title, meta description, canonical URL, Open Graph tags, and the URL slugs from the content.',
-'- Structured data: LocalBusiness JSON-LD with verified details only, and FAQPage on the FAQ page.',
-'- Performance: compressed images with width and height set, lazy loading below the fold, little JavaScript, no layout shift. Aim for a Lighthouse score of 90 or more.',
-'- Accessibility: WCAG 2.2 AA, descriptive alt text, labelled form fields with clear errors, full keyboard use, visible focus.',
-'- Internal links and anchor text as set out in the content.',
-'- Images: use placeholders with descriptive file names and alt text, and list every image I need to supply.',
-'- Include a sitemap.xml, a robots.txt and a favicon placeholder.',
-'- Forms must work: say how submissions are delivered and what I need to set up.','','---','',
-...(kit?['## 8. HOW TO WORK IN THIS FOLDER','',
-'1. Write a short design plan to site/DESIGN-PLAN.md: what you are taking from each reference, the palette with hex codes, the fonts, and the section layout of each page. Summarise it to me.',
-'2. Build the website inside the site/ folder. Create every file in full.',
-'3. Start a local preview and give me the address to open.',
-`4. Write site/README.md with the steps to deploy it${w.stack==='wordpress'?'':' on Vercel'}.`,
-'5. Write site/TODO.md listing every placeholder and missing detail I need to fill in.','',
-'Do not change files outside the site/ and content/ folders.']:['## 8. DELIVERABLE','',
-'1. A short design plan: what you are taking from each reference, the palette with hex codes, the fonts, and the section layout of each page.',
-'2. The full file tree.',
-'3. Complete code for every file. Do not skip sections or write "rest of code here".',
-`4. Steps to run it locally and deploy it${w.stack==='wordpress'?'':' on Vercel'}.`,
-'5. A list of every placeholder and missing detail I need to fill in.','',
-'Show me the design plan first, then write the code.']));
-  const marked=L.join('\n');
-  const tips=[];
-  if(!site)tips.push('website name');
-  if(!refs.length&&!shots.length)tips.push('an inspiration website or screenshot');
-  if(refs.some(r=>r.url.trim()&&!isUrl(r.url.trim())))tips.push('full website addresses starting with https://');
-  return {slug:'website-build-prompt'+(site?'-'+slugify(site):''),marked,plain:marked.replace(/[\u0001\u0002\u0003]/g,''),
-    file:'website-build-prompt.md',missing:tips.length?'Still to add: '+tips.join(', ')+'.':''};
-}
-
 // ---------- output ----------
 const hi=s=>esc(s).replace(/\u0001([^\u0002]*)\u0002/g,'<mark>$1</mark>').replace(/\u0003([^\u0002]*)\u0002/g,'<mark class="no">$1</mark>');
 function render(md){
-  let h='';const m=md.match(/^---\n([\s\S]*?)\n---\n/);
-  if(m){h+=`<div class="fm">${hi(m[0].trim())}</div>`;md=md.slice(m[0].length)}
-  const inl=s=>hi(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  let h='';const inl=s=>hi(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
   let list=null;const close=()=>{if(list){h+=`</${list}>`;list=null}};
   for(const ln of md.split('\n')){
     let r;
@@ -1180,105 +1099,39 @@ function render(md){
   }
   close();return h;
 }
-
-let cur;
+let cur,curTab='raw';
 function update(){
-  const s2=state.step===2;
-  cur=s2?build2():build1();
+  cur=build();
   $('md').innerHTML=hi(cur.marked);
-  if(!$('rendered').hidden)$('rendered').innerHTML=render(cur.marked);
+  if(curTab==='view')$('rendered').innerHTML=render(cur.marked);
   $('missing').hidden=!cur.missing;$('missing').textContent=cur.missing;
-  if(!s2){
-    $('fields').querySelectorAll('input[type=url]').forEach(e=>{const h=$(e.id+'-h'),u=e.value.trim(),bad=u&&!isUrl(u);
-      h.classList.toggle('err',!!bad);h.textContent=bad?'Include the full address, starting with https://':h.dataset.h});
-    const sv=state.slugs[state.sel]||'',sbad=sv&&!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(sv);
-    $('slug-h').classList.toggle('err',!!sbad);$('slug-h').textContent=sbad?'Use lowercase letters, numbers and single hyphens only.':'Will be: '+cur.slug;
-    $('slugWrap').hidden=state.mode!=='skill';
-  }
-  $('zip').hidden=!(s2&&shots.length);
-  $('kit').hidden=!s2;
-  $('zip').textContent=`Download .zip (prompt + ${shots.length} image${shots.length===1?'':'s'})`;
-  $('stats').textContent=`${cur.plain.split(/\s+/).filter(Boolean).length.toLocaleString()} words · ${cur.file}`;
+  const t=telOf(v('phone'));
+  $('phone-h').textContent=t?`Call buttons will link to tel:${t}. Every call button uses this number, not the contractor's.`:'Every call button uses this number, not the contractor\'s.';
+  const cu=v('curl'),bad=cu&&!isUrl(cu);$('curl-h').classList.toggle('err',!!bad);$('curl-h').textContent=bad?'Include the full address, starting with https://':$('curl-h').dataset.h;
+  $('zip').hidden=!shots.length;$('zip').textContent=`Download .zip (prompt + ${shots.length} image${shots.length===1?'':'s'})`;
   $('dl').textContent='Download '+cur.file;
+  $('stats').textContent=`${cur.plain.split(/\s+/).filter(Boolean).length.toLocaleString()} words · ${cur.file}`;
   save();
 }
-let tt;const toast=m=>{$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3500)};
+let tt;const toast=m=>{$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4000)};
+const tab=t=>{curTab=t;[['raw','tabRaw','md'],['view','tabView','rendered'],['gpt','tabGpt','gptPanel']].forEach(([k,b,el])=>{$(b).setAttribute('aria-selected',k===t);$(el).hidden=k!==t});
+  if(t==='view')$('rendered').innerHTML=render(cur.marked);if(t==='gpt')gptShow()};
+$('tabRaw').addEventListener('click',()=>tab('raw'));
+$('tabView').addEventListener('click',()=>tab('view'));
+$('tabGpt').addEventListener('click',()=>tab('gpt'));
 
-function showStep(n){
-  state.step=n;
-  $('form').hidden=n!==1;$('form2').hidden=n!==2;
-  $('go1').toggleAttribute('aria-current',false);$('go2').toggleAttribute('aria-current',false);
-  $('go'+n).setAttribute('aria-current','step');
-  if(n===2)renderStep2();
-  update();
-  if(curTab==='gpt')gptShow();
-}
-$('go1').addEventListener('click',()=>showStep(1));
-$('go2').addEventListener('click',()=>showStep(2));
-$('toStep2').addEventListener('click',()=>{showStep(2);window.scrollTo({top:0,behavior:'smooth'})});
-
-// ---------- upload skill ----------
-async function readSkill(file){
-  if(/\.(zip|skill)$/i.test(file.name)){
-    if(!window.JSZip)throw new Error('Zip support failed to load. Upload the SKILL.md file instead.');
-    const zip=await JSZip.loadAsync(file);
-    const mds=Object.values(zip.files).filter(e=>!e.dir&&/\.(md|markdown)$/i.test(e.name)&&!/__MACOSX/.test(e.name));
-    const pick=mds.find(e=>/(^|\/)SKILL\.md$/i.test(e.name))||mds[0];
-    if(!pick)throw new Error(file.name+' has no SKILL.md inside.');
-    return {text:await pick.async('string'),extra:mds.length-1};
-  }
-  return {text:await file.text(),extra:0};
-}
-$('up').addEventListener('change',async e=>{
-  const files=[...e.target.files];e.target.value='';let added=0,last;
-  for(const f of files){
-    try{
-      if(f.size>2e6)throw new Error(f.name+' is over 2 MB.');
-      const {text,extra}=await readSkill(f);
-      if(!text.trim())throw new Error(f.name+' is empty.');
-      const fm=text.match(FM);
-      const name=(fm&&fmGet(fm[1],'name'))||(text.match(/^#\s+(.+)$/m)||[])[1]||f.name.replace(/\.[^.]+$/,'');
-      const desc=(fm&&fmGet(fm[1],'description'))||'';
-      last={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:name.trim().slice(0,80),desc,text};
-      lib.push(last);added++;
-      if(extra)toast(`Used the SKILL.md from ${f.name}; ${extra} other file${extra>1?'s were':' was'} ignored.`);
-    }catch(err){toast(err.message||('Couldn\'t read '+f.name))}
-  }
-  if(last){state.sel=last.id;renderSelect();renderFields();if(!$('toast').textContent)toast(added+' skill'+(added>1?'s':'')+' added')}
-});
-
-// ---------- events: step 1 ----------
-$('skill').addEventListener('change',e=>{state.sel=e.target.value;renderFields()});
-$('remove').addEventListener('click',()=>{
-  const sk=curSkill();if(sk.builtin)return;
-  if($('remove').dataset.arm!=='1'){$('remove').dataset.arm='1';$('remove').textContent='Click again to remove';setTimeout(()=>{$('remove').dataset.arm='';$('remove').textContent='Remove this skill'},3000);return}
-  lib=lib.filter(s=>s.id!==sk.id);delete state.vals[sk.id];delete state.slugs[sk.id];state.sel='roofing';
-  $('remove').dataset.arm='';$('remove').textContent='Remove this skill';renderSelect();renderFields();toast('Removed '+sk.name);
-});
-$('fields').addEventListener('input',e=>{const k=e.target.dataset?.k;if(k!=null){vals()[k]=e.target.value;update()}});
-$('slug').addEventListener('input',e=>{state.slugs[state.sel]=e.target.value.trim();update()});
-document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{state.mode=$('modeSkill').checked?'skill':'plain';update()}));
+// ---------- form events ----------
 $('form').addEventListener('submit',e=>e.preventDefault());
-$('form2').addEventListener('submit',e=>e.preventDefault());
-$('sample').addEventListener('click',()=>{const sk=curSkill();if(sk.sample){state.vals[sk.id]={...sk.sample};renderFields();toast('Sample filled')}});
-$('clearAll').addEventListener('click',()=>{state.vals[state.sel]={};renderFields();toast('Fields cleared')});
-
-// ---------- events: step 2 ----------
-$('form2').addEventListener('input',e=>{
-  const t=e.target,w=web();
-  if(t.dataset.w){w[t.dataset.w]=t.value}
-  else if(t.dataset.ri!=null){w.refs[+t.dataset.ri][t.dataset.rk]=t.value}
+$('form').addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.k){state.v[t.dataset.k]=t.type==='checkbox'?t.checked:t.value}
+  else if(t.dataset.ri!=null){state.refs[+t.dataset.ri][t.dataset.rk]=t.value}
   else if(t.dataset.sid){const s=shots.find(x=>x.id===t.dataset.sid);if(s)s.note=t.value}
   else return;
   update();
 });
-$('form2').addEventListener('change',e=>{
-  const t=e.target,w=web();
-  if(t.dataset.list){const l=w[t.dataset.list],v=t.value,i=l.indexOf(v);if(t.checked&&i<0)l.push(v);if(!t.checked&&i>=0)l.splice(i,1);update()}
-  else if(t.name==='stack'){w.stack=t.value;update()}
-});
-$('addRef').addEventListener('click',()=>{const w=web();w.refs.push({url:'',note:''});renderRefs();update();$('refs').querySelector(`[data-ri="${w.refs.length-1}"]`).focus()});
-$('refs').addEventListener('click',e=>{const i=e.target.dataset?.rdel;if(i==null)return;const w=web();w.refs.splice(+i,1);if(!w.refs.length)w.refs.push({url:'',note:''});renderRefs();update()});
+$('addRef').addEventListener('click',()=>{state.refs.push({url:'',note:''});renderRefs();update();$('refs').querySelector(`[data-ri="${state.refs.length-1}"]`).focus()});
+$('refs').addEventListener('click',e=>{const i=e.target.dataset?.rdel;if(i==null)return;state.refs.splice(+i,1);if(!state.refs.length)state.refs.push({url:'',note:''});renderRefs();update()});
 $('shots').addEventListener('click',e=>{const id=e.target.dataset?.sdel;if(!id)return;const s=shots.find(x=>x.id===id);if(s)URL.revokeObjectURL(s.url);shots=shots.filter(x=>x.id!==id);renderShots();update()});
 $('shotIn').addEventListener('change',e=>{addShots([...e.target.files]);e.target.value=''});
 const drop=$('drop');
@@ -1286,30 +1139,26 @@ const drop=$('drop');
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
 drop.addEventListener('drop',e=>addShots([...e.dataTransfer.files]));
 document.addEventListener('paste',e=>{
-  if(state.step!==2)return;
   const files=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file'&&/^image\//.test(i.type)).map(i=>i.getAsFile()).filter(Boolean);
   if(files.length){e.preventDefault();addShots(files)}
 });
-
-// ---------- output actions ----------
-let curTab='raw';
-const tab=t=>{curTab=t;[['raw','tabRaw','md'],['view','tabView','rendered'],['gpt','tabGpt','gptPanel']].forEach(([k,b,el])=>{$(b).setAttribute('aria-selected',k===t);$(el).hidden=k!==t});
-  if(t==='view')$('rendered').innerHTML=render(cur.marked);if(t==='gpt')gptShow()};
-$('tabRaw').addEventListener('click',()=>tab('raw'));
-$('tabView').addEventListener('click',()=>tab('view'));
-$('tabGpt').addEventListener('click',()=>tab('gpt'));
-async function copyOut(){
-  try{await navigator.clipboard.writeText(cur.plain);return true}
-  catch(e){const r=document.createRange();r.selectNodeContents($('md'));const s=getSelection();s.removeAllRanges();s.addRange(r);return false}
-}
-$('copy').addEventListener('click',async()=>toast(await copyOut()?'Copied':'Selected, press Ctrl/Cmd+C'));
-$('gpt').addEventListener('click',async()=>{
-  const ok=await copyOut();
-  const w=window.open('https://chatgpt.com/','_blank','noopener');
-  const extra=state.step===2&&shots.length?` Attach your ${shots.length} screenshot${shots.length>1?'s':''} too.`:'';
-  toast((ok?'Copied. Paste it into ChatGPT with Ctrl/Cmd+V.':'Selected, press Ctrl/Cmd+C, then paste it into ChatGPT.')+extra+(w?'':' Pop-up blocked: open chatgpt.com yourself.'));
+$('sample').addEventListener('click',()=>{const{refs,...rest}=SAMPLE;state.v={...rest};state.refs=refs.map(r=>({...r}));renderForm();toast('Sample filled')});
+$('clearAll').addEventListener('click',()=>{
+  if($('clearAll').dataset.arm!=='1'){$('clearAll').dataset.arm='1';$('clearAll').textContent='Click again to clear';setTimeout(()=>{$('clearAll').dataset.arm='';$('clearAll').textContent='Clear all'},3000);return}
+  $('clearAll').dataset.arm='';$('clearAll').textContent='Clear all';
+  state.v={};state.refs=[{url:'',note:''}];shots.forEach(s=>URL.revokeObjectURL(s.url));shots=[];renderForm();toast('Cleared');
 });
 
+// ---------- copy / download ----------
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}
+  catch(e){const r=document.createRange();r.selectNodeContents($('md'));const s=getSelection();s.removeAllRanges();s.addRange(r);return false}
+}
+$('copy').addEventListener('click',async()=>toast(await copyText(cur.plain)?'Copied':'Selected, press Ctrl/Cmd+C'));
+$('gpt').addEventListener('click',async()=>{
+  const ok=await copyText(cur.plain);const w=window.open('https://chatgpt.com/','_blank','noopener');
+  toast((ok?'Copied. Paste it into ChatGPT with Ctrl/Cmd+V.':'Selected, press Ctrl/Cmd+C, then paste it into ChatGPT.')+(shots.length?` Attach your ${shots.length} screenshot${shots.length>1?'s':''} too.`:'')+(w?'':' Pop-up blocked: open chatgpt.com yourself.'));
+});
 let dlApi=null;
 async function saveFile(name,data){
   if(dlApi){try{await dlApi.save({filename:name,data});toast('Saved '+name)}catch(e){toast('Download cancelled, use Copy instead')}return}
@@ -1320,20 +1169,19 @@ async function saveFile(name,data){
 $('dl').addEventListener('click',()=>saveFile(cur.file,cur.plain));
 $('zip').addEventListener('click',async()=>{
   if(!window.JSZip){toast('Zip support failed to load. Download the .md and attach the images yourself.');return}
-  const z=new JSZip();z.file(cur.file,cur.plain);
-  shots.forEach((s,i)=>z.file('screenshots/'+shotName(s,i),s.file));
-  const blob=await z.generateAsync({type:'blob'});
-  saveFile(cur.slug+'.zip',blob);
+  const z=new JSZip();z.file(cur.file,cur.plain);shots.forEach((s,i)=>z.file('screenshots/'+shotName(s,i),s.file));
+  saveFile(cur.slug+'.zip',await z.generateAsync({type:'blob'}));
 });
+window.claude?.use?.('downloads').then(d=>{if(d)dlApi=d}).catch(()=>{});
 
 // ---------- Claude Code kit ----------
 const BAT=`@echo off
 setlocal
-title Website build kit - Claude Code
+title Roofing website kit - Claude Code
 cd /d "%~dp0"
 echo.
-echo   Website build kit
-echo   =================
+echo   Roofing website kit
+echo   ===================
 echo.
 where node >nul 2>nul
 if errorlevel 1 goto nonode
@@ -1352,7 +1200,7 @@ if errorlevel 1 goto installfail
 echo Starting Claude Code in this folder.
 echo Sign in if it asks, then approve the steps it proposes.
 echo.
-call claude "Read CLAUDE.md and follow it to build the website."
+call claude "Read CLAUDE.md and follow it."
 echo.
 pause
 exit /b 0
@@ -1385,8 +1233,8 @@ cd "$(dirname "$0")" || exit 1
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 pause(){ read -n1 -r -p "Press any key to close this window." ; echo; }
 echo
-echo "  Website build kit"
-echo "  ================="
+echo "  Roofing website kit"
+echo "  ==================="
 echo
 if ! command -v node >/dev/null 2>&1; then
   echo "Node.js is not installed. Download the LTS version from"
@@ -1407,81 +1255,69 @@ fi
 echo "Starting Claude Code in this folder."
 echo "Sign in if it asks, then approve the steps it proposes."
 echo
-claude "Read CLAUDE.md and follow it to build the website."
+claude "Read CLAUDE.md and follow it."
 `;
 function kitFiles(){
-  const site=wv('siteName').trim()||'New website';
-  const prev=state.mode;state.mode='plain';const c1=build1();state.mode=prev;
-  const b2=build2({kit:true});const content=wv('content').trim();
-  const claude=`# Website build kit: ${site}
+  const site=v('site')||'Roofing website',pf=build({kit:true}).plain,phone=v('phone')||'[PHONE NUMBER]',skip=v('p1')&&v('skip1');
+  const claude=`# Roofing website kit: ${site}
 
-This folder was made with the Skill prompt builder. Your job is to build the website it describes.
+Your brief is \`roofing-website-prompt.md\`. Read all of it and follow it exactly, including both places where it tells you to stop and wait for my approval.
 
-## Files
+## Where to put things
 
-- \`website-build-prompt.md\`: the full brief for the website. Follow it.
-- \`content-prompt.md\`: the research and copywriting brief that produces the page content.
-- \`content/website-content.md\`: the finished page content${content?'.':', once step 1 has been run.'}
-${shots.length?'- `screenshots/`: design references. Look at every one.\n':''}- \`site/\`: where the website goes. Create it.
-
-## Order of work
-
-1. Read \`website-build-prompt.md\` in full.
-2. If \`content/website-content.md\` is missing or empty, do the task in \`content-prompt.md\` first, using web search, and save the complete result there. Then stop and ask me to check the facts before you build.
-3. ${shots.length?'Look at each image in `screenshots/` and open':'Open'} each reference website if you can.
-4. Follow section 8 of \`website-build-prompt.md\`.
-
+- **Phase 1:** save the deliverables as Markdown files in \`phase-1/\`, one file per deliverable in the order the brief lists them (for example \`phase-1/01-contractor-verification.md\`). Put the complete page content in \`phase-1/07-website-content.md\`. Give me a short summary in this chat, then stop and wait for my approval.
+- **Reputation flag:** if the BBB and reputation check flags the contractor, save the report as \`phase-1/02-reputation-report.md\`, tell me why, and stop.
+- **Phase 2:** build the website in \`site/\`. Put the QA report in \`site/QA-REPORT.md\` and the Cloudflare Pages-ready archive in \`dist/site.zip\`.
+${shots.length?'- **Design screenshots:** in `screenshots/`. Open each one before planning the design.\n':''}
 ## Rules
 
-- Never invent contact details, reviews, licences, prices or statistics. Use clearly marked placeholders.
-- Do not copy text, logos, photos or code from the reference websites.
+- Use web search for all research and cite every source URL.
+- Every call button uses our number, ${phone}. Never use the contractor's phone number in a call to action.
+- Never invent statistics, reviews, credentials, addresses or prices.
+- Do not deploy or publish anything. Ask me first.
 - Keep all work inside this folder.
-`;
-  const readme=`# ${site}: website build kit
+${skip?'\nPhase 1 is already approved: the content is at the end of `roofing-website-prompt.md`. Start Phase 2.\n':''}`;
+  const readme=`# ${site}: roofing website kit
 
 ## Start
 
 - **Windows:** double-click \`Start Engine.bat\`.
 - **Mac:** double-click \`Start Engine.command\`. The first time, macOS may block it because it was downloaded. Right-click it and choose Open, or go to System Settings > Privacy & Security and click Open Anyway.
 
-The script checks for Node.js${''} (and Git on Windows), offers to install Claude Code if it is missing, then starts Claude Code in this folder with the instruction to read \`CLAUDE.md\`.
+The script checks for Node.js (and Git on Windows), offers to install Claude Code if it is missing, then starts Claude Code in this folder. Claude Code reads \`CLAUDE.md\` and starts work.
 
 You need a Claude account that includes Claude Code (Pro, Max, Team or Enterprise) or an Anthropic Console account. Claude Code asks you to sign in the first time.
+
+## How the run goes
+
+1. **Phase 1:** Claude Code researches the contractor, checks the BBB, does keyword and local research, and writes all the content into \`phase-1/\`. It stops so you can review.
+2. Reply **"Phase 1 approved, start Phase 2"** (or ask for changes).
+3. **Phase 2:** it builds the website in \`site/\` and a Cloudflare Pages-ready zip in \`dist/\`.
 
 ## Without the script
 
 Open a terminal in this folder and run:
 
-    claude "Read CLAUDE.md and follow it to build the website."
-
-## What you get
-
-- \`site/\`: the finished website, with \`DESIGN-PLAN.md\`, \`README.md\` (how to deploy it) and \`TODO.md\` (placeholders to fill in).
-- \`content/website-content.md\`: the page content, if Claude Code had to write it.
-
-## Deploy on Vercel
-
-Push the \`site/\` folder to a GitHub repository and import it in Vercel. \`site/README.md\` has the exact steps for the code that was built.
+    claude "Read CLAUDE.md and follow it."
 `;
   const f=[['README.md',readme],['CLAUDE.md',claude],['AGENTS.md','# Instructions\n\nRead `CLAUDE.md`. The same instructions apply to any coding agent working in this folder.\n'],
-    ['website-build-prompt.md',b2.plain],['content-prompt.md',c1.plain],['Start Engine.bat',BAT],['Start Engine.command',CMD,0o755]];
-  if(content)f.push(['content/website-content.md',content+'\n']);
+    ['roofing-website-prompt.md',pf],['Start Engine.bat',BAT],['Start Engine.command',CMD,0o755]];
   return {site,f};
 }
 $('kit').addEventListener('click',async()=>{
   if(!window.JSZip){toast('Zip support failed to load. Reload the page and try again.');return}
-  const {site,f}=kitFiles(),dir=(slugify(site)||'website')+'-build-kit/',z=new JSZip();
-  for(const [n,d,mode] of f)z.file(dir+n,d,mode?{unixPermissions:mode}:{unixPermissions:0o644});
+  const {site,f}=kitFiles(),dir=(slugify(site)||'roofing-website')+'-kit/',z=new JSZip();
+  for(const [n,d,mode] of f)z.file(dir+n,d,{unixPermissions:mode||0o644});
   shots.forEach((s,i)=>z.file(dir+'screenshots/'+shotName(s,i),s.file,{unixPermissions:0o644}));
-  const blob=await z.generateAsync({type:'blob',platform:'UNIX'});
-  saveFile(dir.slice(0,-1)+'.zip',blob);
+  saveFile(dir.slice(0,-1)+'.zip',await z.generateAsync({type:'blob',platform:'UNIX'}));
 });
 
 // ---------- ChatGPT connection (needs the /api/chat function on Vercel) ----------
-let gptCfg=null,polls={};
-const G=()=>state.gpt||(state.gpt={});
+let gptCfg=null,pollT=null;
+const C=()=>state.chat||(state.chat={turns:[],job:null,lastId:null});
 const nS=n=>n+' web search'+(n===1?'':'es');
 const fmtT=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const running=()=>{const j=C().job;return !!j&&['queued','in_progress'].includes(j.status)};
 async function gptCheck(){
   if(gptCfg)return gptCfg;
   try{const r=await fetch('/api/chat',{cache:'no-store'});const j=await r.json();gptCfg=j.configured?{ok:true,model:j.model}:{ok:false,msg:'The server is set up but missing OPENAI_API_KEY or APP_PASSWORD. Add them in Vercel > Settings > Environment Variables, then redeploy.'}}
@@ -1494,86 +1330,95 @@ async function gptApi(body){
   if(!r.ok)throw new Error(j.error||('Error '+r.status));return j;
 }
 function gptStatus(msg,err){$('gptStatus').textContent=msg;$('gptStatus').classList.toggle('err',!!err)}
-async function gptShow(){
-  const n=state.step,job=G()[n],running=job&&(job.status==='queued'||job.status==='in_progress');
-  $('gptImgWrap').hidden=n!==2||!shots.length;
-  $('gptRun').textContent=job?.text?`Run step ${n} again`:`Run step ${n} with ChatGPT`;
-  $('gptRun').hidden=!!running;$('gptStop').hidden=!running;
-  $('gptOut').textContent=job?.text||'';
-  $('gptAct').hidden=!job?.text;$('gptUse').hidden=n!==1;
-  $('gptDl').textContent='Download '+(n===1?'website-content.md':'website-build-answer.md');
-  const c=await gptCheck();
-  if(!c.ok){$('gptRun').disabled=true;gptStatus(c.msg,true);return}
-  $('gptRun').disabled=false;
-  if(running){gptStatus(`Working… ${fmtT(Date.now()-job.started)}${job.searches?' · '+nS(job.searches):''}. You can leave this tab open or come back later.`);if(!polls[n])gptPoll(n)}
-  else if(job?.error)gptStatus(job.error,true);
-  else if(job?.text)gptStatus(`Done in ${fmtT((job.ended||Date.now())-job.started)}${job.searches?' · '+nS(job.searches):''} · ${c.model}`);
-  else gptStatus(n===1?`Sends the step 1 prompt to ${c.model}. Research with web search can take 5 to 15 minutes.`:`Sends the step 2 prompt${shots.length?' and screenshots':''} to ${c.model}. The answer is the design plan and the code.`);
+function renderTurns(){
+  const c=C();
+  $('turns').innerHTML=c.turns.map((t,i)=>t.role==='user'
+    ?`<div class="turn you"><h3>You</h3><pre class="mono">${esc(t.short||t.text)}</pre></div>`
+    :`<div class="turn"><h3>ChatGPT<span class="bar"><button class="btn" type="button" data-copy="${i}">Copy</button><button class="btn" type="button" data-save="${i}">Download</button></span></h3><pre class="mono">${esc(t.text)}</pre></div>`).join('');
 }
-function gptPoll(n){
-  clearTimeout(polls[n]);
-  polls[n]=setTimeout(async()=>{
-    const job=G()[n];if(!job)return;
-    try{const j=await gptApi({action:'poll',id:job.id});Object.assign(job,{status:j.status,searches:j.searches,text:j.text||job.text,error:j.error})}
-    catch(e){job.netErr=(job.netErr||0)+1;if(job.netErr>5){job.status='failed';job.error=e.message}}
-    const done=!['queued','in_progress'].includes(job.status);
-    if(done){job.ended=Date.now();delete polls[n];if(job.status==='completed')toast('ChatGPT finished step '+n)}
-    else gptPoll(n);
-    save();if(state.step===n&&curTab==='gpt')gptShow();
+async function gptShow(){
+  const c=C(),busy=running(),started=c.turns.length>0;
+  $('gptImgWrap').hidden=!shots.length||started;
+  $('gptRun').hidden=started||busy;$('gptStop').hidden=!busy;$('gptNew').hidden=!started||busy;
+  $('replyBox').hidden=!started||busy||!c.lastId;
+  renderTurns();
+  const cfg=await gptCheck();
+  if(!cfg.ok){$('gptRun').disabled=true;gptStatus(cfg.msg,true);return}
+  $('gptRun').disabled=false;
+  const j=c.job;
+  if(busy){gptStatus(`Working… ${fmtT(Date.now()-j.started)}${j.searches?' · '+nS(j.searches):''}. You can leave this tab open or come back later.`);if(!pollT)gptPoll()}
+  else if(j?.error)gptStatus(j.error,true);
+  else if(started)gptStatus(`Reply below. Phase 1 stops for your approval, and so does a contractor reputation flag. · ${cfg.model}`);
+  else gptStatus(`Sends the prompt${shots.length?' and screenshots':''} to ${cfg.model}. Phase 1 research with web search can take 5 to 15 minutes.`);
+}
+function gptPoll(){
+  clearTimeout(pollT);
+  pollT=setTimeout(async()=>{
+    const c=C(),j=c.job;if(!j){pollT=null;return}
+    try{const r=await gptApi({action:'poll',id:j.id});Object.assign(j,{status:r.status,searches:r.searches,error:r.error});if(r.text)j.text=r.text;j.netErr=0}
+    catch(e){j.netErr=(j.netErr||0)+1;if(j.netErr>5){j.status='failed';j.error=e.message}}
+    if(running())gptPoll();
+    else{pollT=null;
+      if(j.text){c.turns.push({role:'assistant',text:j.text+(j.status!=='completed'&&j.error?'\n\n['+j.error+']':'')});if(j.status==='completed'){c.lastId=j.id;toast('ChatGPT replied')}}
+      if(j.status!=='completed'&&!j.text&&c.turns.at(-1)?.role==='user'){const u=c.turns.pop();if(c.turns.length)$('reply').value=u.text}
+    }
+    save();if(curTab==='gpt')gptShow();
   },4000);
 }
-// shrink screenshots so the request stays under Vercel's 4.5 MB body limit
 async function shotData(s){
   const img=await createImageBitmap(s.file);let w=img.width,h=img.height;const k=Math.min(1,1280/w,4096/h);w=Math.round(w*k);h=Math.round(h*k);
-  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
-  return c.toDataURL('image/jpeg',.8);
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+  return cv.toDataURL('image/jpeg',.8);
 }
-$('gptRun').addEventListener('click',async()=>{
-  const n=state.step;
+async function gptSend(text,first){
+  const c=C();
   if(!$('gptPw').value){gptStatus('Enter the password first.',true);$('gptPw').focus();return}
-  if(n===2&&!wv('content').trim()){
-    if(G()[1]?.text){web().content=G()[1].text;renderStep2();update();toast('Added the step 1 answer as the website content')}
-    else{gptStatus('Add the website content first: run step 1 here, or paste the content into "Website content" in step 2.',true);return}
-  }
-  $('gptRun').disabled=true;gptStatus('Starting…');
+  $('gptRun').disabled=$('send').disabled=true;gptStatus('Sending…');
   try{
     let images=[];
-    if(n===2&&shots.length&&$('gptImg').checked){images=await Promise.all(shots.map(shotData));
+    if(first&&shots.length&&$('gptImg').checked){images=await Promise.all(shots.map(shotData));
       if(images.join('').length>4.2e6)throw new Error('The screenshots are too large to send together. Remove some and try again.')}
-    const note='\n\n---\n\nNote: this prompt runs as a single request and I cannot reply, so do not ask me questions or wait for approval. State any assumptions and complete the whole deliverable in this answer.';
-    const prompt=cur.plain.replace('Show me the design plan first, then write the code.','Give the design plan first, then the complete code, in this one answer.')+note;
-    const j=await gptApi({action:'start',prompt,images,webSearch:$('gptWeb').checked});
-    G()[n]={id:j.id,status:j.status,started:Date.now(),text:'',searches:0};save();gptPoll(n);
-  }catch(e){$('gptRun').disabled=false;gptStatus(e.message,true);return}
-  $('gptRun').disabled=false;gptShow();
+    const r=await gptApi({action:'start',prompt:text,images,webSearch:$('gptWeb').checked,previousId:first?null:c.lastId});
+    c.turns.push(first?{role:'user',text,short:`Master prompt sent (${text.split(/\s+/).length.toLocaleString()} words${images.length?', '+images.length+' screenshot'+(images.length>1?'s':''):''}).`}:{role:'user',text});
+    c.job={id:r.id,status:r.status,started:Date.now(),searches:0,text:''};
+    if(!first)$('reply').value='';
+    save();gptPoll();
+  }catch(e){gptStatus(e.message,true)}
+  $('gptRun').disabled=$('send').disabled=false;
+  if(C().job&&running())gptShow();
+}
+$('gptRun').addEventListener('click',()=>{
+  if(cur.missing&&/Still blank/.test(cur.missing)){gptStatus('Fill in the required fields first. '+cur.missing,true);return}
+  gptSend(cur.plain,true);
 });
+$('send').addEventListener('click',()=>{const t=$('reply').value.trim();if(!t){$('reply').focus();return}gptSend(t,false)});
+$('qApprove').addEventListener('click',()=>{$('reply').value='Phase 1 is approved. Begin Phase 2 now.';$('send').click()});
+$('qProceed').addEventListener('click',()=>{$('reply').value='I have reviewed the reputation report. Proceed with this contractor and continue Phase 1.';$('send').click()});
 $('gptStop').addEventListener('click',async()=>{
-  const n=state.step,job=G()[n];if(!job)return;
-  try{const j=await gptApi({action:'cancel',id:job.id});job.status=j.status||'cancelled'}catch(e){job.status='cancelled'}
-  job.error='Stopped.';job.ended=Date.now();clearTimeout(polls[n]);delete polls[n];save();gptShow();
+  const c=C(),j=c.job;if(!j)return;
+  try{await gptApi({action:'cancel',id:j.id})}catch(e){}
+  j.status='cancelled';j.error='Stopped.';clearTimeout(pollT);pollT=null;
+  if(c.turns.at(-1)?.role==='user'){const u=c.turns.pop();if(c.turns.length)$('reply').value=u.text}
+  save();gptShow();
 });
-$('gptPw').value=(()=>{try{return localStorage.getItem('skillprompt-pw')||''}catch(e){return ''}})();
-$('gptPw').addEventListener('input',e=>{try{localStorage.setItem('skillprompt-pw',e.target.value)}catch(_){}});
-$('gptCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(G()[state.step]?.text||'');toast('Answer copied')}catch(e){toast('Copy failed, select the text instead')}});
-$('gptDl').addEventListener('click',()=>saveFile(state.step===1?'website-content.md':'website-build-answer.md',G()[state.step]?.text||''));
-$('gptUse').addEventListener('click',()=>{const t=G()[1]?.text;if(!t)return;web().content=t;showStep(2);tab('raw');window.scrollTo({top:0,behavior:'smooth'});toast('Step 1 answer added as the website content')});
-if(!window.claude?.use)$('dl').hidden=false;
-window.claude?.use?.('downloads').then(d=>{if(!d)return;dlApi=d;$('dl').hidden=false}).catch(()=>{});
+$('gptNew').addEventListener('click',()=>{
+  if($('gptNew').dataset.arm!=='1'){$('gptNew').dataset.arm='1';$('gptNew').textContent='Click again: clears this chat';setTimeout(()=>{$('gptNew').dataset.arm='';$('gptNew').textContent='New chat'},3000);return}
+  $('gptNew').dataset.arm='';$('gptNew').textContent='New chat';state.chat={turns:[],job:null,lastId:null};save();gptShow();
+});
+$('turns').addEventListener('click',async e=>{
+  const c=C(),i=e.target.dataset?.copy??e.target.dataset?.save;if(i==null)return;const t=c.turns[+i]?.text||'';
+  if(e.target.dataset.copy!=null)toast(await copyText(t)?'Answer copied':'Copy failed, select the text instead');
+  else saveFile(`chatgpt-answer-${+i}.md`,t);
+});
+$('dlChat').addEventListener('click',()=>saveFile(cur.slug+'-chat.md',C().turns.map(t=>(t.role==='user'?'## You\n\n':'## ChatGPT\n\n')+t.text).join('\n\n---\n\n')));
+$('gptPw').value=(()=>{try{return localStorage.getItem('roofsite-pw')||''}catch(e){return ''}})();
+$('gptPw').addEventListener('input',e=>{try{localStorage.setItem('roofsite-pw',e.target.value)}catch(_){}});
 
 // ---------- boot ----------
-function start(d){
-  try{const s=JSON.parse(localStorage.getItem(STORE));if(s){lib=Array.isArray(s.lib)?s.lib:[];state={...state,...s.state}}
-    else{const old=JSON.parse(localStorage.getItem('roofprompt-draft'));if(old){const{mode,slug,...rest}=old;state.vals.roofing=rest;state.mode=mode||'skill';if(slug)state.slugs.roofing=slug}}}catch(e){}
-  if(d&&d.state)state={...state,...d.state};
-  if(!skills().some(s=>s.id===state.sel))state.sel='roofing';
-  if(state.step!==2)state.step=1;
-  renderSelect();renderFields();showStep(state.step);
-  for(const n of [1,2]){const j=G()[n];if(j&&['queued','in_progress'].includes(j.status))gptCheck().then(c=>c.ok&&gptPoll(n))}
-}
-window.claude?.hot?.snapshot?.(()=>({state}));
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+try{const s=JSON.parse(localStorage.getItem(STORE));if(s){state={...state,...s};if(!Array.isArray(state.refs)||!state.refs.length)state.refs=[{url:'',note:''}]}}catch(e){}
+renderForm();
+if(running())gptCheck().then(c=>c.ok&&gptPoll());
 }
 </script>
-
 </body>
 </html>

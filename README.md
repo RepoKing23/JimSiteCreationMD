@@ -1,11 +1,8 @@
-# Skill prompt builder
+# Roofing website prompt builder
 
-A single page (`index.html`) that builds two prompts:
+A single page (`index.html`) with one form. Fill it in and it builds the **V2 master prompt** for a local roofing website (Phase 1: research, BBB check, SEO content; Phase 2: design and static HTML build).
 
-1. **Content prompt**: researches the local market and writes the website copy.
-2. **Website build prompt**: turns that copy, inspiration websites and screenshots into a prompt that builds the site.
-
-Each prompt can be copied, downloaded, opened in ChatGPT, run directly against the OpenAI API, or downloaded as a Claude Code kit.
+The prompt can be downloaded as `.md`, copied, opened in ChatGPT, run in the ChatGPT tab through the OpenAI API (with replies, so the Phase 1 approval stop works), or downloaded as a Claude Code kit with `Start Engine` launch scripts.
 
 ## Deploy on Vercel
 

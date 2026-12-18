@@ -1,7 +1,8 @@
 // ChatGPT connection for the Skill prompt builder.
 // The OpenAI key and the password stay on the server (Vercel environment variables).
 // Jobs run in OpenAI's background mode, so long research tasks don't hit Vercel's time limit:
-// the page starts a job, then polls it every few seconds.
+// the page starts a job, then polls it every few seconds. Replies continue the same
+// conversation with previous_response_id, so the two approval stops in the prompt work.
 import { createHash, timingSafeEqual } from 'node:crypto';
 
 const OPENAI = 'https://api.openai.com/v1/responses';
@@ -81,6 +82,11 @@ export async function POST(request) {
         store: true, // required by background mode; OpenAI keeps the job so it can be polled
       };
       if (body.webSearch) payload.tools = [{ type: 'web_search' }];
+      // Follow-up message in the same conversation (e.g. "Phase 1 approved, start Phase 2").
+      if (body.previousId) {
+        if (!/^resp_[A-Za-z0-9_-]+$/.test(String(body.previousId))) return json({ error: 'Unknown conversation.' }, 400);
+        payload.previous_response_id = String(body.previousId);
+      }
       return json(summarise(await openai('', { method: 'POST', body: JSON.stringify(payload) })));
     }
 
