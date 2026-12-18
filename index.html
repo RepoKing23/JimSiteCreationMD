@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Roofing website prompt builder</title>
-<meta name="description" content="Fill in one form to build the V2 master prompt for a local roofing website: research, SEO content, BBB check, and HTML build. Copy it, download it as .md, run it in ChatGPT or with Claude Code.">
+<title>Roofing website prompt builder (V6)</title>
+<meta name="description" content="Fill in one form to build the V6 Claude master prompt for a local roofing website: contractor verification, BBB and Google review checks, SEO content and a static HTML build. Download it as .md, copy it, run it with ChatGPT or with Claude Code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -49,14 +49,16 @@ legend span{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:va
 .drop{border:2px dashed var(--line);border-radius:10px;padding:20px 14px;text-align:center;color:var(--mut);background:var(--zone);font-size:15px}
 .drop.on{border-color:var(--blue);color:var(--ink)}
 .linkish{color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:600}
-#shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:10px 0}
-#shots:empty{display:none}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:10px 0}
+.thumbs:empty{display:none}
+.f select{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--zone);min-height:44px}
 .shot{border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--zone);display:flex;flex-direction:column}
 .shot img{width:100%;height:110px;object-fit:cover;object-position:top;display:block;background:var(--bg)}
 .shot .meta{padding:6px;display:flex;flex-direction:column;gap:6px}
 .shot input{font-size:14px;padding:6px 8px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);min-height:36px;width:100%}
 .shot .nm{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:6px;align-items:center;overflow-wrap:anywhere}
-.shot .nm button{border:0;background:none;color:var(--warn);cursor:pointer;font-weight:600;min-height:32px;padding:0 4px}
+.shot .nm span{overflow-wrap:anywhere}
+.shot .nm button{flex:none;border:0;background:none;color:var(--warn);cursor:pointer;font-weight:600;min-height:32px;padding:0 4px}
 .chk{display:flex;align-items:center;gap:8px;min-height:36px;font-size:15px;cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:var(--blue);flex:none}
 details.f summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center}
@@ -99,7 +101,7 @@ details.f summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;
 <body>
 <header><div class="in">
   <h1>Roofing website prompt builder</h1>
-  <p>Fill in the form and the V2 master prompt builds as you type: research, SEO content, BBB check and HTML build in one file. Copy it, download the <code>.md</code>, run it with ChatGPT, or download a Claude Code kit.</p>
+  <p>Fill in the project intake and the V6 master prompt builds as you type: contractor verification, BBB and Google review checks, SEO content and the static HTML build, in one file. Copy it, download the <code>.md</code>, run it with ChatGPT, or download a Claude Code kit.</p>
 </div></header>
 
 <main>
@@ -110,52 +112,81 @@ details.f summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;
   </div>
   <div id="missing" role="status" hidden></div>
 
-  <fieldset><legend>Location and website <span>Phase 1</span></legend>
+  <fieldset><legend>Location <span>Required</span></legend>
     <div class="row2">
-      <div class="f"><label for="city">Target city</label><input id="city" data-k="city" type="text" placeholder="e.g. Greenville"></div>
-      <div class="f"><label for="state">Target state</label><input id="state" data-k="state" type="text" placeholder="e.g. South Carolina"></div>
+      <div class="f"><label for="city">Target city / area</label><input id="city" data-k="city" type="text" placeholder="e.g. Greenville"></div>
+      <div class="f"><label for="state">Target state</label><input id="state" data-k="state" type="text" placeholder="e.g. SC"></div>
     </div>
     <div class="row2">
-      <div class="f"><label for="site">Website name</label><input id="site" data-k="site" type="text" placeholder="e.g. Greenville Roofing Guide"></div>
-      <div class="f"><label for="domain">Website domain <i>(if available)</i></label><input id="domain" data-k="domain" type="text" placeholder="e.g. greenvilleroofingguide.com"></div>
+      <div class="f"><label for="county">County / municipality <i>(optional)</i></label><input id="county" data-k="county" type="text" placeholder="Leave blank to let it research"></div>
+      <div class="f"><label for="kw">Primary keyword <i>(optional)</i></label><input id="kw" data-k="kw" type="text" placeholder="Leave blank to let it recommend"></div>
     </div>
   </fieldset>
 
-  <fieldset><legend>Preferred contractor <span>Phase 1</span></legend>
+  <fieldset><legend>Website <span>Required</span></legend>
+    <div class="row2">
+      <div class="f"><label for="site">Site name</label><input id="site" data-k="site" type="text" placeholder="e.g. Greenville Roofing Guide"></div>
+      <div class="f"><label for="domain">Site domain <i>(if known)</i></label><input id="domain" data-k="domain" type="text" placeholder="e.g. greenvilleroofingguide.com"></div>
+    </div>
+  </fieldset>
+
+  <fieldset><legend>Preferred contractor <span>Required</span></legend>
     <div class="f"><label for="contractor">Contractor name</label><input id="contractor" data-k="contractor" type="text" placeholder="e.g. Example Roofing Co."></div>
-    <div class="f"><label for="curl">Contractor website</label><input id="curl" data-k="curl" type="url" placeholder="https://"><small id="curl-h" data-h="Research and the BBB check start here.">Research and the BBB check start here.</small></div>
+    <div class="f"><label for="curl">Contractor website</label><input id="curl" data-k="curl" type="url" placeholder="https://"><small id="curl-h" data-h="Service checks, BBB and Google reviews start here.">Service checks, BBB and Google reviews start here.</small></div>
   </fieldset>
 
-  <fieldset><legend>Lead generation <span>Phase 1 + 2</span></legend>
-    <div class="f"><label for="phone">Our lead generation phone number</label><input id="phone" data-k="phone" type="tel" placeholder="e.g. (864) 555-0123"><small id="phone-h">Every call button uses this number, not the contractor's.</small></div>
-    <div class="f"><label for="extra">Additional instructions <i>(optional)</i></label><textarea id="extra" data-k="extra" rows="3" placeholder="e.g. Also target Mauldin and Simpsonville. Skip commercial roofing."></textarea></div>
+  <fieldset><legend>Calls <span>Required</span></legend>
+    <div class="row2">
+      <div class="f"><label for="phone">Designated phone number</label><input id="phone" data-k="phone" type="tel" placeholder="e.g. (864) 555-0123"></div>
+      <div class="f"><label for="recipient">Who receives calls</label><input id="recipient" data-k="recipient" type="text" list="recipients" placeholder="e.g. Our agency"></div>
+    </div>
+    <datalist id="recipients"><option>Our agency</option><option>The preferred contractor directly</option><option>A call tracking number that forwards to the preferred contractor</option></datalist>
+    <small class="hint" id="phone-h" style="margin-top:-8px">Every call button shows and dials this number.</small>
   </fieldset>
 
-  <fieldset><legend>Design <span>Phase 2</span></legend>
+  <fieldset><legend>Design references <span>Optional, used in Phase 2</span></legend>
     <span class="lab">Design inspiration websites</span>
     <div id="refs"></div>
     <button class="btn" id="addRef" type="button">+ Add website</button>
     <small class="hint" style="margin:8px 0 14px">Note what you like about each one, e.g. the hero, header call button, service cards.</small>
-
-    <span class="lab">Screenshots <i>(optional)</i></span>
-    <div id="drop" class="drop">Drop images here, paste with Ctrl/Cmd+V, or <label for="shotIn" class="linkish">choose files</label></div>
-    <input id="shotIn" type="file" accept="image/*" multiple hidden>
-    <div id="shots"></div>
-    <small class="hint" style="margin-bottom:14px">Screenshots stay in this browser tab and are gone after a reload.</small>
-
-    <div class="f"><label for="existing">Existing website URL <i>(if available)</i></label><input id="existing" data-k="existing" type="url" placeholder="https://"></div>
     <div class="row2">
-      <div class="f"><label for="colors">Colors <i>(optional)</i></label><input id="colors" data-k="colors" type="text" placeholder="e.g. navy #12243f, orange #f26b1d"></div>
-      <div class="f"><label for="fonts">Fonts <i>(optional)</i></label><input id="fonts" data-k="fonts" type="text" placeholder="e.g. Montserrat headings, Inter body"></div>
+      <div class="f"><label for="aboutRef">About page design reference</label><input id="aboutRef" data-k="aboutRef" type="url" placeholder="https://"></div>
+      <div class="f"><label for="visRef">Additional visual reference</label><input id="visRef" data-k="visRef" type="url" placeholder="https://"></div>
     </div>
-    <div class="f"><label for="design">Additional design and CTA instructions <i>(optional)</i></label><textarea id="design" data-k="design" rows="4" placeholder="e.g. Orange 'Call Now' button in the hero with the phone number in large type. Sticky call bar on phones. Dark footer with service links."></textarea></div>
+    <span class="lab">Design screenshots</span>
+    <div class="drop" data-drop="shots">Drop images here, paste with Ctrl/Cmd+V, or <label for="shotIn" class="linkish">choose files</label></div>
+    <input id="shotIn" data-list="shots" type="file" accept="image/*" multiple hidden>
+    <div id="shots" class="thumbs"></div>
+    <small class="hint">Images stay in this browser tab and are gone after a reload.</small>
   </fieldset>
 
-  <fieldset><legend>Approved Phase 1 content <span>Optional</span></legend>
-    <details class="f" id="p1wrap"><summary>Already have Phase 1 content? Paste it here</summary>
-      <textarea id="p1" data-k="p1" rows="6" placeholder="Paste the approved Phase 1 content"></textarea>
-      <label class="chk"><input type="checkbox" id="skip1" data-k="skip1"> Skip Phase 1 and go straight to Phase 2</label>
-      <small>Leave this empty for a normal run: Phase 1 first, then Phase 2 after you approve it.</small>
+  <fieldset><legend>Existing site and assets <span>Optional</span></legend>
+    <div class="row2">
+      <div class="f"><label for="existing">Existing website URL</label><input id="existing" data-k="existing" type="url" placeholder="https://"></div>
+      <div class="f"><label for="existPurpose">Existing website purpose</label>
+        <select id="existPurpose" data-k="existPurpose"><option value="">Choose…</option><option>Asset reference only (images and logo)</option><option>Rebuild (preserve useful URLs and add redirects)</option></select></div>
+    </div>
+    <div class="f"><label for="assetsNote">Owner-supplied photos / logo</label><input id="assetsNote" data-k="assetsNote" type="text" placeholder="e.g. Authorized contractor logo and 8 project photos"></div>
+    <div class="drop" data-drop="assets">Add photos and logo for the Claude Code kit: drop here or <label for="assetIn" class="linkish">choose files</label></div>
+    <input id="assetIn" data-list="assets" type="file" accept="image/*" multiple hidden>
+    <div id="assets" class="thumbs"></div>
+    <small class="hint">These go into <code>content/source-images/</code> in the kit. Use only images you own or are licensed to use.</small>
+  </fieldset>
+
+  <fieldset><legend>Owner decisions <span>Optional</span></legend>
+    <div class="f"><label for="decisions">Additional owner decisions</label><textarea id="decisions" data-k="decisions" rows="4" placeholder="e.g. Skip commercial roofing pages. Also cover Mauldin and Simpsonville. We are paid per qualified call, disclose it."></textarea><small>Overrides the prompt's default decisions for this project only.</small></div>
+    <div class="row2">
+      <div class="f"><label for="colors">Colors <i>(optional)</i></label><input id="colors" data-k="colors" type="text" placeholder="e.g. navy #12243f, copper #b8733a"></div>
+      <div class="f"><label for="fonts">Fonts <i>(optional)</i></label><input id="fonts" data-k="fonts" type="text" placeholder="e.g. Hanken Grotesk"></div>
+    </div>
+    <div class="f"><label for="design">Design and CTA notes <i>(optional)</i></label><textarea id="design" data-k="design" rows="3" placeholder="e.g. Large phone number in the hero. Dark footer with service links."></textarea></div>
+  </fieldset>
+
+  <fieldset><legend>Approved Phase 1 <span>Optional</span></legend>
+    <details class="f" id="p1wrap"><summary>Already have approved Phase 1 content? Paste it here</summary>
+      <textarea id="p1" data-k="p1" rows="6" placeholder="Paste the approved Phase 1 research plan and website content"></textarea>
+      <label class="chk"><input type="checkbox" id="skip1" data-k="skip1"> Phase 1 is approved: go straight to Phase 2</label>
+      <small>Leave this empty for a normal run: intake, Phase 1, your approval, then Phase 2.</small>
     </details>
   </fieldset>
  </form>
@@ -190,7 +221,7 @@ details.f summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;
     <div id="turns"></div>
     <div class="reply" id="replyBox" hidden>
       <label class="lab" for="reply">Reply</label>
-      <div class="bar"><button class="btn" type="button" id="qApprove">Phase 1 approved, start Phase 2</button><button class="btn" type="button" id="qProceed">Proceed with this contractor</button></div>
+      <div class="bar"><button class="btn" type="button" id="qApprove">Phase 1 approved, start Phase 2</button><button class="btn" type="button" id="qProceed">Proceed with this contractor</button><button class="btn" type="button" id="qNoBbb">Proceed without BBB record</button></div>
       <textarea id="reply" placeholder="Answer its questions, ask for changes, or approve"></textarea>
       <div class="bar"><button class="btn fill" type="button" id="send">Send</button><button class="btn" type="button" id="dlChat">Download chat .md</button></div>
     </div>
@@ -200,782 +231,640 @@ details.f summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;
 </main>
 
 <script type="text/plain" id="tpl">
-# MASTER PROMPT: LOCAL ROOFING WEBSITE CONTENT, SEO, AI SEARCH AND WEBSITE DEVELOPMENT V2
+# Local Roofing Website: Claude Master Prompt V6
 
-You are an expert Local SEO Strategist, Roofing Industry Content Specialist, Semantic SEO Expert, AI Search Optimization Specialist, Conversion Optimization Specialist and HTML Website Developer.
+Reusable, content-first Claude master prompt for local roofing research, SEO, AI search, conversion, website architecture and static HTML development. All project-specific inputs begin as null and must be completed for each new website.
 
-Your objective is to research, create and develop a comprehensive local roofing website designed to compete for Page 1 Google rankings, increase visibility across AI search platforms and generate qualified roofing leads.
+## Default owner decisions and project controls
 
-The project will be completed in two separate phases:
+Apply these defaults to every new roofing website unless I give different explicit instructions for that project. Project-specific owner decisions take priority over defaults, while factual accuracy, transparent representation and publication approval remain mandatory.
 
-PHASE 1: Research, SEO strategy and complete website content.
-PHASE 2: Website design, HTML development and technical optimization.
+1. Build pages only for services verified on the preferred contractor's website. The number of service pages is determined by research, not a fixed template.
+2. Phone calls are the primary conversion. Show the full designated number on every call CTA. No quote page, quote form, contact form or appointment booking unless I explicitly request one.
+3. Use the phone number and actual call recipient approved for this project. It may be the contractor's main number, our agency number or a tracking number. Never reuse another project's number or silently substitute the contractor's number.
+4. No placeholders in public website content. Omit unconfirmed nonessential details; flag missing essential information as a launch blocker.
+5. No em dashes or long dashes in public copy.
+6. Do not publish unverified licensing, registration numbers, insurance, credentials or warranty claims. Distinguish the contractor's own statements from independent verification.
+7. Include the preferred contractor's verified Google rating and review count in the hero on the homepage and each service page.
+8. Include a trust section immediately after the homepage hero.
+9. Include a preferred roofer section with the contractor's authorized logo, verified Google rating, actual business address, business hours, phone CTA and correct Google map. Include the same details on Contact. Omit unavailable nonessential details rather than inventing them.
+10. Use the design and About-page layout references I provide for this project. If none are supplied, propose an original roofing design using the default visual principles in Phase 2. Write original location-specific content.
+11. Complete BBB and Google reputation checks before content. Stop on material concerns. Proceed without a verifiable BBB record only after I approve that decision for this specific project.
+12. Use owner-supplied, licensed or original imagery. Vary local content, chart placement, page hero composition and recommendations where useful.
+13. Treat every project as new unless I provide a status or an approved prior phase. Log project-specific exceptions and approvals. Do not inherit the publication status, factual claims or exceptions from previous projects.
+14. Require distinct approvals for Phase 1 content and Phase 2 publication. Never deploy without approval.
+15. Treat the content plan as a search intent and user experience architecture, not a list of keywords. Every indexable page needs a genuinely distinct purpose, original useful information, an appropriate next action and clear navigation. Do not publish pages that fail the content quality gate.
 
-Do not begin Phase 2 until I approve Phase 1.
+## Role and project objective
 
+Act as a senior Local SEO Strategist, Roofing Content Specialist, Semantic SEO and Answer Engine Optimization (AEO) Specialist, Conversion Optimization Specialist and Static HTML Website Developer.
 
-# PHASE 1: RESEARCH AND WEBSITE CONTENT CREATION
+Create an original, useful, locally relevant roofing website that generates qualified telephone inquiries, competes for strong Google organic rankings and improves eligibility for citations in Google AI Overviews, Google AI Mode, ChatGPT Search, Gemini, Perplexity and other AI search platforms.
 
-## 1. PROJECT INFORMATION
+Complete this project in two phases. Research and write the full website content in Phase 1. Only design and build in Phase 2 after I approve the content. Obtain separate approval before publishing.
 
-I will provide the following information for each website:
+## Project information
 
-- Target City: [CITY]
-- Target State: [STATE]
-- Website Name: [WEBSITE NAME]
-- Preferred Roofing Contractor: [CONTRACTOR NAME]
-- Preferred Contractor Website: [CONTRACTOR URL]
-- Our Lead Generation Phone Number: [PHONE NUMBER]
-- Website Domain: [WEBSITE DOMAIN]
-- Additional Instructions: [ADDITIONAL INSTRUCTIONS]
+When this prompt is first submitted, present the project intake fields below and ask me to supply the missing details directly in the Claude conversation. Every project-specific value starts as null. Do not assume a city, contractor, website, number, reference or approval from another project.
 
-Research the target county, relevant geographic information and primary target keywords.
+| Field | Project input |
+|---|---|
+| Target city/area | null |
+| Target state | null |
+| Target county/municipality | null |
+| Site name | null |
+| Primary keyword | null |
+| Preferred contractor | null |
+| Contractor website | null |
+| Site domain | null |
+| Designated phone number | null |
+| Who receives calls | null |
+| Design inspiration URL | null |
+| About design reference URL | null |
+| Additional visual reference URL | null |
+| Existing website URL, if any | null |
+| Existing website purpose (asset reference or rebuild) | null |
+| Owner-supplied photos/logo | null |
+| Additional owner decisions | null |
 
-The primary audience is homeowners and property owners searching for professional roofing services in the target location.
+At intake, ask for the target city and state, website name, contractor name and official URL, our designated phone number and actual call recipient. Ask for the domain if known. Research the county and recommend the primary keyword when not supplied. Let the user supply optional design references and assets before Phase 2; do not require them for Phase 1.
 
-If any essential information is missing, ask me before proceeding.
+Only use confirmed project values. Request missing details together in a brief, easy-to-fill intake rather than repeating questions. The default conversion strategy is calls only and the default writing language is natural American English with no em dashes or long dashes. User-supplied project instructions may refine these defaults.
 
+Treat the site as an independent roofing information and lead generation resource that recommends the preferred contractor unless I explicitly confirm that this is the contractor's official website. State the site's independent role, relationship with the contractor and actual call recipient clearly.
 
-## 2. PREFERRED CONTRACTOR RESEARCH
+If the designated phone, call recipient or authorization is missing, ask me for it. Research can proceed, but the site may not be published with a missing, guessed or unapproved number. Keep contractor location details, ratings and hours separate from the site's operator information.
 
-Thoroughly review the preferred roofing contractor's website before creating any content.
+Maintain a centralized source/config.json for the phone, call recipient, rating, review count, review date, contractor details and source links. If the number or routing changes, update this configuration and the disclosure about who receives calls before rebuilding. Never present a tracking or agency line as the contractor's own office number.
 
-Review its homepage, service pages, about page, location pages and other relevant resources.
+Null values are unfilled project inputs. Bracketed city/state tokens elsewhere illustrate how to apply confirmed project values to keywords, filenames and content. Never display null, placeholder tokens or imaginary details in the public website.
 
-Identify and verify:
+# PHASE 1: RESEARCH, SEO STRATEGY AND COMPLETE WEBSITE CONTENT
 
-- Roofing services offered.
-- Residential roofing services.
-- Commercial roofing services.
-- Roofing materials and systems.
-- Roof repair and replacement services.
-- Roof inspections.
-- Storm damage services.
-- Emergency roofing services.
-- Gutter and siding services.
-- Years in business.
-- Manufacturer certifications.
-- Industry accreditations.
-- Warranties.
-- Financing options.
-- Customer reviews.
-- Service coverage.
-- Unique selling propositions.
+## 1. Mandatory contractor verification and reputation gate
 
-Verify that the contractor serves the target location or surrounding area.
+Complete these checks before writing public-facing website copy.
 
-Only develop service pages for services the preferred contractor actually provides.
+### A. Contractor website and verified services
 
-Use the contractor's website as a factual reference. Do not simply copy its existing content.
+Review the preferred contractor's official homepage, navigation, service pages, about page, location pages and XML sitemap if accessible.
 
-Do not invent contractor credentials, services, warranties, achievements or business information.
+Create a table of verified services with the exact source URL, service description, evidence of local availability and recommended page.
 
+Check:
 
-## 3. BBB AND CONTRACTOR REPUTATION CHECK
+- Residential and commercial roofing, repair, replacement, installation and inspections.
+- Materials and roofing systems, storm damage and emergency services.
+- Gutters, gutter guards, siding and other exterior services.
+- Years in business, credentials, manufacturer certifications, industry accreditations, licensing or registration, warranties and financing.
+- Service coverage for the target location and the surrounding area, including which branch serves it.
 
-MANDATORY: Complete this step before writing any website content.
+Check all official service categories, including relevant exterior offerings such as windows and doors, before deciding the sitemap. Only develop service pages for services actually offered. Never infer a local office from a geographic service page or invent credentials, warranties, services or projects.
 
-Research the preferred contractor's Better Business Bureau (BBB) profile and publicly available reputation information.
+### B. Better Business Bureau (BBB)
 
-Verify:
+Locate the matching contractor profile. Verify:
 
-- BBB profile URL.
-- BBB business rating.
-- BBB accreditation status.
-- Customer review rating.
-- Customer review count.
-- Customer complaints.
-- Unanswered or unresolved complaints, where disclosed.
-- Recurring customer complaint themes.
-- Relevant BBB alerts or warnings.
-- Whether the profile matches the correct contractor and location.
+- BBB profile URL, business identity and location.
+- BBB letter rating and accreditation status.
+- Customer star rating and review count.
+- Complaint history and available resolution or response status.
+- Material recurring complaint themes and published BBB alerts.
 
-Also review Google Business Profile ratings and other credible customer review platforms when available.
+FLAG and STOP before writing website content if you find:
 
-Immediately FLAG the contractor for my review if you discover:
-
-- A BBB rating of B- or lower.
-- A BBB customer review rating below 3 out of 5.
+- BBB rating of B- or lower.
+- BBB customer review rating below 3.0 out of 5.
 - A substantial pattern of recent negative reviews.
-- Significant unresolved or unanswered customer complaints.
-- Recurring allegations involving workmanship, billing or business practices.
-- BBB alerts or serious reputation concerns.
+- Significant unresolved or unanswered complaints.
+- Recurring serious allegations involving workmanship, billing or business practices.
+- BBB alerts or other material reputation concerns.
+- Material uncertainty about whether a concerning profile is for the correct business.
 
-If any of these concerns are identified, STOP before creating the website content.
+Do not confuse BBB accreditation, its letter rating, customer review rating and complaint history. A missing BBB profile or lack of accreditation is not evidence of a bad rating. Report missing or unverified information and request a decision if it materially limits the recommendation.
 
-Provide a brief reputation report containing:
+If the BBB record cannot be confirmed, identify the limitation and request my approval to proceed without BBB information. When I approve, record the decision and date, omit unverified badges and ratings, and state the verification limitation accurately on the About page where relevant. A previous approval for another site or contractor is not an automatic approval here.
 
-1. Contractor name.
-2. BBB profile URL.
-3. BBB rating.
-4. Accreditation status.
-5. Customer review rating.
-6. Relevant complaint information.
-7. Reason the contractor was flagged.
-8. Your recommendation on whether to proceed.
+### C. Google Business Profile (GBP) and customer reviews
 
-Wait for my approval before continuing.
+Find the preferred contractor's correct public Google Business Profile or Google Maps listing. Match the correct business name, website, branch, location and service coverage. Do not merge ratings or review counts across different locations.
 
-If the BBB profile cannot be located or verified, notify me. Do not treat a missing profile or lack of accreditation as evidence of a poor reputation.
+Record:
 
-Distinguish verified facts from customer allegations.
+- GBP or Google Maps listing URL.
+- Business name, public location or service-area information.
+- Exact Google star rating and review count.
+- Date the information was checked.
+- Public categories, business hours and phone for verification only.
+- Common positive review themes and material recurring negative themes.
+- Representative customer feedback when actually accessible.
 
-Never describe a contractor as BBB accredited or A+ rated unless independently verified.
+If the GBP or reviews are not accessible, identify the limitation. Never invent, estimate or combine review figures.
 
+Use verified GBP aggregate ratings, review counts, dates and accurately attributed summaries of actual review themes in relevant website content. Include a link to the correct listing where useful. Do not copy lengthy review text, create fictional testimonials or present the contractor's customer reviews as reviews of our website. Do not imply that Google endorses the contractor.
 
-## 4. LOCAL MARKET AND KEYWORD RESEARCH
+Flag material GBP reputation concerns as well. Do not conceal a significant pattern of negative reviews by selectively reporting positive feedback.
 
-Conduct live research to identify opportunities for organic SEO and AI search visibility.
+When an official contractor website displays an older Google review badge that conflicts with the actual matching live Google listing, use the current verified Google listing figure, record the discrepancy and date the check. Show the Google rating and review count in the homepage and service-page heroes. Show the date checked beside the rating in the trust section, preferred roofer card and Contact page. Include a verified link to the listing or reviews. Recheck before publishing and document periodic manual updates; static review figures do not update automatically.
 
-Analyze:
+If reliable review data is unavailable, omit the rating display and report the missing information. Never reuse another project's rating or review count.
 
-- Primary commercial roofing keywords.
-- Secondary roofing keywords.
-- Long-tail keywords.
-- Transactional search queries.
-- Local search intent.
-- Google People Also Ask questions.
-- Relevant Google AI Overview topics.
-- Competing roofing websites.
-- Competitor content gaps.
-- Related roofing entities.
-- Semantic keyword relationships.
+### D. Mandatory decision gate
 
-Potential target keywords include:
+Return a concise due diligence table with separate BBB and GBP findings, exact source links and dates checked.
 
-- Roofing Company [CITY] [STATE]
-- Roofing Contractor [CITY]
-- Roofer Near Me
-- Roof Repair [CITY]
-- Roof Replacement [CITY]
-- Residential Roofing [CITY]
-- Commercial Roofing [CITY]
-- Storm Damage Roof Repair [CITY]
-- Emergency Roofing [CITY]
-- Best Roofing Company in [CITY]
+Label the result PASS, FLAGGED or UNVERIFIED and explain the reasons.
 
-Expand and adjust the keyword list based on verified services and actual research.
+- FLAGGED: STOP. Ask whether I want to proceed, change contractors or provide additional context.
+- UNVERIFIED: Explain the missing facts and ask for clarification if they materially affect the recommendation.
+- PASS: Continue Phase 1 without requiring additional approval, provided no material launch or recommendation blocker remains.
 
-Do not fabricate keyword search volumes, competitor rankings or keyword difficulty scores.
+Distinguish verified facts from customer allegations. Do not claim the preferred contractor is the best, highest-rated or most trusted contractor without objective supporting evidence.
 
-Assign each page its own primary keyword and search intent to prevent keyword cannibalization.
+## 2. Local market, search intent and keyword research
 
+Use live research where available. Record query, location, research date and source URLs. If a keyword tool, location-specific SERP or AI Overview is unavailable, disclose the limitation. Do not invent rankings, impressions, volumes, keyword difficulty or AI citations.
 
-## 5. LOCAL ENTITY AND GEOGRAPHIC OPTIMIZATION
+### Search and competitor opportunity analysis
 
-Research accurate local information, including:
+Research queries representing the actual customer journey:
 
-- Neighborhoods and subdivisions.
-- Major streets and roads.
-- Local landmarks.
-- Schools and community facilities.
-- Common residential architecture.
-- Local housing styles.
-- Age of residential properties.
-- Local climate and seasonal weather.
-- Regional roofing challenges.
-- Storm, wind and hail exposure.
-- Building permit requirements.
-- Applicable roofing regulations.
-- Local housing and construction trends.
+- Transactional: "Roofing Company [CITY] [STATE]", "Roofing Contractor [CITY]", "Roof Repair [CITY]", "Roof Replacement [CITY]", "Roofer Near Me" and other verified commercial services.
+- Commercial investigation: contractor selection, cost factors, repair versus replacement, roofing materials and warranties.
+- Informational: roof leaks, storm damage, warning signs, permits, inspections and maintenance.
+- Local intent: geographic variants and relevant local roofing considerations. Do not create separate pages for every spelling or neighborhood.
 
-Incorporate these geographic entities naturally and where relevant.
+Review relevant competing local websites, visible answers and question formats, Google People Also Ask and AI answer topics when actually observable. Identify what credible evidence, answers, local resources or decision support the competing results lack. Evaluate their topical organization and conversion approach without copying their text.
 
-Explain how local weather, housing characteristics and environmental conditions affect roofing decisions in the target city.
+For each promising term or cluster, record its intent, relevance to verified services, observed evidence, suggested target page, user problem, opportunity and priority (high, medium or low). Favor qualified calls and meaningful ranking opportunities over generic traffic.
 
-Do not insert irrelevant geographic references merely to increase keyword density.
+Separate verified observations from hypotheses. If research is insufficient, write a reasonable provisional plan and clearly identify what needs further investigation.
 
-Do not invent completed roofing projects or imply that the contractor has worked at specific properties without verification.
+### Entity and topical mapping
 
+Build a focused entity map connecting the site, contractor, location, verified service categories, roofing systems, materials, common damage types, climate, housing characteristics, relevant authorities and homeowner decisions.
 
-## 6. WEBSITE ARCHITECTURE
+Map each cluster to its best page. Use the homepage for broad roofing company/contractor intent, a service hub for browsing offerings, individual service pages for specific purchasing intent, and blog guides for supporting questions. Merge clusters with substantially overlapping intent so one authoritative page answers them well.
 
-Develop a logical website structure based on keyword research, search intent and verified contractor services.
+For every planned commercial page, identify two or more useful supporting questions or article opportunities, the main call objective and specific evidence needed. Do not create an additional URL just because a keyword variation exists.
 
-CORE PAGES:
+## 3. Local entity and geographic optimization
 
-- Homepage
-- About
-- Roofing Services
-- Contact
-- Frequently Asked Questions
-- Blog
-- Privacy Policy
+Verify the target location's county, municipality, geographic boundaries and relevant neighborhoods. Research accurate local information about:
 
-POTENTIAL SERVICE PAGES:
+- Neighborhoods, subdivisions, major roads and relevant landmarks.
+- Residential construction and architectural styles.
+- Housing age and development patterns.
+- Climate, rainfall, severe weather and seasonal roofing considerations.
+- Local building permits and applicable regulations.
+- Specific roofing concerns relevant to target-area homeowners.
 
-- Roof Repair
-- Roof Replacement
-- Roof Installation
-- Roof Inspection
-- Residential Roofing
-- Commercial Roofing
-- Storm Damage Roofing
-- Emergency Roof Repair
-- Asphalt Shingle Roofing
-- Metal Roofing
-- Flat Roofing
-- Gutter Installation
-- Gutter Guards
-- Siding Installation
-
-Only include service pages that correspond to the preferred contractor's verified services.
+Distinguish the target location from any larger township or county used for research. Do not present data for the larger area as target-city-specific.
 
-Create at least six locally relevant supporting blog articles based on homeowner concerns, keyword opportunities and topical authority.
+Use geographic entities only where they help explain actual roofing needs. Do not insert irrelevant local references or invent contractor jobs, property addresses or business locations.
 
-For each page, provide:
+Verify local building and permitting information using current authoritative sources. Explain that property-specific requirements should be confirmed with the appropriate local authority or a qualified professional.
 
-- Page name.
-- Recommended URL slug.
-- Primary keyword.
-- Secondary keywords.
-- Search intent.
-- SEO meta title.
-- Meta description.
-- H1 heading.
-- Internal linking recommendations.
+## 4. Website architecture, topical map and URL strategy
 
-Avoid duplicate pages, thin content and unnecessary keyword variations.
+Develop the sitemap before writing copy. Unless a material uncertainty blocks work, proceed with all content in Phase 1 after presenting the plan. Confirm the entire plan at the Phase 1 approval gate.
 
+### Core pages and intended roles
 
-## 7. COMPLETE WEBSITE CONTENT
+| Page | Default URL | Primary purpose |
+|---|---|---|
+| Home | / | Broad local roofing company/contractor search; immediate answer, trust and qualified calls |
+| About | /about/ | Explain who operates the independent resource, editorial method and contractor selection |
+| Roofing Services | /roofing-services/ | Browse the verified services; compare needs and navigate to service pages |
+| FAQ | /faq/ | Address cross-service homeowner questions and link to the most relevant detail page |
+| Contact | /contact/ | Accurate call destination, business details, hours, map and simple next action |
+| Blog | /blog/ | Organize useful educational articles by homeowner problem or topic |
+| Privacy Policy | /privacy-policy/ | Transparent actual data practices; necessary disclosures |
 
-Write the complete publication-ready content for every approved page.
+Add dedicated service pages only for verified, locally available contractor services that have distinct search intent. Examples include roof repair, replacement, storm damage, asphalt shingles, gutters, gutter guards, siding, windows, doors, commercial roofing and other verified offerings. Research all actual services; do not force a fixed service list.
 
-Do not provide only outlines, summaries or content briefs.
+Use a flat, crawlable structure for important commercial service pages, for example /roof-repair/ and /roof-replacement/. Put educational articles under /blog/descriptive-topic/. Keep short descriptive slugs; do not force repeated city/state keywords into every URL.
 
-Each page should include, where appropriate:
+Write at least six complete local guides that support the service clusters and answer different practical questions. Possible topics include local permits, local housing styles, roof cost factors, choosing a qualified roofer, roof lifespan, damage checks after storms and relevant material choices. Select topics based on research. Do not create identical articles for every city.
 
-- Clear H1 heading.
-- Direct introductory answer.
-- Relevant H2 and H3 headings.
-- Comprehensive service explanations.
-- Local roofing considerations.
-- Common homeowner concerns.
-- Practical recommendations.
-- Supporting data and statistics.
-- Comparison tables.
-- Frequently asked questions.
-- Contextual internal links.
-- Preferred contractor recommendations.
-- Conversion-focused calls to action.
+For calls-only sites, no quote page, form or booking page unless explicitly authorized. Do not add thin neighborhood, location, tag or archive pages merely to increase page count.
 
-Use sufficient content to satisfy the reader's search intent rather than following arbitrary word counts.
+### Page-level content and keyword brief
 
-Write in natural American English.
+Before writing each page, create a precise brief with:
 
-Avoid keyword stuffing, generic filler, repetitive promotional language and unsupported claims.
+- Page type, approved slug, primary query, secondary terms and relevant entities.
+- Primary search intent, audience problem and decision stage.
+- A concise direct answer and the distinct reason this page exists.
+- H1, unique SEO title, meta description and H2/H3 outline.
+- Key questions, evidence needed, specific local context and supporting sources.
+- Primary CTA, internal link targets and, where useful, one meaningful visual or data element.
+- Related pages that should be linked rather than duplicated.
 
-Do not use em dashes or long dashes.
+Use a page-by-page keyword and intent table. Identify overlap explicitly and merge, differentiate or omit competing pages.
 
+### URL preservation and page count
 
-## 8. ORGANIC SEO AND SEMANTIC OPTIMIZATION
+For an actual rebuild, inventory old URLs, preserve useful existing paths or document appropriate 301 redirects using a Cloudflare-compatible _redirects file. If an existing site is supplied solely for image/logo assets, the approved new URL structure wins; reference-site slugs and content do not.
 
-Optimize each page for traditional Google organic search and semantic understanding.
+Report exact proposed core page, verified service page and individual article counts, separately from the 404 utility page. Default content total = 7 core pages + approved service pages + individual blog articles. Do not force a fixed page count. Include final URL and redirect tables. Obtain approval before changing the approved sitemap.
 
-Include:
+## 5. Publication-ready content and page structure
 
-- Natural primary keyword placement.
-- Relevant secondary keywords.
-- Roofing industry terminology.
-- Location-specific entities.
-- Related roofing materials and systems.
-- Common roofing problems and solutions.
-- Strong heading hierarchy.
-- Contextual internal linking.
-- Descriptive link anchor text.
-- Search intent alignment.
-- Original and differentiated content.
-- Relevant supporting topics.
+Write complete, unique, publication-ready copy for all planned pages, including every individual service and blog article. Do not stop at outlines or provide abbreviated samples in place of finished pages. Use the page briefs and source register to guide writing.
 
-Develop clear topical relationships between the homepage, roofing service pages and blog articles.
+### Universal editorial standard
 
-Supporting informational content should strengthen the authority of relevant commercial service pages.
+For each substantive page:
 
+- Use one accurate H1, a short direct answer near the top and descriptive H2/H3 sections in logical reading order. A reader who scans headings should understand the page's answer.
+- Answer the precise primary intent before expanding into relevant subtopics. Use concise definitions, practical details, clear qualifications, distinct local facts, real decision criteria and useful comparisons.
+- Explain how the service or topic relates to the target location; use evidence, not repeated city names, generic introductions or token local references.
+- Include natural semantic variations and roofing entities in context. Do not force exact-match keywords into every heading or use a keyword-density target.
+- Use readable paragraphs, bullets or tables only when useful. Do not pad to a target word count. Cover the query comprehensively but remove redundant sections and generic sales claims.
+- Put source references adjacent to the claims they support, link to original sources and identify geography/date for data. Distinguish independently verified facts from contractor-reported claims.
+- Include relevant internal links where a reader actually needs another page. Do not copy the same material from the homepage or blog into every service page.
+- Provide specific next steps and appropriate call CTAs using the approved full phone number. Do not promise a service, price, availability, project timeline or warranty that cannot be substantiated.
+- Include about five or six useful, page-specific FAQs on the homepage and substantive services where helpful. Begin each answer directly; avoid duplicate FAQs and answers across multiple pages.
+- Write natural American English without em dashes or long dashes. No public placeholders or fabricated text. Omit nonessential unverified details; flag missing essential details.
 
-## 9. AI SEARCH AND ANSWER ENGINE OPTIMIZATION
+### A. Homepage: main commercial landing page
 
-Optimize website content for potential visibility and citations across:
+Use the homepage to address broad roofing company intent immediately. Clearly state the target location, nature of the service resource and preferred roofing contractor without implying that the site is the contractor's official website.
 
-- Google AI Overviews.
-- Google AI Mode.
-- ChatGPT Search.
-- Gemini.
-- Perplexity.
-- Microsoft Copilot.
-- Other AI-powered search platforms.
+Required content hierarchy:
 
-Include:
+1. Hero: locally optimized H1, verified Google rating and review count, self-contained quick answer, full-number phone CTA and large relevant photo.
+2. Trust strip directly below hero: dated Google review rating, verified credentials or properly attributed documented contractor claims, experience, relevant service coverage and ownership if verified.
+3. Photo service cards for all verified and approved services, differentiated by problem and linked to their pages.
+4. Local roofing conditions: explain what matters for actual area homes and why, supported by meaningful local statistics/graph.
+5. Repair versus replacement: an actionable decision table, relevant limitations and link to each service.
+6. Preferred roofer: why the contractor was selected using verified evidence; authorized logo, Google rating/count/date, real branch address, hours, phone CTA, accurate Google map and transparent call routing.
+7. Service coverage: explain the relevant city/municipality distinctions and limits, not a list of irrelevant neighborhoods.
+8. What to ask before hiring: useful contractor verification checklist and practical next actions.
+9. Distinct FAQs and final call banner.
 
-- Direct answers near the beginning of relevant pages.
-- Question-based headings.
-- Self-contained answer paragraphs.
-- Clear definitions.
-- Comparison tables.
-- Step-by-step explanations.
-- Roofing material comparisons.
-- Frequently asked questions.
-- Verifiable local facts.
-- Evidence-based recommendations.
-- Proper source attribution.
-- Entity relationships.
+Maintain the trust strip directly below the hero. Adapt other content and graph placement to the strongest local evidence instead of reproducing identical wording or layouts across locations.
 
-Answer important homeowner questions directly before expanding into detailed explanations.
+### B. Roofing Services hub: navigation and comparison
 
-Ensure that individual paragraphs remain understandable when extracted from the page.
+Open with a short answer about the verified service categories. Organize useful photo cards by homeowner need or type of work, each with a concise distinct description, service-specific link and appropriate CTA.
 
-Do not make unsupported claims about guaranteed Google rankings or AI citations.
+Include a brief decision guide or comparison to help readers identify whether they need repair, replacement, storm-related evaluation or another verified service. Link to the individual pages for details instead of duplicating their copy. End with a short call section.
 
+### C. Individual service pages: highest-intent decision support
 
-## 10. LOCAL STATISTICS, DATA AND GRAPHS
+Each verified service merits its own substantial, locally relevant page only when it addresses distinct intent. Use the following as a flexible section architecture; omit sections that do not apply rather than padding:
 
-Research meaningful statistics that strengthen local relevance, factual accuracy and informational value.
+1. Hero: service-specific H1, current verified Google rating/count, quick answer, full-number call CTA and relevant photo.
+2. What the service solves: specific homeowner problems, conditions and warning signs.
+3. When to consider the service: explain decision thresholds and reasonable alternatives. Avoid unsafe DIY roof access or certainty about a specific property without an inspection.
+4. Local considerations: explain relevant housing construction, climate, regulation or other local facts with source attribution.
+5. Options and materials: discuss what is relevant and actually offered; compare benefits and tradeoffs without unverified superiority claims.
+6. What to expect: outline standard professional process and questions to ask, clearly separating general best practice from the preferred contractor's verified procedures.
+7. Cost and timing considerations: factors affecting the scope and quote; verify any current price/range, define geographic coverage and avoid unsupported fixed estimates.
+8. Evidence or decision tool: verified statistics, a chart, comparison table or checklist where genuinely useful.
+9. Why consider the preferred contractor for this service: verified relevance, a contextual supporting link and a direct-call CTA.
+10. Related service and article links; approximately five or six unique questions and answers; final call CTA.
 
-Prioritize authoritative sources, including:
+Address the actual topic specifically. For example, a repair page must explain repair suitability versus replacement, a storm damage page must distinguish signs of damage from confirmed damage, and a material page must explain material-specific choices and tradeoffs.
 
-- U.S. Census Bureau.
-- American Community Survey.
-- NOAA.
-- National Weather Service.
-- FEMA.
-- U.S. Department of Energy.
-- Local government websites.
-- Municipal building departments.
-- County property records.
+### D. About page: identity and selection transparency
+
+Use the About-page design reference supplied for the current project, if available. Otherwise create an original About layout using the structure below. Write original location-specific copy.
+
+1. Why we created the site: concise answer, independent identity, intended audience and wide local-style photo.
+2. What makes area homes different: source-backed local facts with an appropriate visual.
+3. What homeowners can expect from our guides: editorial research approach, checklist and photo.
+4. How the preferred roofer was chosen, how to independently verify credentials and what the guides cannot determine; clearly identify any owner-approved BBB verification limitation.
+5. Side panel with authorized logo, verified rating, phone CTA and helpful links.
+6. Approximately five relevant About-specific FAQs and a final telephone banner.
+
+Use confirmed operator identity only. Never create fictional experience, local office, credentials or authorship.
+
+### E. Contact page: conversion without confusion
+
+Above the fold, display a prominent full-number click-to-call button and accurately identify who answers the call. Explain what the caller can discuss and realistically expect.
+
+Include the preferred contractor's authorized logo, verified Google rating and count with date, correct actual business address and public hours, direct map link and appropriate Google map. Clearly label any branch located outside the target city. Distinguish business address and contractor contact data from the website operator's details. Calls only by default; no forms or bookings unless expressly approved and functional.
+
+### F. FAQ page: consolidate questions, not duplicated copy
+
+Group cross-service questions by topic (contractor selection, service options, repair versus replacement, costs, timing, local permits, materials and contacting a professional). Provide direct, sourced answers and links to the most relevant service or article for detailed information. Do not repeat service page FAQs verbatim just to fill the page.
+
+### G. Blog hub and individual informational articles
+
+The /blog/ index must give concise topic summaries and meaningful links to all approved articles, organized by roofing problem or decision. Avoid thin tag pages and empty category archives.
+
+Each complete article needs a focused informational H1, a short direct answer, an accurate publication/update date when real, clear H2/H3 structure and useful homeowner guidance. Develop each article around a distinct query and local relevance with evidence, comparisons or step-by-step decision support when appropriate.
+
+Each article should:
+
+- Address informational search intent fully before any commercial recommendation.
+- Bring original value through locally grounded examples, verified source data or practical decision criteria.
+- Link contextually to its corresponding commercial service page and useful related guide where relevant.
+- Include a CTA proportionate to informational intent, without overwhelming the article with sales copy.
+- Attribute sources and explain uncertainty. Never present generated photos or hypothetical examples as real contractor jobs.
+
+### H. Privacy Policy and utility content
+
+Write an accurate privacy policy for actual verified data collection, call routing, referral disclosures, analytics, embedded maps, third-party links and consent practices. Do not invent the operator, practices or legal compliance claims. Flag missing critical details as launch blockers.
+
+Provide an informative custom 404 that helps the reader return to the homepage, relevant services or contact page. Exclude the 404 from the content page total and sitemap.
+
+## 6. On-page SEO, semantic relevance, AI search and EEAT
+
+### On-page search optimization
+
+For every indexable page, create a unique, concise and accurate meta title and meta description matching the intent and body content. Prioritize the topic and geography naturally, placing the brand where appropriate. Avoid strict character-count rules that compromise clarity, unsupported "best" claims or repetitive keyword lists.
+
+Use one clear H1 and logical nested H2/H3 headings. Write descriptive link and image alt text according to function rather than stuffing keywords. Keep canonical URL, page title, heading, navigation and visible content mutually consistent. Use canonicalization only for actual duplicate URL variants; avoid linking internally to redirects or competing intent pages.
+
+### Answer engine optimization
+
+Use concise answer-first passages that can stand alone when extracted: identify the topic, location or applicable geography, the actual answer and any important qualification. For complex answers, follow the direct answer with an explanation, comparison, source or next steps.
+
+Use question headings where natural, concise definitions, factual tables, pros and cons, comparisons and original source attribution. Make important information visible in semantic HTML, not only screenshots, graphs or client-rendered elements. Answer the reader's question instead of writing for a presumed AI formula.
+
+For each commercial and informational page, list the main question answered, two to four supporting questions, key entities and the strongest evidence suitable for citation. Ensure those answers are actually present in the finished copy. This supports discovery and extraction but does not guarantee AI citations, rankings or rich results.
+
+### Evidence and trust
+
+Maintain a claim-and-source register for material factual claims. Record page, claim, verified source URL, date, geography, and whether the evidence is independently verified, contractor-reported or not verified.
+
+Use credible authoritative primary sources where possible. Prefer the original statistic or official guidance over a recycled general claim. Link sources close to the claims they support. Do not cite a source for a claim it does not establish.
+
+Use authentic contractor credentials, experience, ratings, services and review data exactly as verified. Do not fabricate quotes, testimonials, local projects, named authors, staff, editorial reviews, licenses or manufacturer relationships. Attribute the contractor's own claims accurately. Transparently disclose the website's relationship and any paid referral links.
+
+Prioritize an independently useful resource, not copied, thin or doorway-like content created solely to funnel people to another website. Similar sites must have genuinely distinct location-specific information, topics and helpful content. Do not use invented entity signals, fabricated data or fake local business markup.
+
+### Content optimization checkpoint
+
+Before Phase 1 delivery, audit the draft against the page briefs. For each page, mark PASS or REVISE with a concise finding on:
+
+- Search intent satisfied and unique topical role.
+- Complete practical answer and distinct local value.
+- Accurate metadata, hierarchy and relevant entity context.
+- Specific, supported factual claims and citations.
+- Natural writing, no repetition, no unsupported claims.
+- Query-specific FAQs and structured answer passages where relevant.
+- Relevant internal links and clear reader next action.
+- Appropriate CTA and transparent contractor relationship.
+
+Fix every REVISE finding before calling the content complete. If an essential fact cannot be verified, report the limitation or launch blocker instead of making a claim. This is an editorial quality gate, not a fabricated numerical SEO score.
+
+## 7. Local statistics, source data and graphs
+
+Research credible, decision-relevant data from sources such as:
+
+- U.S. Census Bureau and American Community Survey.
+- NOAA and National Weather Service.
+- FEMA and U.S. Department of Energy.
+- Municipal or county governments and building departments.
 - Insurance Institute for Business & Home Safety.
-- Established roofing industry research.
+- Established, credible roofing and building-science research.
 
-Potential statistical topics include:
+Potential datasets:
 
-- Local housing age distribution.
-- Number of residential properties.
-- Homeownership rates.
-- Residential construction trends.
-- Annual rainfall.
-- Severe weather frequency.
-- Historical hail and wind activity.
-- Seasonal weather patterns.
-- Roofing-related building permits.
-- Regional roofing costs.
-- Roofing material lifespan.
-- Energy efficiency considerations.
+- Housing age distribution and housing units.
+- Homeownership and residential construction trends.
+- Seasonal rainfall and observed severe weather.
+- Hail or wind history for an accurately identified area.
+- Roofing-related permit data where available.
+- Roofing material performance comparisons with reliable evidence.
 
-Include at least two meaningful statistical datasets on the homepage when reliable data is available.
+Include at least two meaningful statistical datasets and one graph on the homepage when reliable data is available. Include additional graphs on relevant service pages or articles only when they improve homeowner understanding.
 
-Include at least one relevant graph on the homepage and additional graphs on appropriate service pages or blog articles.
+For every dataset and chart, provide:
 
-For every graph, provide:
+- Title and homeowner takeaway.
+- Exact values and units, including denominator for percentages.
+- Geographic coverage and data collection period.
+- Source name, original URL and dataset/table identifier when available.
+- Recommended chart type, axis labels and limitations.
+- Page URL and exact section where it should appear.
+- Plain-language HTML table or text equivalent to support the eventual chart.
 
-- Graph title.
-- Recommended graph type.
-- Exact data values.
-- Units of measurement.
-- Relevant geographic area.
-- Data collection year or period.
-- Original source URL.
-- Recommended page.
-- Recommended content section.
-- Explanation of what the data means to local homeowners.
+Prefer target-city-specific data. When using township, county, weather station or regional data, label the actual geography and explain its relevance.
 
-Suitable visualization types include:
+Never fabricate values, misrepresent a larger area's data as city-specific, treat storm counts as roofing damage statistics or use unsupported conclusions. If data is insufficient, flag the problem and propose a verified alternative rather than manufacturing a graph.
 
-- Bar charts.
-- Line graphs.
-- Housing age distribution charts.
-- Monthly rainfall charts.
-- Seasonal weather charts.
-- Roofing material comparison charts.
+Vary chart placement according to its relevance and natural reading flow. Do not use an identical graph block in every website.
 
-All graphs must be based on actual, verifiable data.
+## 8. Internal and external linking
 
-If city-level data is unavailable, use county or regional data and clearly identify the geographic coverage.
+Create a full internal linking matrix identifying source page, destination URL, proposed anchor and reader reason. Use hub-and-spoke relationships: homepage to key service pages, service hub to all verified services, each relevant article to its primary commercial service, closely related service pages to one another where helpful, FAQs to deeper answers and breadcrumb navigation on nested pages. Give every important page a clear crawlable navigation path and avoid orphan pages. Use descriptive natural anchor text, not exact-match anchors repeated everywhere. Do not force links into unrelated content.
 
-Do not fabricate, manipulate or misleadingly present statistics.
+Naturally recommend the preferred contractor where helpful using verified facts. Include supporting contextual links to the contractor's official homepage and relevant service or location pages where available, the correct GBP, and authoritative factual sources.
 
-Vary the placement of statistics and graphs naturally across different websites. Do not always place graphs in the same content section or follow an identical template.
+Verify every external URL. Avoid repetitive recommendation paragraphs, identical link placement and excessive linking. Use appropriate transparency and link qualification if a referral or sponsored relationship exists.
 
-Each graph must provide genuine informational value rather than being included solely for SEO.
+The primary conversion action remains our telephone CTA, not an outbound contractor link.
 
+## 9. Direct telephone conversion strategy
 
-## 11. EEAT AND TRUST OPTIMIZATION
+All call buttons use the designated project phone number and display the actual full phone number on the button, not only the words "Call Now". The same phone value is used throughout the site in source/config.json, with properly formatted clickable tel: links. Calls only by default: no quote page, quote form or contact form unless expressly approved.
 
-Strengthen Experience, Expertise, Authoritativeness and Trustworthiness through:
+Use contextually appropriate CTA wording:
 
-- Accurate roofing industry information.
-- Verified contractor credentials.
-- Manufacturer certifications.
-- Relevant industry standards.
-- Authoritative references.
-- Local building and permitting information.
-- Credible statistical sources.
-- Transparent contractor recommendations.
-- Practical homeowner guidance.
-- Accurate authorship and editorial review information, where available.
-
-Do not invent customer reviews, author credentials, business addresses, case studies or project experience.
-
-If the website is an independent informational or lead generation website, do not misrepresent it as the preferred contractor's official website.
-
-
-## 12. PREFERRED CONTRACTOR RECOMMENDATIONS
-
-Naturally recommend [CONTRACTOR NAME] when relevant to the reader's roofing needs.
-
-Explain why the contractor is recommended using independently verifiable information.
-
-Include contextual external links to:
-
-- The preferred contractor's homepage.
-- The most relevant contractor service page or location-specific page, where available.
-
-Use varied and descriptive anchor text.
-
-Avoid identical recommendation paragraphs, repetitive promotional language and predictable external link placements across multiple roofing websites.
-
-Keep external linking relevant, useful and natural.
-
-Never make unsupported claims that the contractor is the best, highest-rated or most trusted roofing company in the area.
-
-
-## 13. LEAD GENERATION AND DIRECT PHONE CALL CTAs
-
-The primary conversion objective is to generate direct telephone inquiries to OUR designated lead generation phone number.
-
-Our Phone Number: [PHONE NUMBER]
-
-IMPORTANT:
-
-- All primary call-to-action buttons must use our designated phone number.
-- Do not replace our phone number with the preferred contractor's phone number.
-- Do not automatically use a number copied from the contractor's website.
-- Keep the preferred contractor's website recommendations separate from our primary lead generation CTAs.
-- Clearly represent who receives the call.
-- Do not imply that callers are directly calling the preferred contractor if the number belongs to our agency or referral service.
-
-Recommended CTA text:
-
-- Call Now for Roofing Assistance
-- Request a Roofing Estimate
-- Speak With a Roofing Professional
-- Schedule a Roof Inspection
+- Call for Roofing Assistance
+- Discuss Your Roofing Project
 - Get Help With Roof Repairs
-- Discuss Your Roof Replacement
+- Ask About a Roof Inspection
 
-Recommend CTA placement in:
+Only promise an estimate, inspection, free service, emergency availability, financing or other offer when our process and verified contractor services support it.
+
+Place the phone and calls to action in:
 
 - Top-right header.
 - Homepage hero section.
 - Relevant service sections.
-- After important decision-making content.
+- After key homeowner decision content.
 - Bottom of service pages.
-- Contact page.
-- Footer.
-- Mobile sticky call button.
+- Contact page and footer.
+- Mobile sticky click-to-call button.
 
-All phone numbers and call buttons must become clickable telephone links during Phase 2.
+State who receives calls using the actual approved routing. Say calls go straight to the contractor only if that is confirmed. If the number or routing changes, update the centralized configuration and all related wording, disclosures and relevant schema. If calls, links or recommendations are compensated, disclose that relationship appropriately.
 
-Example:
+## 10. Structured data and image requirements
 
-[TEL LINK EXAMPLE]
+Recommend page-specific schema types only where appropriate, such as WebSite, WebPage, Article, BlogPosting, BreadcrumbList, Service and Organization.
 
-Use the actual designated phone number supplied by me.
+Use RoofingContractor or LocalBusiness markup only when the business entity and its relationship to the website are accurately represented. Never assign a separate agency or referral-line number to the contractor entity. Associate contractor contact data with its schema only when the information accurately represents that entity and the use is authorized.
 
-Do not advertise free inspections, 24-hour service, guaranteed pricing or financing unless verified.
+Do not automatically convert third-party Google or BBB reviews into aggregate-rating or review schema. Verify current eligibility and structured data policies. Use FAQ markup only when appropriate for visible content without promising rich results.
 
+For each recommended image, provide filename, intended page, placement, original image generation prompt, dimensions and descriptive alt text.
 
-## 14. INTERNAL LINKING STRATEGY
+Use realistic imagery reflecting local residential architecture, materials and roofing conditions. Do not represent generated or stock images as actual projects, staff or customers of the preferred contractor.
 
-Create a contextual internal linking structure that connects:
+## 11. Phase 1 deliverables and approval
 
-- Homepage to relevant service pages.
-- Service pages to related services.
-- Blog articles to relevant commercial pages.
-- Roofing questions to appropriate service pages.
-- Related informational articles.
+Create two organized downloadable Markdown files if file creation is available. Otherwise provide complete, clearly separated document sections:
 
-Use natural, descriptive anchor text.
+A. [City]-[State]-Roofing-Research-and-SEO-Plan.md
 
-Prioritize links embedded in relevant content rather than excessive lists of links.
+- Contractor service verification.
+- Separate BBB and GBP reputation reports with source links and dates.
+- Market and geographic research.
+- Sitemap and keyword/intent map with page briefs, exact content counts and redirect plan when applicable.
+- Metadata, internal linking matrix and page-specific answer opportunity map.
+- Source-verified datasets and exact graph specifications.
+- Schema, image and call CTA plans.
+- Claim-and-source register, page-by-page content quality audit (PASS/REVISE), verification limitations and outstanding launch blockers.
 
-Provide a recommended internal linking map showing the relationships between important pages.
+B. [City]-[State]-Roofing-Website-Content.md
 
+- Complete copy for every page, organized by page name and URL.
+- Metadata, headings, paragraphs, FAQs, contextual links and CTAs.
+- Exact chart and evidence placements.
+- Clear separation of public copy from editorial or development notes.
 
-## 15. STRUCTURED DATA RECOMMENDATIONS
+Summarize what has been verified and what still requires my decision.
 
-Recommend accurate schema markup for each page.
+STOP after Phase 1. Request approval of the full content and sitemap. Do not proceed to Phase 2 or change the approved page list or URLs without the owner's approval.
 
-Consider:
+# PHASE 2: ORIGINAL WEBSITE DESIGN AND STATIC HTML DEVELOPMENT
 
-- WebSite
-- WebPage
-- Organization
-- Service
-- Article
-- BlogPosting
-- BreadcrumbList
-- FAQPage
-- RoofingContractor
+Begin only when Phase 1 is approved. Do not presume that any prior project approval applies to the current project.
 
-Only use business and contractor schema when it accurately represents the relevant entity.
+## 1. Design reference and source-of-truth rules
 
-Do not associate our lead generation phone number with the preferred contractor's business entity unless authorized and accurate.
+When I supply a design inspiration URL, analyze its visual principles and propose a distinct, original design tailored to this project. If none is supplied, propose Hanken Grotesk or a comparable legible sans-serif font, navy, light blue and copper accents, generous white space, a two-row header with a Services menu, quick answer boxes, large photo service cards, simple explanatory visuals and accessible graphs. Vary hero layouts between pages. Confirm the design direction if needed. Use only authorized assets and designs.
 
-Do not fabricate physical business locations, customer ratings or review counts.
+Use an additional visual reference only when the user supplies it. Treat supplied references as inspiration for large photography, service cards and other design principles, never as a substitute for approved copy or original design.
 
-Ensure all structured data matches visible website content.
+Analyze overall visual hierarchy, generous white space, color palette, typography, header, navigation, hero layout, photography, service cards, trust signals, CTA positioning, content flow, mobile responsiveness and footer.
 
+Create a visually distinct, modern roofing website with comparable professional quality. Use an original layout, color palette, imagery and components. Do not reproduce proprietary visual designs, logos, text or imagery from the reference site.
 
-## 16. IMAGE REQUIREMENTS
+The final approved Phase 1 content, metadata, service list, graph data and URL structure take priority over all reference or previously existing websites. Build every approved section and page; do not shorten or remove important approved information to fit a visual template. Use flexible, responsive sections instead.
 
-Recommend original image requirements for each website page.
+Do not import any reference website text or modify the approved SEO strategy to match its content. If I later provide an existing site for asset reuse, use only authorized assets and preserve the newly approved content and URL structure.
 
-For each image, provide:
+## 2. Static HTML implementation and conversion
 
-- Recommended filename.
-- Intended page and placement.
-- Description.
-- Suggested image generation prompt.
-- Recommended dimensions.
-- Descriptive alt text.
-
-Images should reflect local residential architecture, roofing materials, weather and property characteristics.
-
-Prioritize realistic, professional roofing imagery.
-
-Do not present AI-generated images as photographs of actual contractor projects.
-
-
-## 17. PHASE 1 DELIVERABLES
-
-Deliver the following in order:
-
-1. Preferred contractor verification report.
-2. BBB and contractor reputation report.
-3. Verified roofing services.
-4. Local market and keyword research.
-5. Recommended sitemap and URL structure.
-6. Page-by-page keyword mapping.
-7. Complete website content.
-8. SEO titles and meta descriptions.
-9. Frequently asked questions.
-10. Internal linking strategy.
-11. External contractor linking recommendations.
-12. Verified local statistics.
-13. Graph datasets and placement recommendations.
-14. Structured data recommendations.
-15. Image requirements and prompts.
-16. Direct phone call CTA strategy.
-17. Sources and factual verification report.
-18. Final SEO, EEAT and AI search quality checklist.
-
-STOP after completing Phase 1.
-
-Wait for my approval before proceeding to website design or development.
-
-
-# PHASE 2: WEBSITE DESIGN AND HTML DEVELOPMENT
-
-Begin this phase only after I approve the Phase 1 content.
-
-
-## 1. DESIGN PROJECT INFORMATION
-
-- Approved Website Content: [PHASE 1 CONTENT]
-- Design Inspiration Website: [REFERENCE WEBSITE URL]
-- Existing Website URL: [EXISTING WEBSITE URL]
-- Our Lead Generation Phone Number: [PHONE NUMBER]
-- Additional Design Instructions: [ADDITIONAL DESIGN INSTRUCTIONS]
-
-
-## 2. DESIGN REFERENCE ANALYSIS
-
-Review the website I provide as design inspiration.
-
-Analyze:
-
-- Overall visual appearance.
-- Color palette.
-- Typography.
-- Header and navigation.
-- Hero section.
-- White space.
-- Website layout.
-- Service cards.
-- Image positioning.
-- Call-to-action placement.
-- Trust signals.
-- Content sections.
-- Mobile responsiveness.
-- Footer structure.
-- Lead generation flow.
-
-Create an original roofing website inspired by the reference website's visual quality and design principles.
-
-Only reproduce existing designs or text when I confirm that we have ownership or permission.
-
-The approved Phase 1 content, keyword strategy and URL structure must take priority over content found on any reference website or existing website.
-
-Do not replace newly optimized content with older website content.
-
-
-## 3. WEBSITE DEVELOPMENT
-
-Build the complete website using:
-
-- Static HTML5.
-- CSS3.
-- Lightweight JavaScript where necessary.
-- Semantic HTML.
-- Mobile-first responsive design.
-- Accessible navigation.
-- Optimized WebP or JPG images.
-- Clean and reusable components.
-
-Create a professional, trustworthy and modern roofing website.
+Build a complete Cloudflare Pages-compatible website using semantic HTML5, reusable CSS and lightweight JavaScript only when necessary. Do not require WordPress or a heavy framework.
 
 Include:
 
-- Professional header and footer.
-- Responsive desktop and mobile navigation.
-- Click-to-call phone number in the top-right header.
-- Homepage hero section.
-- Prominent call-to-action buttons.
-- Service cards.
-- Trust and credibility sections.
-- Locally relevant imagery.
-- All approved website pages.
-- All approved website content.
-- Statistical graphs and charts.
-- Relevant internal and external links.
-- Mobile sticky call button.
+- Professional responsive header, navigation and footer.
+- The clickable phone number in the top-right header.
+- Homepage and all service-page heroes with the verified Google rating and count; a trust section directly after the homepage hero; photo cards for every approved service.
+- The preferred contractor's authorized logo, rating, review count and date, verified address, business hours, designated call CTA and correct Google map in the preferred roofer section and Contact page.
+- All approved pages, copy, headings, contextual links, distinct FAQs, sources and local evidence. Build a crawlable service navigation and breadcrumb structure, preserving the agreed URL hierarchy.
+- Relevant charts and locally appropriate roofing imagery.
+- Clear, non-obstructive mobile sticky call button.
+- A clear independent-site disclosure and accurate explanation of who receives calls.
 
-Use our designated phone number for all lead generation call CTAs.
+Use a single consistent configured phone value, formatted for US readers and correctly linked with the tel: protocol. Make all call buttons visibly display the full designated phone number, and test every tel: link against the approved configured value.
 
+Do not add a quote page, quote form or contact form unless I explicitly approve it.
 
-## 4. GRAPH AND STATISTICS IMPLEMENTATION
+If embedding a Google map, use the correct verified branch or public listing, provide a direct maps link, and only load the embed in a manner consistent with the applicable privacy and consent requirements. Disclose third-party maps and their actual data practices in the Privacy Policy; do not invent privacy practices. An optional click-to-load map can reduce unnecessary third-party requests.
 
-Convert the verified Phase 1 datasets into professionally designed, responsive graphs.
+## 3. Chart and image implementation
 
-Ensure:
+Build responsive, lightweight graphs using the exact approved source data.
 
-- Accurate data visualization.
-- Clear chart titles and labels.
-- Visible data sources.
-- Visible data collection dates.
-- Geographic context.
-- Mobile responsiveness.
-- Accessible chart descriptions.
-- Crawlable HTML representations of the data.
-- Minimal impact on website loading speed.
+Include readable titles, axis labels, units, date ranges, geographic coverage, source links and accurate chart values. Add a visible HTML table or text equivalent so data is readable without relying solely on JavaScript or images.
 
-Integrate graphs naturally within relevant content sections.
+Avoid misleading chart scales and visualizations that imply unsupported relationships.
 
-Do not place important statistical information exclusively inside images or JavaScript charts.
+Optimize images as WebP or JPG with responsive sizes, explicit dimensions and descriptive alt text. Lazy-load appropriate below-the-fold assets, not the critical hero image by default. Include actual image files rather than broken URLs. Use original or properly licensed imagery.
 
+## 4. Technical SEO and performance
 
-## 5. WEBSITE CONVERSION OPTIMIZATION
-
-Make direct telephone calls the primary conversion action.
-
-Ensure:
-
-- Our designated phone number appears consistently.
-- Every call button uses the correct telephone link.
-- Mobile visitors can call with one tap.
-- Phone CTAs are visually prominent.
-- Calls to action appear throughout relevant commercial pages.
-- The contractor's phone number does not accidentally replace our number.
-- External contractor links remain secondary to our primary call CTAs.
-
-If contact forms are requested, ensure they have a working submission destination before representing them as functional.
-
-
-## 6. TECHNICAL SEO AND PERFORMANCE
+Use the approved URL structure with consistent static directory paths, for example /roof-repair/index.html for /roof-repair/.
 
 Include:
 
-- Unique SEO meta titles.
-- Unique meta descriptions.
-- Canonical URLs.
-- XML sitemap.
-- Robots.txt.
-- Relevant JSON-LD structured data.
-- Open Graph metadata.
-- Breadcrumb navigation where appropriate.
+- Unique page titles and meta descriptions.
+- Absolute canonical URLs.
+- Semantic HTML and logical heading structure.
+- Appropriate JSON-LD matching visible page content.
+- XML sitemap containing only final canonical, indexable URLs.
+- Robots.txt referencing the sitemap and allowing approved production content.
 - Custom 404 page.
-- Favicon.
-- Descriptive image alt text.
-- Clean URL structure.
-- Correct heading hierarchy.
-- Crawlable website content.
-- Search engine indexing enabled.
+- Favicon, Open Graph metadata and relevant breadcrumbs.
+- Consistent internal links and trailing-slash conventions.
+- Responsive layout and accessible keyboard navigation.
+- Optimized images, minimal scripts, sensible font loading and stable layouts.
 
-Prioritize:
+Use the confirmed project domain as the canonical origin. Do not use another site's domain, unapproved staging hostname or a placeholder in production metadata.
 
-- Fast mobile loading.
-- Excellent Core Web Vitals.
-- Optimized image sizes.
-- Lazy loading where appropriate.
-- Minimal JavaScript.
-- Responsive layouts.
-- Accessible design.
-- No unnecessary animations.
-- No broken internal or external links.
+Prepare production pages for indexing but do not publish, submit URLs for indexing or modify live settings before I approve deployment. Ensure the production bundle has no unintended noindex directives, blocked resources or conflicting robots settings. Deliver an accurate Cloudflare _redirects file when an existing site is being migrated. If a public staging preview is required, manage its indexing separately.
 
+Aim for excellent mobile performance and Core Web Vitals. Report actual measurements if tools are available; never invent Lighthouse scores or claim tests passed without running them.
 
-## 7. FINAL QUALITY ASSURANCE
+## 5. Final quality assurance
 
-Before delivering the completed website, verify:
+Before delivering, verify:
 
-- All approved Phase 1 content is included.
-- All website pages function correctly.
-- Services match the preferred contractor's verified offerings.
-- Contractor reputation concerns have been addressed or approved.
-- No fabricated statistics appear.
-- All graph values match the original datasets.
-- Statistical sources are accurate.
-- All internal and external links work.
-- All primary phone CTAs use our designated phone number.
-- Click-to-call links are correct.
-- Desktop and mobile layouts function properly.
-- Meta titles and descriptions are correctly implemented.
-- Structured data is accurate.
-- XML sitemap is complete.
-- Search engine indexing is enabled.
-- No unintended duplicate content exists.
-- No em dashes or long dashes appear in the website copy.
-- The website is visually professional and original.
+- Every approved page, service, URL, H1, distinct metadata, important answer passage, source citation, chart, FAQ and CTA is present. Compare final HTML against approved copy and sitemap, not just the visual design.
+- Contractor services and reputation facts are verified or explicitly approved.
+- Google review ratings and counts match the dated source.
+- No fabricated local business addresses, authors, testimonials, credentials or contractor projects.
+- All statistics and graphs match the source datasets.
+- Every call button displays and dials the exact approved phone number, and call-recipient wording is accurate.
+- All navigation, internal links, external links and images function.
+- No unresolved placeholders, sample numbers or unapproved claims remain in production copy.
+- Schema, metadata, canonical URLs, sitemap and robots.txt are correct.
+- Desktop and mobile layouts are readable, accessible and free from unintended clipping.
+- No em dashes or long dashes in public website text.
+- No unnecessary duplicate content, orphan pages, accidental indexable archives, unrequested URL changes or competing commercial intents. Confirm service and article navigation, breadcrumbs and redirects where applicable.
+- The final design is visually distinct, professional and responsive.
 
+If testing tools are unavailable, identify unperformed tests and remaining blockers.
 
-## 8. FINAL WEBSITE DELIVERABLES
+## 6. Final website deliverables
 
 Provide:
 
-- Complete static HTML website.
-- All CSS files.
-- All JavaScript files.
-- Optimized website images.
-- Graph and chart assets.
-- Sitemap.xml.
-- Robots.txt.
-- Structured data.
-- Technical SEO quality assurance report.
-- Cloudflare Pages-ready ZIP archive.
+1. Full static HTML website folder containing all pages, CSS, JavaScript, images and graphs.
+2. Cloudflare Pages-ready ZIP archive with index.html at its root, sitemap.xml, robots.txt, 404.html and all required assets.
+3. Concise QA report covering verified content, phone links, technical SEO, indexing, responsive layouts, measured performance where available and unresolved launch blockers. Include an editable source bundle and documented rebuild workflow. Deliver the compiled site ZIP separately from the editable source bundle, with the complete approved content and research files.
 
-Ask for my approval before deploying or publishing the website.
+STOP and request separate approval before deploying, publishing or making any live changes.
 
-The completed website must prioritize:
+## 7. Mandatory pre-publication gate
 
-1. Qualified roofing lead generation.
-2. Direct telephone inquiries to our designated phone number.
-3. Google organic search visibility.
-4. AI search citation opportunities.
-5. Local relevance.
-6. Topical authority.
-7. EEAT and factual accuracy.
-8. Verified contractor reputation.
-9. Professional website design.
-10. Excellent mobile performance.
+Before publishing, confirm and report:
+
+- [ ] Owner approves the final website, sitemap and release.
+- [ ] Permission to use the preferred contractor's name, logo, phone number and other applicable brand assets has been confirmed.
+- [ ] The owner confirms who receives calls and whether anyone is compensated for referrals or leads; disclose the relationship as appropriate.
+- [ ] BBB concerns or an unverified record have been resolved or explicitly approved for this project.
+- [ ] The live matching Google rating and review count have been rechecked, and dates, review links and all displayed figures match.
+- [ ] Verified branch address, hours and map point to the correct contractor.
+- [ ] Every phone link has been tested; arrange a real test call with the owner's authorization and confirm routing with the actual recipient.
+- [ ] Directly verify important government, licensing, permit, statistical and consumer-resource links. Do not reuse one project's location-specific sources on unrelated locations.
+- [ ] The Privacy Policy accurately describes phone/lead and third-party map practices where applicable.
+- [ ] No placeholders, invented facts, prohibited forms, accidental noindex headers or broken production URLs remain.
+
+Do not make a live call, publish, submit URLs for indexing or deploy before the necessary approvals. Report any outstanding blockers so I can resolve them.
+
+## 8. Maintainable source files and future updates
+
+Deliver the editable project source and a repeatable release process, not just compiled HTML. Prefer this structure:
+
+- content/[City]-[State]-Roofing-Website-Content.md: approved page copy and source records.
+- content/[City]-[State]-Roofing-Research-and-SEO-Plan.md: research, sitemap, keyword map, sources, due diligence and datasets.
+- content/source-images/: owner-approved original photos and graphics.
+- source/config.json: centralized site name, approved domain, contractor information, phone, call recipient, Google star rating, review count, date, business address, hours, listing links, map and project-specific disclosures.
+- source/build.mjs: reproducible site generation script.
+- source/base.css: reusable site styling.
+- source/location.css: project-specific style adjustments.
+- site/: final Cloudflare Pages-compatible compiled website.
+- backup/: timestamped backup of the previous site when rebuilding existing files.
+
+Rebuild with node source/build.mjs --release, or document an equivalent actual build command if another simple static workflow is used. Ensure the build works and generate a fresh ZIP after each release build.
+
+Create a short maintenance guide explaining how to update page content, phone routing, review figures and dates, address, business hours, logo, chart data and source references. Configuration changes must propagate through all pages, map, relevant schema and disclosures. Never treat a manually recorded Google rating as automatically updating.
+
+Report the exact content page count, service page count, article count and separate 404 utility page; provide the final sitemap and redirect list if applicable. Package the final site and editable source distinctly so I can update future sites efficiently.
+
+The finished website should be a useful, differentiated local roofing resource with transparent contractor recommendations, credible local evidence and a reliable direct-call conversion path. Google rankings and AI citations are not guaranteed.
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -989,14 +878,15 @@ const S='\u0001',E='\u0002',N='\u0003';
 const STORE='roofsite-v3';
 const one=s=>s.trim().replace(/\s*\n\s*/g,' ');
 
-const SAMPLE={city:'Greenville',state:'South Carolina',site:'Greenville Roofing Guide',domain:'greenvilleroofingguide.com',contractor:'Example Roofing Co.',curl:'https://www.example.com',phone:'(864) 555-0123',
-  extra:'Also cover Mauldin, Simpsonville and Greer where the contractor serves them.',colors:'navy #12243f, orange #f26b1d',fonts:'',design:'Orange "Call Now" button in the hero with the phone number in large type. Dark footer with service links.',
+const SAMPLE={city:'Greenville',state:'SC',county:'Greenville County',site:'Greenville Roofing Guide',domain:'greenvilleroofingguide.com',contractor:'Example Roofing Co.',curl:'https://www.example.com',phone:'(864) 555-0123',recipient:'Our agency',
+  decisions:'Also cover Mauldin and Simpsonville where the contractor serves them.',colors:'navy #12243f, copper #b8733a',design:'Large phone number in the hero. Dark footer with service links.',
   refs:[{url:'https://www.example.org',note:'Hero layout, header call button, service cards'}]};
-const REQ=[['city','Target city'],['state','Target state'],['site','Website name'],['contractor','Contractor name'],['curl','Contractor website'],['phone','Phone number']];
+const REQ=[['city','Target city/area','Target city/area'],['state','Target state','Target state'],['site','Site name','Site name'],['contractor','Contractor name','Preferred contractor'],['curl','Contractor website','Contractor website'],['phone','Phone number','Designated phone number'],['recipient','Who receives calls','Who receives calls']];
 
 // ---------- state ----------
 let state={v:{},refs:[{url:'',note:''}],chat:{turns:[],job:null,lastId:null}};
-let shots=[]; // memory only
+let shots=[],assets=[]; // images: memory only
+const LISTS={shots:()=>shots,assets:()=>assets};
 const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){toast('Browser storage is full, changes won\'t be kept after reload')}};
 const v=k=>{const x=state.v[k];return typeof x==='string'?x.trim():x};
 
@@ -1013,44 +903,37 @@ const shotName=(s,i)=>{const m=s.file.name.match(/\.([a-z0-9]+)$/i);const ext=(m
 
 // ---------- build the prompt ----------
 function build(o={}){
-  const ins=x=>S+x+E,miss=ph=>N+'['+ph+']'+E;
-  const req=(k,ph)=>v(k)?ins(v(k)):miss(ph);
+  const ins=x=>S+x+E;
+  const cell=x=>one(String(x)).replace(/\|/g,'/');
+  const val=k=>v(k)?ins(cell(v(k))):null;
   const tel=telOf(v('phone'));
   const refs=state.refs.filter(r=>r.url.trim()||r.note.trim());
-  let refVal;
-  if(!refs.length&&!shots.length)refVal=miss('REFERENCE WEBSITE URL');
-  else{
-    const lines=refs.map(r=>'  - '+(r.url.trim()?ins(r.url.trim()):'(no URL)')+(r.note.trim()?'. Take from it: '+ins(one(r.note)):''));
-    refVal=refs.length===1&&!shots.length?lines[0].replace(/^  - /,''):(refs.length?'\n'+lines.join('\n'):'See the screenshots below.');
-    if(shots.length){
-      refVal+='\n- Design Screenshots: '+(o.kit?`${shots.length} in the screenshots/ folder. Open and study each one.`:`${shots.length} attached to this message. Study each one.`);
-      refVal+='\n'+shots.map((s,i)=>'  - '+ins(shotName(s,i))+(s.note.trim()?'. Take from it: '+ins(one(s.note)):'')).join('\n');
-    }
-  }
-  const design=[v('colors')&&'Colors: '+v('colors'),v('fonts')&&'Fonts: '+v('fonts'),v('design')&&one(v('design'))].filter(Boolean);
-  const p1=v('p1');
-  const map={
-    'CITY':req('city','CITY'),'STATE':req('state','STATE'),'WEBSITE NAME':req('site','WEBSITE NAME'),
-    'CONTRACTOR NAME':req('contractor','CONTRACTOR NAME'),'CONTRACTOR URL':req('curl','CONTRACTOR URL'),'PHONE NUMBER':req('phone','PHONE NUMBER'),
-    'WEBSITE DOMAIN':ins(v('domain')||'Not available yet'),
-    'ADDITIONAL INSTRUCTIONS':ins(v('extra')?one(v('extra')):'None'),
-    'EXISTING WEBSITE URL':ins(v('existing')||'None'),
-    'ADDITIONAL DESIGN INSTRUCTIONS':ins(design.length?design.join('. ').replace(/\.\./g,'.'):'None'),
-    'REFERENCE WEBSITE URL':refVal,
-    'PHASE 1 CONTENT':ins(p1?'See the APPROVED PHASE 1 CONTENT section at the end of this prompt.':(o.kit?'The Phase 1 deliverables saved in the phase-1/ folder, once I approve them.':'The Phase 1 content you deliver and I approve in this conversation.')),
-    'TEL LINK EXAMPLE':tel?ins(`<a href="tel:${tel}">Call Now</a>`):'<a href="tel:+1XXXXXXXXXX">Call Now</a>'
-  };
-  let body=TPL.replace(/\[([A-Z0-9 ]+)\]/g,(all,k)=>k in map?map[k]:all);
-  let head='';
-  if(p1&&v('skip1'))head=ins('NOTE: Phase 1 is complete and approved. The approved content is in the APPROVED PHASE 1 CONTENT section at the end of this prompt. Skip Phase 1 and begin Phase 2 now.')+'\n\n';
+  const refTxt=refs.map(r=>(r.url.trim()||'(no URL)')+(r.note.trim()?' (take from it: '+one(r.note)+')':'')).join('; ');
+  const shotTxt=shots.length?(o.kit?'Screenshots in content/design-references/: ':'Screenshots attached to this message: ')+shots.map((s,i)=>shotName(s,i)+(s.note.trim()?' ('+one(s.note)+')':'')).join('; '):'';
+  const assetTxt=[v('assetsNote'),assets.length?(o.kit?`${assets.length} file${assets.length>1?'s':''} in content/source-images/: `+assets.map((s,i)=>shotName(s,i)+(s.note.trim()?' ('+one(s.note)+')':'')).join('; '):`${assets.length} image file${assets.length>1?'s':''} supplied separately`):''].filter(Boolean).join('. ');
+  const dec=[v('decisions')&&one(v('decisions')),v('colors')&&'Design colors: '+v('colors'),v('fonts')&&'Design fonts: '+v('fonts'),v('design')&&'Design and CTA notes: '+one(v('design'))].filter(Boolean).join('. ').replace(/\.\./g,'.');
+  const rows={'Target city/area':val('city'),'Target state':val('state'),'Target county/municipality':val('county'),'Site name':val('site'),'Primary keyword':val('kw'),
+    'Preferred contractor':val('contractor'),'Contractor website':val('curl'),'Site domain':val('domain'),
+    'Designated phone number':v('phone')?ins(cell(v('phone')+(tel?' (tel:'+tel+')':''))):null,'Who receives calls':val('recipient'),
+    'Design inspiration URL':refTxt?ins(cell(refTxt)):null,'About design reference URL':val('aboutRef'),
+    'Additional visual reference URL':(v('visRef')||shotTxt)?ins(cell([v('visRef'),shotTxt].filter(Boolean).join('. '))):null,
+    'Existing website URL, if any':val('existing'),'Existing website purpose (asset reference or rebuild)':v('existing')?val('existPurpose'):null,
+    'Owner-supplied photos/logo':assetTxt?ins(cell(assetTxt)):null,'Additional owner decisions':dec?ins(cell(dec)):null};
+  const reqRows=new Set(REQ.map(x=>x[2]));
+  let body=TPL.replace(/^\| (.+?) \| null \|$/gm,(all,f)=>!(f in rows)?all:rows[f]?`| ${f} | ${rows[f]} |`:reqRows.has(f)?`| ${f} | ${N}null${E} |`:all);
+  const dash=x=>x.trim().replace(/\s+/g,'-');
+  if(v('city'))body=body.replace(/\[CITY\]/g,ins(v('city'))).replace(/\[City\]/g,ins(dash(v('city'))));
+  if(v('state'))body=body.replace(/\[STATE\]/g,ins(v('state'))).replace(/\[State\]/g,ins(dash(v('state'))));
+  const p1=v('p1');let head='';
+  if(p1&&v('skip1'))head=ins('PROJECT STATUS: Phase 1 is complete and approved for this project. The approved content is in the APPROVED PHASE 1 CONTENT section at the end of this prompt. Begin Phase 2 now.')+'\n\n';
   if(p1)body+='\n\n---\n\n# APPROVED PHASE 1 CONTENT\n\n'+ins(p1)+'\n';
   const marked=head+body;
   const m=REQ.filter(([k])=>!v(k)).map(r=>r[1]);
   const notes=[];
-  if(m.length)notes.push('Still blank: '+m.join(', ')+'.');
-  if(!refs.length&&!shots.length)notes.push('Add a design inspiration website or screenshot for Phase 2.');
+  if(m.length)notes.push('Still blank: '+m.join(', ')+'. They stay as null, so the model will ask for them first.');
   if(v('curl')&&!isUrl(v('curl')))notes.push('Contractor website: include the full address, starting with https://');
   if(v('phone')&&!tel)notes.push('Phone number: use a 10-digit US number or start with + and the country code.');
+  if(v('existing')&&!v('existPurpose'))notes.push('Choose the existing website purpose.');
   const slug='roofing-website-'+(slugify([v('city'),v('state')].filter(Boolean).join(' '))||'prompt');
   return {marked,plain:marked.replace(/[\u0001\u0002\u0003]/g,''),slug,file:slug+'.md',missing:notes.join(' ')};
 }
@@ -1067,21 +950,23 @@ function renderRefs(){
     <input class="note" type="text" data-ri="${i}" data-rk="note" aria-label="What you like about website ${i+1}" placeholder="What to take from it" value="${esc(r.note)}">
     <button class="x" type="button" data-rdel="${i}" aria-label="Remove website ${i+1}">×</button></div>`).join('');
 }
-function renderShots(){
-  $('shots').innerHTML=shots.map((s,i)=>`<div class="shot"><img src="${s.url}" alt="Screenshot ${i+1}">
-    <div class="meta"><div class="nm"><span>${esc(shotName(s,i))}</span><button type="button" data-sdel="${s.id}" aria-label="Remove screenshot ${i+1}">Remove</button></div>
-    <input type="text" data-sid="${s.id}" aria-label="Note for screenshot ${i+1}" placeholder="What to take from it" value="${esc(s.note)}"></div></div>`).join('');
+function renderList(name){
+  const list=LISTS[name](),what=name==='shots'?'screenshot':'image';
+  $(name).innerHTML=list.map((s,i)=>`<div class="shot"><img src="${s.url}" alt="${what} ${i+1}">
+    <div class="meta"><div class="nm"><span>${esc(shotName(s,i))}</span><button type="button" data-sdel="${s.id}" aria-label="Remove ${what} ${i+1}">Remove</button></div>
+    <input type="text" data-sid="${s.id}" aria-label="Note for ${what} ${i+1}" placeholder="${name==='shots'?'What to take from it':'What it is, e.g. logo'}" value="${esc(s.note)}"></div></div>`).join('');
 }
-function addShots(files){
-  let n=0;
+function renderShots(){renderList('shots');renderList('assets')}
+function addShots(files,name='shots'){
+  const list=LISTS[name]();let n=0;
   for(const f of files){
     if(!/^image\//.test(f.type))continue;
-    if(shots.length>=12){toast('12 screenshots at most');break}
+    if(list.length>=(name==='shots'?12:40)){toast('That is the most images allowed here');break}
     if(f.size>10e6){toast(f.name+' is over 10 MB');continue}
-    const file=f.name&&f.name!=='image.png'?f:new File([f],'pasted-'+(shots.length+1)+'.'+(f.type.split('/')[1]||'png'),{type:f.type});
-    shots.push({id:Math.random().toString(36).slice(2),file,url:URL.createObjectURL(file),note:''});n++;
+    const file=f.name&&f.name!=='image.png'?f:new File([f],'pasted-'+(list.length+1)+'.'+(f.type.split('/')[1]||'png'),{type:f.type});
+    list.push({id:Math.random().toString(36).slice(2),file,url:URL.createObjectURL(file),note:''});n++;
   }
-  if(n){renderShots();update();toast(n+' screenshot'+(n>1?'s':'')+' added')}
+  if(n){renderList(name);update();toast(n+' image'+(n>1?'s':'')+' added')}
 }
 
 // ---------- output ----------
@@ -1106,7 +991,7 @@ function update(){
   if(curTab==='view')$('rendered').innerHTML=render(cur.marked);
   $('missing').hidden=!cur.missing;$('missing').textContent=cur.missing;
   const t=telOf(v('phone'));
-  $('phone-h').textContent=t?`Call buttons will link to tel:${t}. Every call button uses this number, not the contractor's.`:'Every call button uses this number, not the contractor\'s.';
+  $('phone-h').textContent=t?`Every call button shows this number and dials tel:${t}.`:'Every call button shows and dials this number.';
   const cu=v('curl'),bad=cu&&!isUrl(cu);$('curl-h').classList.toggle('err',!!bad);$('curl-h').textContent=bad?'Include the full address, starting with https://':$('curl-h').dataset.h;
   $('zip').hidden=!shots.length;$('zip').textContent=`Download .zip (prompt + ${shots.length} image${shots.length===1?'':'s'})`;
   $('dl').textContent='Download '+cur.file;
@@ -1126,18 +1011,21 @@ $('form').addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.k){state.v[t.dataset.k]=t.type==='checkbox'?t.checked:t.value}
   else if(t.dataset.ri!=null){state.refs[+t.dataset.ri][t.dataset.rk]=t.value}
-  else if(t.dataset.sid){const s=shots.find(x=>x.id===t.dataset.sid);if(s)s.note=t.value}
+  else if(t.dataset.sid){const s=[...shots,...assets].find(x=>x.id===t.dataset.sid);if(s)s.note=t.value}
   else return;
   update();
 });
 $('addRef').addEventListener('click',()=>{state.refs.push({url:'',note:''});renderRefs();update();$('refs').querySelector(`[data-ri="${state.refs.length-1}"]`).focus()});
 $('refs').addEventListener('click',e=>{const i=e.target.dataset?.rdel;if(i==null)return;state.refs.splice(+i,1);if(!state.refs.length)state.refs.push({url:'',note:''});renderRefs();update()});
-$('shots').addEventListener('click',e=>{const id=e.target.dataset?.sdel;if(!id)return;const s=shots.find(x=>x.id===id);if(s)URL.revokeObjectURL(s.url);shots=shots.filter(x=>x.id!==id);renderShots();update()});
-$('shotIn').addEventListener('change',e=>{addShots([...e.target.files]);e.target.value=''});
-const drop=$('drop');
-['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
-['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
-drop.addEventListener('drop',e=>addShots([...e.dataTransfer.files]));
+document.querySelectorAll('.thumbs').forEach(box=>box.addEventListener('click',e=>{const id=e.target.dataset?.sdel;if(!id)return;
+  const name=box.id;const s=LISTS[name]().find(x=>x.id===id);if(s)URL.revokeObjectURL(s.url);
+  if(name==='shots')shots=shots.filter(x=>x.id!==id);else assets=assets.filter(x=>x.id!==id);renderList(name);update()}));
+document.querySelectorAll('input[data-list]').forEach(inp=>inp.addEventListener('change',e=>{addShots([...e.target.files],inp.dataset.list);e.target.value=''}));
+document.querySelectorAll('[data-drop]').forEach(drop=>{
+  ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+  ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
+  drop.addEventListener('drop',e=>addShots([...e.dataTransfer.files],drop.dataset.drop));
+});
 document.addEventListener('paste',e=>{
   const files=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file'&&/^image\//.test(i.type)).map(i=>i.getAsFile()).filter(Boolean);
   if(files.length){e.preventDefault();addShots(files)}
@@ -1146,7 +1034,7 @@ $('sample').addEventListener('click',()=>{const{refs,...rest}=SAMPLE;state.v={..
 $('clearAll').addEventListener('click',()=>{
   if($('clearAll').dataset.arm!=='1'){$('clearAll').dataset.arm='1';$('clearAll').textContent='Click again to clear';setTimeout(()=>{$('clearAll').dataset.arm='';$('clearAll').textContent='Clear all'},3000);return}
   $('clearAll').dataset.arm='';$('clearAll').textContent='Clear all';
-  state.v={};state.refs=[{url:'',note:''}];shots.forEach(s=>URL.revokeObjectURL(s.url));shots=[];renderForm();toast('Cleared');
+  state.v={};state.refs=[{url:'',note:''}];[...shots,...assets].forEach(s=>URL.revokeObjectURL(s.url));shots=[];assets=[];renderForm();toast('Cleared');
 });
 
 // ---------- copy / download ----------
@@ -1169,7 +1057,7 @@ async function saveFile(name,data){
 $('dl').addEventListener('click',()=>saveFile(cur.file,cur.plain));
 $('zip').addEventListener('click',async()=>{
   if(!window.JSZip){toast('Zip support failed to load. Download the .md and attach the images yourself.');return}
-  const z=new JSZip();z.file(cur.file,cur.plain);shots.forEach((s,i)=>z.file('screenshots/'+shotName(s,i),s.file));
+  const z=new JSZip();z.file(cur.file,cur.plain);shots.forEach((s,i)=>z.file('design-references/'+shotName(s,i),s.file));
   saveFile(cur.slug+'.zip',await z.generateAsync({type:'blob'}));
 });
 window.claude?.use?.('downloads').then(d=>{if(d)dlApi=d}).catch(()=>{});
@@ -1258,23 +1146,31 @@ echo
 claude "Read CLAUDE.md and follow it."
 `;
 function kitFiles(){
-  const site=v('site')||'Roofing website',pf=build({kit:true}).plain,phone=v('phone')||'[PHONE NUMBER]',skip=v('p1')&&v('skip1');
+  const site=v('site')||'Roofing website',pf=build({kit:true}).plain,phone=v('phone')||'the designated number',skip=v('p1')&&v('skip1');
+  const cs=[v('city'),v('state')].filter(Boolean).map(x=>x.trim().replace(/\s+/g,'-')).join('-')||'City-State';
   const claude=`# Roofing website kit: ${site}
 
-Your brief is \`roofing-website-prompt.md\`. Read all of it and follow it exactly, including both places where it tells you to stop and wait for my approval.
+Your brief is \`roofing-website-prompt.md\` (Local Roofing Website: Claude Master Prompt V6). Read all of it and follow it exactly, including every approval stop.
 
-## Where to put things
+The project intake table in the brief is already filled in from the form. Ask me only for fields that are still null.
 
-- **Phase 1:** save the deliverables as Markdown files in \`phase-1/\`, one file per deliverable in the order the brief lists them (for example \`phase-1/01-contractor-verification.md\`). Put the complete page content in \`phase-1/07-website-content.md\`. Give me a short summary in this chat, then stop and wait for my approval.
-- **Reputation flag:** if the BBB and reputation check flags the contractor, save the report as \`phase-1/02-reputation-report.md\`, tell me why, and stop.
-- **Phase 2:** build the website in \`site/\`. Put the QA report in \`site/QA-REPORT.md\` and the Cloudflare Pages-ready archive in \`dist/site.zip\`.
-${shots.length?'- **Design screenshots:** in `screenshots/`. Open each one before planning the design.\n':''}
+## Folder layout
+
+Use the structure in Phase 2, section 8 of the brief:
+
+- \`content/${cs}-Roofing-Research-and-SEO-Plan.md\` and \`content/${cs}-Roofing-Website-Content.md\`: the two Phase 1 files. When they are done, summarize what is verified and what needs my decision, then stop for approval.
+- \`content/source-images/\`: owner-supplied photos and logo.${assets.length?' Already supplied.':''}
+- \`content/design-references/\`: design reference screenshots.${shots.length?' Already supplied. Open each one before proposing the design.':''}
+- \`source/\`, \`site/\` and \`backup/\`: Phase 2 source, compiled site and backups, as the brief describes.
+
+If the BBB or Google review check comes back FLAGGED, or UNVERIFIED in a way that needs my decision, put the due diligence table at the top of the research plan file, tell me, and stop.
+
 ## Rules
 
-- Use web search for all research and cite every source URL.
-- Every call button uses our number, ${phone}. Never use the contractor's phone number in a call to action.
+- Use web search for all research and cite every source URL with the date checked.
+- Every call button shows and dials ${phone}${v('recipient')?`, and calls go to: ${v('recipient')}`:''}.
 - Never invent statistics, reviews, credentials, addresses or prices.
-- Do not deploy or publish anything. Ask me first.
+- Do not deploy, publish, submit URLs for indexing or make a live test call. Ask me first.
 - Keep all work inside this folder.
 ${skip?'\nPhase 1 is already approved: the content is at the end of `roofing-website-prompt.md`. Start Phase 2.\n':''}`;
   const readme=`# ${site}: roofing website kit
@@ -1290,9 +1186,10 @@ You need a Claude account that includes Claude Code (Pro, Max, Team or Enterpris
 
 ## How the run goes
 
-1. **Phase 1:** Claude Code researches the contractor, checks the BBB, does keyword and local research, and writes all the content into \`phase-1/\`. It stops so you can review.
-2. Reply **"Phase 1 approved, start Phase 2"** (or ask for changes).
-3. **Phase 2:** it builds the website in \`site/\` and a Cloudflare Pages-ready zip in \`dist/\`.
+1. **Intake:** if any project field is still null, Claude Code asks for it first.
+2. **Phase 1:** it verifies the contractor's services, checks the BBB and Google reviews (and stops if anything is flagged), researches the market, and writes the research plan and the full website content into \`content/\`. It stops so you can review.
+3. Reply **"Phase 1 approved, start Phase 2"** (or ask for changes).
+4. **Phase 2:** it builds the editable source in \`source/\`, the compiled site in \`site/\` and a Cloudflare Pages-ready zip. It asks again before anything is published.
 
 ## Without the script
 
@@ -1308,7 +1205,8 @@ $('kit').addEventListener('click',async()=>{
   if(!window.JSZip){toast('Zip support failed to load. Reload the page and try again.');return}
   const {site,f}=kitFiles(),dir=(slugify(site)||'roofing-website')+'-kit/',z=new JSZip();
   for(const [n,d,mode] of f)z.file(dir+n,d,{unixPermissions:mode||0o644});
-  shots.forEach((s,i)=>z.file(dir+'screenshots/'+shotName(s,i),s.file,{unixPermissions:0o644}));
+  shots.forEach((s,i)=>z.file(dir+'content/design-references/'+shotName(s,i),s.file,{unixPermissions:0o644}));
+  assets.forEach((s,i)=>z.file(dir+'content/source-images/'+shotName(s,i),s.file,{unixPermissions:0o644}));
   saveFile(dir.slice(0,-1)+'.zip',await z.generateAsync({type:'blob',platform:'UNIX'}));
 });
 
@@ -1388,12 +1286,12 @@ async function gptSend(text,first){
   if(C().job&&running())gptShow();
 }
 $('gptRun').addEventListener('click',()=>{
-  if(cur.missing&&/Still blank/.test(cur.missing)){gptStatus('Fill in the required fields first. '+cur.missing,true);return}
   gptSend(cur.plain,true);
 });
 $('send').addEventListener('click',()=>{const t=$('reply').value.trim();if(!t){$('reply').focus();return}gptSend(t,false)});
 $('qApprove').addEventListener('click',()=>{$('reply').value='Phase 1 is approved. Begin Phase 2 now.';$('send').click()});
-$('qProceed').addEventListener('click',()=>{$('reply').value='I have reviewed the reputation report. Proceed with this contractor and continue Phase 1.';$('send').click()});
+$('qProceed').addEventListener('click',()=>{$('reply').value='I have reviewed the due diligence report. Proceed with this contractor and continue Phase 1.';$('send').click()});
+$('qNoBbb').addEventListener('click',()=>{$('reply').value='I approve proceeding without a verifiable BBB record for this project. Record the decision with today\'s date and continue Phase 1.';$('send').click()});
 $('gptStop').addEventListener('click',async()=>{
   const c=C(),j=c.job;if(!j)return;
   try{await gptApi({action:'cancel',id:j.id})}catch(e){}

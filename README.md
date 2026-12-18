@@ -1,6 +1,6 @@
 # Roofing website prompt builder
 
-A single page (`index.html`) with one form. Fill it in and it builds the **V2 master prompt** for a local roofing website (Phase 1: research, BBB check, SEO content; Phase 2: design and static HTML build).
+A single page (`index.html`) with one form. Fill it in and it builds the **Local Roofing Website: Claude Master Prompt V6** by filling its project intake table (Phase 1: contractor verification, BBB and Google review checks, research and full content; Phase 2: original design and static HTML build).
 
 The prompt can be downloaded as `.md`, copied, opened in ChatGPT, run in the ChatGPT tab through the OpenAI API (with replies, so the Phase 1 approval stop works), or downloaded as a Claude Code kit with `Start Engine` launch scripts.
 
