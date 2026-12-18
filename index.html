@@ -121,6 +121,20 @@ main{max-width:1400px;margin:auto;padding:16px 16px 60px;display:grid;grid-templ
 .checks input{width:18px;height:18px;min-height:0;margin:1px 0 0;accent-color:var(--blue);flex:none}
 .checks label:has(input:checked){border-color:var(--blue)}
 .seg.col{flex-direction:column;align-items:stretch}
+#gptPanel{display:flex;flex-direction:column;overflow:auto;flex:1}
+#gptPanel[hidden]{display:none}
+.gp-ctl{padding:14px 16px 4px;border-bottom:1.5px solid var(--line)}
+.gp-ctl .f{max-width:420px}
+.gp-opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px}
+.chk{display:flex;align-items:center;gap:8px;min-height:36px;font-size:15px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--blue)}
+#gptStatus{font-size:14px;color:var(--mut);margin:10px 0}
+#gptStatus.err{color:var(--warn)}
+#gptOut{margin:0;padding:16px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#gptOut:empty{display:none}
+.gp-act{padding:10px 16px 14px}
+.gp-act .btn{color:var(--blue);border-color:var(--blue)}
+.gp-act .btn.fill{color:#fff}
 </style>
 <main>
  <div class="col">
@@ -228,6 +242,7 @@ main{max-width:1400px;margin:auto;padding:16px 16px 60px;display:grid;grid-templ
       <div class="tabs" role="tablist">
         <button type="button" role="tab" id="tabRaw" aria-selected="true">Markdown</button>
         <button type="button" role="tab" id="tabView" aria-selected="false">Preview</button>
+        <button type="button" role="tab" id="tabGpt" aria-selected="false">ChatGPT</button>
       </div>
       <div class="bar">
         <button class="btn" id="copy" type="button">Copy</button>
@@ -239,6 +254,23 @@ main{max-width:1400px;margin:auto;padding:16px 16px 60px;display:grid;grid-templ
     </div>
     <pre id="md"></pre>
     <div id="rendered" hidden></div>
+    <div id="gptPanel" hidden>
+      <div class="gp-ctl">
+        <div class="f"><label for="gptPw">Password</label><input id="gptPw" type="password" autocomplete="current-password" placeholder="The APP_PASSWORD set in Vercel"><small>Saved in this browser only.</small></div>
+        <div class="gp-opts">
+          <label class="chk"><input type="checkbox" id="gptWeb" checked> Let ChatGPT search the web</label>
+          <label class="chk" id="gptImgWrap"><input type="checkbox" id="gptImg" checked> Send my screenshots</label>
+        </div>
+        <div class="bar"><button class="btn fill" id="gptRun" type="button">Run with ChatGPT</button><button class="btn" id="gptStop" type="button" hidden>Stop</button></div>
+        <p id="gptStatus" role="status"></p>
+      </div>
+      <pre id="gptOut"></pre>
+      <div class="bar gp-act" id="gptAct" hidden>
+        <button class="btn" id="gptCopy" type="button">Copy answer</button>
+        <button class="btn" id="gptDl" type="button">Download answer</button>
+        <button class="btn fill" id="gptUse" type="button">Use as step 2 content →</button>
+      </div>
+    </div>
     <div class="stat"><span id="stats"></span><span id="toast" role="status"></span></div>
   </section>
 </main>
@@ -1179,6 +1211,7 @@ function showStep(n){
   $('go'+n).setAttribute('aria-current','step');
   if(n===2)renderStep2();
   update();
+  if(curTab==='gpt')gptShow();
 }
 $('go1').addEventListener('click',()=>showStep(1));
 $('go2').addEventListener('click',()=>showStep(2));
@@ -1259,9 +1292,12 @@ document.addEventListener('paste',e=>{
 });
 
 // ---------- output actions ----------
-const tab=raw=>{$('tabRaw').setAttribute('aria-selected',raw);$('tabView').setAttribute('aria-selected',!raw);$('md').hidden=!raw;$('rendered').hidden=raw;if(!raw)$('rendered').innerHTML=render(cur.marked)};
-$('tabRaw').addEventListener('click',()=>tab(true));
-$('tabView').addEventListener('click',()=>tab(false));
+let curTab='raw';
+const tab=t=>{curTab=t;[['raw','tabRaw','md'],['view','tabView','rendered'],['gpt','tabGpt','gptPanel']].forEach(([k,b,el])=>{$(b).setAttribute('aria-selected',k===t);$(el).hidden=k!==t});
+  if(t==='view')$('rendered').innerHTML=render(cur.marked);if(t==='gpt')gptShow()};
+$('tabRaw').addEventListener('click',()=>tab('raw'));
+$('tabView').addEventListener('click',()=>tab('view'));
+$('tabGpt').addEventListener('click',()=>tab('gpt'));
 async function copyOut(){
   try{await navigator.clipboard.writeText(cur.plain);return true}
   catch(e){const r=document.createRange();r.selectNodeContents($('md'));const s=getSelection();s.removeAllRanges();s.addRange(r);return false}
@@ -1440,6 +1476,87 @@ $('kit').addEventListener('click',async()=>{
   const blob=await z.generateAsync({type:'blob',platform:'UNIX'});
   saveFile(dir.slice(0,-1)+'.zip',blob);
 });
+
+// ---------- ChatGPT connection (needs the /api/chat function on Vercel) ----------
+let gptCfg=null,polls={};
+const G=()=>state.gpt||(state.gpt={});
+const nS=n=>n+' web search'+(n===1?'':'es');
+const fmtT=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+async function gptCheck(){
+  if(gptCfg)return gptCfg;
+  try{const r=await fetch('/api/chat',{cache:'no-store'});const j=await r.json();gptCfg=j.configured?{ok:true,model:j.model}:{ok:false,msg:'The server is set up but missing OPENAI_API_KEY or APP_PASSWORD. Add them in Vercel > Settings > Environment Variables, then redeploy.'}}
+  catch(e){gptCfg={ok:false,msg:'The ChatGPT connection works on the Vercel site only, once OPENAI_API_KEY and APP_PASSWORD are set there. Here, use "Copy & open ChatGPT".'}}
+  return gptCfg;
+}
+async function gptApi(body){
+  const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json','x-app-password':$('gptPw').value},body:JSON.stringify(body)});
+  let j;try{j=await r.json()}catch(e){throw new Error('No answer from the server ('+r.status+').')}
+  if(!r.ok)throw new Error(j.error||('Error '+r.status));return j;
+}
+function gptStatus(msg,err){$('gptStatus').textContent=msg;$('gptStatus').classList.toggle('err',!!err)}
+async function gptShow(){
+  const n=state.step,job=G()[n],running=job&&(job.status==='queued'||job.status==='in_progress');
+  $('gptImgWrap').hidden=n!==2||!shots.length;
+  $('gptRun').textContent=job?.text?`Run step ${n} again`:`Run step ${n} with ChatGPT`;
+  $('gptRun').hidden=!!running;$('gptStop').hidden=!running;
+  $('gptOut').textContent=job?.text||'';
+  $('gptAct').hidden=!job?.text;$('gptUse').hidden=n!==1;
+  $('gptDl').textContent='Download '+(n===1?'website-content.md':'website-build-answer.md');
+  const c=await gptCheck();
+  if(!c.ok){$('gptRun').disabled=true;gptStatus(c.msg,true);return}
+  $('gptRun').disabled=false;
+  if(running){gptStatus(`Working… ${fmtT(Date.now()-job.started)}${job.searches?' · '+nS(job.searches):''}. You can leave this tab open or come back later.`);if(!polls[n])gptPoll(n)}
+  else if(job?.error)gptStatus(job.error,true);
+  else if(job?.text)gptStatus(`Done in ${fmtT((job.ended||Date.now())-job.started)}${job.searches?' · '+nS(job.searches):''} · ${c.model}`);
+  else gptStatus(n===1?`Sends the step 1 prompt to ${c.model}. Research with web search can take 5 to 15 minutes.`:`Sends the step 2 prompt${shots.length?' and screenshots':''} to ${c.model}. The answer is the design plan and the code.`);
+}
+function gptPoll(n){
+  clearTimeout(polls[n]);
+  polls[n]=setTimeout(async()=>{
+    const job=G()[n];if(!job)return;
+    try{const j=await gptApi({action:'poll',id:job.id});Object.assign(job,{status:j.status,searches:j.searches,text:j.text||job.text,error:j.error})}
+    catch(e){job.netErr=(job.netErr||0)+1;if(job.netErr>5){job.status='failed';job.error=e.message}}
+    const done=!['queued','in_progress'].includes(job.status);
+    if(done){job.ended=Date.now();delete polls[n];if(job.status==='completed')toast('ChatGPT finished step '+n)}
+    else gptPoll(n);
+    save();if(state.step===n&&curTab==='gpt')gptShow();
+  },4000);
+}
+// shrink screenshots so the request stays under Vercel's 4.5 MB body limit
+async function shotData(s){
+  const img=await createImageBitmap(s.file);let w=img.width,h=img.height;const k=Math.min(1,1280/w,4096/h);w=Math.round(w*k);h=Math.round(h*k);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+  return c.toDataURL('image/jpeg',.8);
+}
+$('gptRun').addEventListener('click',async()=>{
+  const n=state.step;
+  if(!$('gptPw').value){gptStatus('Enter the password first.',true);$('gptPw').focus();return}
+  if(n===2&&!wv('content').trim()){
+    if(G()[1]?.text){web().content=G()[1].text;renderStep2();update();toast('Added the step 1 answer as the website content')}
+    else{gptStatus('Add the website content first: run step 1 here, or paste the content into "Website content" in step 2.',true);return}
+  }
+  $('gptRun').disabled=true;gptStatus('Starting…');
+  try{
+    let images=[];
+    if(n===2&&shots.length&&$('gptImg').checked){images=await Promise.all(shots.map(shotData));
+      if(images.join('').length>4.2e6)throw new Error('The screenshots are too large to send together. Remove some and try again.')}
+    const note='\n\n---\n\nNote: this prompt runs as a single request and I cannot reply, so do not ask me questions or wait for approval. State any assumptions and complete the whole deliverable in this answer.';
+    const prompt=cur.plain.replace('Show me the design plan first, then write the code.','Give the design plan first, then the complete code, in this one answer.')+note;
+    const j=await gptApi({action:'start',prompt,images,webSearch:$('gptWeb').checked});
+    G()[n]={id:j.id,status:j.status,started:Date.now(),text:'',searches:0};save();gptPoll(n);
+  }catch(e){$('gptRun').disabled=false;gptStatus(e.message,true);return}
+  $('gptRun').disabled=false;gptShow();
+});
+$('gptStop').addEventListener('click',async()=>{
+  const n=state.step,job=G()[n];if(!job)return;
+  try{const j=await gptApi({action:'cancel',id:job.id});job.status=j.status||'cancelled'}catch(e){job.status='cancelled'}
+  job.error='Stopped.';job.ended=Date.now();clearTimeout(polls[n]);delete polls[n];save();gptShow();
+});
+$('gptPw').value=(()=>{try{return localStorage.getItem('skillprompt-pw')||''}catch(e){return ''}})();
+$('gptPw').addEventListener('input',e=>{try{localStorage.setItem('skillprompt-pw',e.target.value)}catch(_){}});
+$('gptCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(G()[state.step]?.text||'');toast('Answer copied')}catch(e){toast('Copy failed, select the text instead')}});
+$('gptDl').addEventListener('click',()=>saveFile(state.step===1?'website-content.md':'website-build-answer.md',G()[state.step]?.text||''));
+$('gptUse').addEventListener('click',()=>{const t=G()[1]?.text;if(!t)return;web().content=t;showStep(2);tab('raw');window.scrollTo({top:0,behavior:'smooth'});toast('Step 1 answer added as the website content')});
 if(!window.claude?.use)$('dl').hidden=false;
 window.claude?.use?.('downloads').then(d=>{if(!d)return;dlApi=d;$('dl').hidden=false}).catch(()=>{});
 
@@ -1451,6 +1568,7 @@ function start(d){
   if(!skills().some(s=>s.id===state.sel))state.sel='roofing';
   if(state.step!==2)state.step=1;
   renderSelect();renderFields();showStep(state.step);
+  for(const n of [1,2]){const j=G()[n];if(j&&['queued','in_progress'].includes(j.status))gptCheck().then(c=>c.ok&&gptPoll(n))}
 }
 window.claude?.hot?.snapshot?.(()=>({state}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
