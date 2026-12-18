@@ -36,13 +36,6 @@ form .bar{margin-bottom:8px}
 .btn{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid currentColor;background:transparent;cursor:pointer;font-weight:600}
 header .btn{color:#fff}
 </style>
-<header><div class="in">
-  <div>
-    <h1>Skill prompt builder</h1>
-    <p>Pick a skill, fill in its details and the finished prompt builds live, ready to copy or save as a <code>.md</code> file. Comes with the local roofing guide prompt; upload your own skills too.</p>
-  </div>
-</div></header>
-
 <style>
 main{max-width:1400px;margin:auto;padding:20px 16px 60px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
@@ -82,7 +75,58 @@ legend{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:20px;pad
 .stat{font-size:13px;color:var(--mut);padding:8px 14px;border-top:1.5px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px}
 #toast{font-weight:600;color:var(--ok)}
 </style>
+<header><div class="in">
+  <div>
+    <h1>Skill prompt builder</h1>
+    <p>Step 1 builds the content prompt for your site. Step 2 turns that content, plus the websites and screenshots you like, into a prompt that builds the website. Copy either one, save it as <code>.md</code> or open it straight in ChatGPT.</p>
+  </div>
+</div></header>
+
+<style>
+.steps{max-width:1400px;margin:18px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.steps button{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--zone);cursor:pointer;font-weight:600;font-size:15px}
+.steps button b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);font-size:14px}
+.steps button[aria-current=step]{border-color:var(--blue)}
+.steps button[aria-current=step] b{background:var(--blue);color:#fff}
+.steps .sep{align-self:center;color:var(--mut)}
+</style>
+<nav class="steps" aria-label="Steps">
+  <button type="button" id="go1"><b>1</b>Content prompt</button>
+  <span class="sep" aria-hidden="true">→</span>
+  <button type="button" id="go2"><b>2</b>Website build prompt</button>
+</nav>
+
+<style>
+main{max-width:1400px;margin:auto;padding:16px 16px 60px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.next{background:var(--zone);border-left:4px solid var(--blue);border-radius:8px;padding:14px 16px;margin:0 0 22px}
+.next p{margin:0 0 10px;font-size:15px}
+.next .btn{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ref{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-bottom:8px;align-items:start}
+@media(max-width:560px){.ref{grid-template-columns:minmax(0,1fr) auto}.ref .note{grid-column:1/-1;order:3}}
+.ref input{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--zone);min-height:44px}
+.x{min-width:44px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:20px;line-height:1;color:var(--mut)}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px 14px;text-align:center;color:var(--mut);background:var(--zone);font-size:15px}
+.drop.on{border-color:var(--blue);color:var(--ink)}
+.linkish{color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:600}
+#shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:10px 0}
+#shots:empty{display:none}
+.shot{border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--zone);display:flex;flex-direction:column}
+.shot img{width:100%;height:110px;object-fit:cover;object-position:top;display:block;background:var(--bg)}
+.shot .meta{padding:6px;display:flex;flex-direction:column;gap:6px}
+.shot input{font-size:14px;padding:6px 8px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);min-height:36px;width:100%}
+.shot .nm{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:6px;align-items:center;overflow-wrap:anywhere}
+.shot .nm button{border:0;background:none;color:var(--warn);cursor:pointer;font-weight:600;min-height:32px;padding:0 4px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--zone);cursor:pointer;font-weight:500;font-size:15px;margin:0;line-height:1.35}
+.checks input{width:18px;height:18px;min-height:0;margin:1px 0 0;accent-color:var(--blue);flex:none}
+.checks label:has(input:checked){border-color:var(--blue)}
+.seg.col{flex-direction:column;align-items:stretch}
+</style>
 <main>
+ <div class="col">
+  <div id="missing" role="status" hidden></div>
+
+  <!-- ===== STEP 1 ===== -->
   <form id="form" autocomplete="off">
     <fieldset><legend>Skill</legend>
       <div class="f"><label for="skill">Skill to use</label><select id="skill"></select><small id="skill-desc"></small></div>
@@ -95,7 +139,6 @@ legend{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:20px;pad
       </div>
       <small class="hint">Upload a .md file, or a .zip / .skill folder that contains a SKILL.md. Any <code>[PLACEHOLDER]</code> in capitals becomes a field.</small>
     </fieldset>
-    <div id="missing" role="status" hidden></div>
     <div id="fields"></div>
     <fieldset><legend>Output file</legend>
       <div class="f"><span class="lab">Format</span>
@@ -107,7 +150,78 @@ legend{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:20px;pad
       </div>
       <div class="f" id="slugWrap"><label for="slug">Skill name</label><input id="slug" type="text" placeholder="auto"><small id="slug-h"></small></div>
     </fieldset>
+    <div class="next">
+      <p><strong>Next:</strong> run this prompt in ChatGPT or Claude. When it has written the website content, go to step 2 to build the site.</p>
+      <button class="btn" type="button" id="toStep2">Go to step 2 →</button>
+    </div>
   </form>
+
+  <!-- ===== STEP 2 ===== -->
+  <form id="form2" autocomplete="off" hidden>
+    <fieldset><legend>Project</legend>
+      <small class="hint" style="margin:-4px 0 12px">Filled in from step 1. Change anything here.</small>
+      <div class="row2">
+        <div class="f"><label for="w_siteName">Website name</label><input id="w_siteName" data-w="siteName" type="text" placeholder="e.g. Greenville Roof Guide"></div>
+        <div class="f"><label for="w_bizType">Type of business</label><input id="w_bizType" data-w="bizType" type="text" placeholder="e.g. roofing contractor"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="w_business">Featured business</label><input id="w_business" data-w="business" type="text" placeholder="e.g. Example Roofing Co."></div>
+        <div class="f"><label for="w_location">Location</label><input id="w_location" data-w="location" type="text" placeholder="e.g. Greenville, SC"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="w_bizUrl">Business website <i>(optional)</i></label><input id="w_bizUrl" data-w="bizUrl" type="url" placeholder="https://"></div>
+        <div class="f"><label for="w_domain">Domain for the new site <i>(optional)</i></label><input id="w_domain" data-w="domain" type="text" placeholder="e.g. greenvilleroofguide.com"></div>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Inspiration websites</legend>
+      <div id="refs"></div>
+      <button class="btn" id="addRef" type="button">+ Add website</button>
+      <small class="hint" style="margin-top:8px">Say what you like about each one: the hero, the layout, the colours, the quote form. The prompt asks for an original design built on those ideas, without copying their text, logos or photos.</small>
+    </fieldset>
+
+    <fieldset><legend>Screenshots</legend>
+      <div id="drop" class="drop">Drop images here, paste with Ctrl/Cmd+V, or <label for="shotIn" class="linkish">choose files</label></div>
+      <input id="shotIn" type="file" accept="image/*" multiple hidden>
+      <div id="shots"></div>
+      <small class="hint">Screenshots stay in this browser tab and are gone after a reload. Attach them in ChatGPT with the prompt, or download everything as one .zip.</small>
+    </fieldset>
+
+    <fieldset><legend>Brand and style</legend>
+      <div class="row2">
+        <div class="f"><label for="w_colors">Colours <i>(optional)</i></label><input id="w_colors" data-w="colors" type="text" placeholder="e.g. navy #12243f, orange #f26b1d"></div>
+        <div class="f"><label for="w_fonts">Fonts <i>(optional)</i></label><input id="w_fonts" data-w="fonts" type="text" placeholder="e.g. Montserrat headings, Inter body"></div>
+      </div>
+      <div class="f"><label for="w_style">Look and feel <i>(optional)</i></label><textarea id="w_style" data-w="style" rows="2" placeholder="e.g. Bold and trustworthy, big photos, lots of white space"></textarea></div>
+    </fieldset>
+
+    <fieldset><legend>Pages</legend>
+      <div class="checks" id="pages"></div>
+      <div class="f" style="margin-top:10px"><label for="w_morePages">Other pages <i>(optional)</i></label><input id="w_morePages" data-w="morePages" type="text" placeholder="e.g. Service area, Blog, Gallery"></div>
+    </fieldset>
+
+    <fieldset><legend>Website content</legend>
+      <div class="f"><label for="w_content">Content from step 1 <i>(optional)</i></label>
+        <textarea id="w_content" data-w="content" rows="6" placeholder="Paste the website copy ChatGPT wrote in step 1"></textarea>
+        <small>Leave it blank if you're using the same ChatGPT chat as step 1. The prompt then tells it to use the content it already wrote.</small></div>
+    </fieldset>
+
+    <fieldset><legend>Calls to action and features</legend>
+      <div class="checks" id="features"></div>
+      <div class="f" style="margin-top:12px"><label for="w_custom">Custom CTA design or function <i>(optional)</i></label>
+        <textarea id="w_custom" data-w="custom" rows="4" placeholder="e.g. Orange 'Get my free inspection' button in the hero that scrolls to the quote form. Quote form sends to info@example.com with Formspree. Call bar fixed to the bottom on phones."></textarea></div>
+    </fieldset>
+
+    <fieldset><legend>Build</legend>
+      <div class="f"><span class="lab">Code to get back</span>
+        <div class="seg col" id="stacks"></div>
+      </div>
+      <div class="next" style="margin-top:6px">
+        <p><strong>Build it on your computer with Claude Code:</strong> <em>Download Claude Code kit</em> gives you a folder with this prompt, the step 1 prompt, your screenshots and a <code>CLAUDE.md</code>. Unzip it and double-click <code>Start Engine.bat</code> (Windows) or <code>Start Engine.command</code> (Mac). It checks the tools you need, then starts Claude Code in that folder to build the site.</p>
+      </div>
+    </fieldset>
+  </form>
+ </div>
 
   <section class="out" aria-label="Generated markdown">
     <div class="top">
@@ -117,6 +231,9 @@ legend{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:20px;pad
       </div>
       <div class="bar">
         <button class="btn" id="copy" type="button">Copy</button>
+        <button class="btn" id="gpt" type="button">Copy &amp; open ChatGPT</button>
+        <button class="btn" id="zip" type="button" hidden>Download .zip</button>
+        <button class="btn" id="kit" type="button" hidden title="A folder with launch scripts that opens Claude Code and builds the site">Download Claude Code kit</button>
         <button class="btn fill" id="dl" type="button" hidden>Download .md</button>
       </div>
     </div>
@@ -760,6 +877,7 @@ const FM=/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n?/;
 const PH=/\[([A-Z][A-Z0-9 ,_\/&'.-]*[A-Z0-9])\]/g;
 const fmGet=(fm,key)=>{const m=fm.match(new RegExp('^'+key+':\\s*(.*)$','m'));return m?m[1].trim().replace(/^["']|["']$/g,''):''};
 const STORE='skillprompt-v2';
+const isUrl=u=>/^https?:\/\/[^\s.]+\.\S+$/i.test(u);
 
 // ---------- built-in roofing skill ----------
 const ROOF={id:'roofing',builtin:true,name:'Local roofing guide website',
@@ -793,14 +911,50 @@ function generic(sk){
     descFor(){const m=sk.text.match(FM);return (m&&fmGet(m[1],'description'))||sk.desc||('Use for: '+sk.name)}};
 }
 
+// ---------- step 2 options ----------
+const PAGES=['Homepage','About','Services','FAQ','Request a Quote','Contact'];
+const FEATURES=[
+  ['callHeader','Click-to-call phone number in the header'],
+  ['heroCtas','Hero with a question headline and two buttons (quote and call)'],
+  ['quoteForm','Quote request form (name, phone, email, address, service, message)'],
+  ['mobileBar','Call and quote bar fixed to the bottom on phones'],
+  ['floatCta','Floating "Get a quote" button on desktop'],
+  ['faqAccordion','FAQ accordion with FAQPage schema'],
+  ['charts','Charts for the statistics (bar, line, comparison)'],
+  ['tables','Comparison tables for materials and services'],
+  ['trust','Trust strip (licensed, insured, warranty), verified facts only'],
+  ['reviews','Reviews section, real reviews only, otherwise placeholders'],
+  ['gallery','Project gallery with image placeholders'],
+  ['map','Service area map embed'],
+  ['schema','LocalBusiness JSON-LD schema'],
+  ['sticky','Sticky header that shrinks on scroll']
+];
+const FEAT_ON=['callHeader','heroCtas','quoteForm','mobileBar','faqAccordion','charts','tables','schema'];
+const STACKS=[
+  ['static','Static HTML, CSS and JavaScript (deploys on Vercel as is)'],
+  ['next','Next.js (App Router) for Vercel'],
+  ['react','React + Vite'],
+  ['wordpress','WordPress theme'],
+];
+
 // ---------- state ----------
-let lib=[],state={sel:'roofing',vals:{},mode:'skill',slugs:{}};
-const save=()=>{try{localStorage.setItem(STORE,JSON.stringify({lib,state}))}catch(e){toast('Browser storage is full, this skill won\'t be kept after reload')}};
+let lib=[],state={step:1,sel:'roofing',vals:{},mode:'skill',slugs:{},web:{}};
+let shots=[]; // {id,file,url,name,note} — memory only
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify({lib,state}))}catch(e){toast('Browser storage is full, changes won\'t be kept after reload')}};
 const skills=()=>[ROOF,...lib.map(generic)];
 const curSkill=()=>skills().find(s=>s.id===state.sel)||ROOF;
 const vals=()=>state.vals[state.sel]||(state.vals[state.sel]={...(curSkill().defaults||{})});
+const web=()=>{const w=state.web||(state.web={});
+  if(!Array.isArray(w.refs))w.refs=[{url:'',note:''}];
+  if(!Array.isArray(w.pages))w.pages=[...PAGES];
+  if(!Array.isArray(w.features))w.features=[...FEAT_ON];
+  if(!w.stack)w.stack='static';
+  return w};
+// step 1 values feed step 2 until the user types their own
+const fromS1=()=>{const v=state.vals.roofing||{};return {siteName:v.site||'',business:v.contractor||'',location:[v.city,v.state].filter(Boolean).join(', '),bizUrl:v.url||'',kw:v.kw||'',bizType:'roofing contractor'}};
+const wv=k=>{const w=web();return (w[k]!==undefined?w[k]:fromS1()[k])||''};
 
-// ---------- UI ----------
+// ---------- UI: step 1 ----------
 function renderSelect(){
   $('skill').innerHTML=skills().map(s=>`<option value="${esc(s.id)}">${esc(s.builtin?s.name+' (built in)':s.name)}</option>`).join('');
   $('skill').value=state.sel;
@@ -830,7 +984,7 @@ function renderFields(){
   update();
 }
 
-function build(){
+function build1(){
   const sk=curSkill(),v=vals(),map=sk.map(v);
   const req=sk.groups.flatMap(g=>g[1]).filter(f=>!f.opt);
   let text=sk.text;const fm=text.match(FM);let body=fm?text.slice(fm[0].length):text;
@@ -846,9 +1000,138 @@ function build(){
     } else head=`---\nname: ${slug}\ndescription: ${yq(sk.descFor(v))}\n---\n\n`;
   }
   const marked=head+body.replace(/^\s+/,'');
-  return {sk,v,slug,req,marked,plain:marked.replace(/[\u0001\u0002\u0003]/g,'')};
+  const miss=req.filter(f=>!(v[f.k]||'').trim()).map(f=>f.l);
+  return {slug,marked,plain:marked.replace(/[\u0001\u0002\u0003]/g,''),file:state.mode==='skill'?'SKILL.md':slug+'.md',
+    missing:miss.length?'Still blank: '+miss.join(', ')+'. They stay as placeholders in the file.':''};
 }
 
+// ---------- UI: step 2 ----------
+function renderStep2(){
+  const w=web();
+  $('form2').querySelectorAll('[data-w]').forEach(e=>e.value=wv(e.dataset.w));
+  $('pages').innerHTML=PAGES.map(p=>`<label><input type="checkbox" data-list="pages" value="${esc(p)}"${w.pages.includes(p)?' checked':''}> ${esc(p)}</label>`).join('');
+  $('features').innerHTML=FEATURES.map(([k,l])=>`<label><input type="checkbox" data-list="features" value="${k}"${w.features.includes(k)?' checked':''}> ${esc(l)}</label>`).join('');
+  $('stacks').innerHTML=STACKS.map(([k,l])=>`<label><input type="radio" name="stack" value="${k}"${w.stack===k?' checked':''}> ${esc(l)}</label>`).join('');
+  renderRefs();renderShots();
+}
+function renderRefs(){
+  const w=web();
+  $('refs').innerHTML=w.refs.map((r,i)=>`<div class="ref">
+    <input type="url" data-ri="${i}" data-rk="url" aria-label="Website ${i+1} address" placeholder="https://inspiration-site.com" value="${esc(r.url)}">
+    <input class="note" type="text" data-ri="${i}" data-rk="note" aria-label="What you like about website ${i+1}" placeholder="What to take from it, e.g. hero and quote form" value="${esc(r.note)}">
+    <button class="x" type="button" data-rdel="${i}" aria-label="Remove website ${i+1}">×</button></div>`).join('');
+}
+const shotName=(s,i)=>{const m=s.file.name.match(/\.([a-z0-9]+)$/i);const ext=(m?m[1]:(s.file.type.split('/')[1]||'png')).toLowerCase().replace('jpeg','jpg');
+  return String(i+1).padStart(2,'0')+'-'+(slugify(s.file.name.replace(/\.[^.]+$/,''))||'screenshot').slice(0,40)+'.'+ext};
+function renderShots(){
+  $('shots').innerHTML=shots.map((s,i)=>`<div class="shot"><img src="${s.url}" alt="Screenshot ${i+1}">
+    <div class="meta"><div class="nm"><span>${esc(shotName(s,i))}</span><button type="button" data-sdel="${s.id}" aria-label="Remove screenshot ${i+1}">Remove</button></div>
+    <input type="text" data-sid="${s.id}" aria-label="Note for screenshot ${i+1}" placeholder="What to take from it" value="${esc(s.note)}"></div></div>`).join('');
+}
+function addShots(files){
+  let n=0;
+  for(const f of files){
+    if(!/^image\//.test(f.type))continue;
+    if(shots.length>=12){toast('12 screenshots at most');break}
+    if(f.size>10e6){toast(f.name+' is over 10 MB');continue}
+    const file=f.name&&f.name!=='image.png'?f:new File([f],'pasted-'+(shots.length+1)+'.'+(f.type.split('/')[1]||'png'),{type:f.type});
+    shots.push({id:Math.random().toString(36).slice(2),file,url:URL.createObjectURL(file),note:''});n++;
+  }
+  if(n){renderShots();update();toast(n+' screenshot'+(n>1?'s':'')+' added')}
+}
+
+function build2(o={}){
+  const kit=!!o.kit,w=web(),g=k=>wv(k).trim();
+  const V=(v,ph)=>v?S+v+E:N+'['+ph+']'+E;
+  const ins=v=>S+v+E;
+  const one=s=>s.replace(/\s*\n\s*/g,' ');
+  const site=g('siteName'),type=g('bizType')||'local business',biz=g('business'),loc=g('location');
+  const refs=w.refs.filter(r=>r.url.trim()||r.note.trim());
+  const stack=STACKS.find(s=>s[0]===w.stack)||STACKS[0];
+  const pages=[...PAGES.filter(p=>w.pages.includes(p)),...kwList(g('morePages'))];
+  const feats=FEATURES.filter(([k])=>w.features.includes(k)).map(f=>f[1]);
+  const L=[];
+  L.push(`# WEBSITE BUILD PROMPT: ${site?ins(site):'NEW WEBSITE'}`,'',
+'## ROLE','',
+`Act as a senior web designer and front-end developer who builds fast, accessible, conversion-focused websites for local service businesses.`,'',
+`Your task is to design and build the complete website described below for a ${ins(type)}${loc?' in '+ins(loc):''}, using the content provided and the design references I share.`,'','---','',
+'## 1. PROJECT','',
+`**Website name:** ${V(site,'WEBSITE NAME')}`,'',
+`**Featured business:** ${V(biz,'BUSINESS NAME')}`,'',
+`**Type of business:** ${ins(type)}`,'',
+`**Location:** ${V(loc,'CITY, STATE')}`,'');
+  if(g('bizUrl'))L.push(`**Business website (for facts only):** ${ins(g('bizUrl'))}`,'');
+  if(g('domain'))L.push(`**Domain for the new site:** ${ins(g('domain'))}`,'');
+  if(g('kw'))L.push(`**Primary SEO keyword:** ${ins(g('kw'))}`,'');
+  L.push('---','','## 2. DESIGN INSPIRATION','',
+'Use the references below for design direction: layout, section order, spacing, visual hierarchy, typography feel, colour mood and interaction patterns.','',
+'Do not copy their text, logos, photos, illustrations, brand names or any other trademarked or copyrighted material, and do not reuse their code. The final design must be original and fit this business.','');
+  if(refs.length){
+    L.push('### Reference websites','');
+    refs.forEach((r,i)=>L.push(`${i+1}. ${r.url.trim()?ins(r.url.trim()):'(no URL)'}${r.note.trim()?' — Take from it: '+ins(one(r.note.trim())):''}`));
+    L.push('','If you cannot open a URL, tell me, and work from the screenshots and notes instead of guessing what the site looks like.','');
+  }
+  if(shots.length){
+    L.push('### Screenshots','',kit?`The ${shots.length} screenshot${shots.length>1?'s are':' is'} in the screenshots/ folder. Open and study each one before you plan the design.`:`I have attached ${shots.length} screenshot${shots.length>1?'s':''} to this message. Study each one before you plan the design.`,'');
+    shots.forEach((s,i)=>L.push(`${i+1}. ${ins(shotName(s,i))}${s.note.trim()?' — Take from it: '+ins(one(s.note.trim())):''}`));
+    L.push('');
+  }
+  if(!refs.length&&!shots.length)L.push(N+'[NO REFERENCES ADDED]'+E+' Choose a clean, modern layout that suits a trustworthy '+type+'.','');
+  L.push('---','','## 3. BRAND AND STYLE','');
+  if(g('colors')||g('fonts')||g('style')){
+    if(g('colors'))L.push(`- Colours: ${ins(g('colors'))}`);
+    if(g('fonts'))L.push(`- Fonts: ${ins(g('fonts'))}`);
+    if(g('style'))L.push(`- Look and feel: ${ins(one(g('style')))}`);
+    L.push('');
+  }
+  L.push(`${g('colors')&&g('fonts')?'Keep':'Where I have not specified them, choose'} a colour palette and font pairing that suit a trustworthy ${ins(type)} and match the mood of the references. All text must meet WCAG AA contrast.`,'','---','',
+'## 4. PAGES TO BUILD','');
+  if(pages.length)pages.forEach((p,i)=>L.push(`${i+1}. ${ins(p)}`));else L.push(N+'[PAGES]'+E);
+  L.push('','Give every page a clear purpose, a consistent header and footer, and a visible path to contact or request a quote.','','---','',
+'## 5. WEBSITE CONTENT','');
+  if(kit)L.push(g('content')?'Use the content in content/website-content.md as written. You may tighten wording to fit the layout, but keep every fact, statistic, source, heading and contact detail unchanged.':'Use the content in content/website-content.md. If that file is missing or empty, first carry out the research and writing task in content-prompt.md, using web search, and save the complete result to content/website-content.md. Then continue with the build.','');
+  else if(g('content'))L.push('Use the content below as written. You may tighten wording to fit the layout, but keep every fact, statistic, source, heading and contact detail unchanged.','','<content>',ins(g('content')),'</content>','');
+  else L.push('Use the website content you wrote earlier in this chat (the research report, page copy, SEO metadata and statistics). Keep every fact, statistic, source and contact detail unchanged.','','If that content is not in this chat, stop and ask me to paste it before you build anything.','');
+  L.push('Never invent phone numbers, addresses, reviews, licences, awards, prices or project photos. Where information is missing, leave a clearly marked placeholder such as [PHONE NUMBER].','','---','',
+'## 6. CALLS TO ACTION AND FEATURES','');
+  if(feats.length){feats.forEach(f=>L.push('- '+ins(f)));L.push('')}
+  if(g('custom'))L.push('### Custom details','',ins(g('custom')),'');
+  L.push('Make the main call to action visible without scrolling on every page, on both phone and desktop. Do not promise free estimates, same-day service or financing unless the content confirms them.','','---','',
+'## 7. TECHNICAL REQUIREMENTS','',
+`- Build with: ${ins(stack[1])}.`,
+'- Mobile-first and responsive from 360px wide up to large desktops.',
+'- Semantic HTML: one H1 per page, headings in order, landmarks (header, nav, main, footer).',
+'- SEO on every page: title, meta description, canonical URL, Open Graph tags, and the URL slugs from the content.',
+'- Structured data: LocalBusiness JSON-LD with verified details only, and FAQPage on the FAQ page.',
+'- Performance: compressed images with width and height set, lazy loading below the fold, little JavaScript, no layout shift. Aim for a Lighthouse score of 90 or more.',
+'- Accessibility: WCAG 2.2 AA, descriptive alt text, labelled form fields with clear errors, full keyboard use, visible focus.',
+'- Internal links and anchor text as set out in the content.',
+'- Images: use placeholders with descriptive file names and alt text, and list every image I need to supply.',
+'- Include a sitemap.xml, a robots.txt and a favicon placeholder.',
+'- Forms must work: say how submissions are delivered and what I need to set up.','','---','',
+...(kit?['## 8. HOW TO WORK IN THIS FOLDER','',
+'1. Write a short design plan to site/DESIGN-PLAN.md: what you are taking from each reference, the palette with hex codes, the fonts, and the section layout of each page. Summarise it to me.',
+'2. Build the website inside the site/ folder. Create every file in full.',
+'3. Start a local preview and give me the address to open.',
+`4. Write site/README.md with the steps to deploy it${w.stack==='wordpress'?'':' on Vercel'}.`,
+'5. Write site/TODO.md listing every placeholder and missing detail I need to fill in.','',
+'Do not change files outside the site/ and content/ folders.']:['## 8. DELIVERABLE','',
+'1. A short design plan: what you are taking from each reference, the palette with hex codes, the fonts, and the section layout of each page.',
+'2. The full file tree.',
+'3. Complete code for every file. Do not skip sections or write "rest of code here".',
+`4. Steps to run it locally and deploy it${w.stack==='wordpress'?'':' on Vercel'}.`,
+'5. A list of every placeholder and missing detail I need to fill in.','',
+'Show me the design plan first, then write the code.']));
+  const marked=L.join('\n');
+  const tips=[];
+  if(!site)tips.push('website name');
+  if(!refs.length&&!shots.length)tips.push('an inspiration website or screenshot');
+  if(refs.some(r=>r.url.trim()&&!isUrl(r.url.trim())))tips.push('full website addresses starting with https://');
+  return {slug:'website-build-prompt'+(site?'-'+slugify(site):''),marked,plain:marked.replace(/[\u0001\u0002\u0003]/g,''),
+    file:'website-build-prompt.md',missing:tips.length?'Still to add: '+tips.join(', ')+'.':''};
+}
+
+// ---------- output ----------
 const hi=s=>esc(s).replace(/\u0001([^\u0002]*)\u0002/g,'<mark>$1</mark>').replace(/\u0003([^\u0002]*)\u0002/g,'<mark class="no">$1</mark>');
 function render(md){
   let h='';const m=md.match(/^---\n([\s\S]*?)\n---\n/);
@@ -867,25 +1150,41 @@ function render(md){
 }
 
 let cur;
-const fileName=()=>state.mode==='skill'?'SKILL.md':(cur?.slug||'prompt')+'.md';
 function update(){
-  cur=build();
+  const s2=state.step===2;
+  cur=s2?build2():build1();
   $('md').innerHTML=hi(cur.marked);
   if(!$('rendered').hidden)$('rendered').innerHTML=render(cur.marked);
-  const miss=cur.req.filter(f=>!(cur.v[f.k]||'').trim()).map(f=>f.l);
-  $('missing').hidden=!miss.length;$('missing').textContent=miss.length?'Still blank: '+miss.join(', ')+'. They stay as placeholders in the file.':'';
-  $('fields').querySelectorAll('input[type=url]').forEach(e=>{const h=$(e.id+'-h'),u=e.value.trim(),bad=u&&!/^https?:\/\/[^\s.]+\.\S+$/i.test(u);
-    h.classList.toggle('err',!!bad);h.textContent=bad?'Include the full address, starting with https://':h.dataset.h});
-  const sv=state.slugs[state.sel]||'',sbad=sv&&!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(sv);
-  $('slug-h').classList.toggle('err',!!sbad);$('slug-h').textContent=sbad?'Use lowercase letters, numbers and single hyphens only.':'Will be: '+cur.slug;
-  $('slugWrap').hidden=state.mode!=='skill';
-  $('stats').textContent=`${cur.plain.split(/\s+/).filter(Boolean).length.toLocaleString()} words · ${fileName()}`;
-  $('dl').textContent='Download '+fileName();
+  $('missing').hidden=!cur.missing;$('missing').textContent=cur.missing;
+  if(!s2){
+    $('fields').querySelectorAll('input[type=url]').forEach(e=>{const h=$(e.id+'-h'),u=e.value.trim(),bad=u&&!isUrl(u);
+      h.classList.toggle('err',!!bad);h.textContent=bad?'Include the full address, starting with https://':h.dataset.h});
+    const sv=state.slugs[state.sel]||'',sbad=sv&&!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(sv);
+    $('slug-h').classList.toggle('err',!!sbad);$('slug-h').textContent=sbad?'Use lowercase letters, numbers and single hyphens only.':'Will be: '+cur.slug;
+    $('slugWrap').hidden=state.mode!=='skill';
+  }
+  $('zip').hidden=!(s2&&shots.length);
+  $('kit').hidden=!s2;
+  $('zip').textContent=`Download .zip (prompt + ${shots.length} image${shots.length===1?'':'s'})`;
+  $('stats').textContent=`${cur.plain.split(/\s+/).filter(Boolean).length.toLocaleString()} words · ${cur.file}`;
+  $('dl').textContent='Download '+cur.file;
   save();
 }
-let tt;const toast=m=>{$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3000)};
+let tt;const toast=m=>{$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3500)};
 
-// ---------- upload ----------
+function showStep(n){
+  state.step=n;
+  $('form').hidden=n!==1;$('form2').hidden=n!==2;
+  $('go1').toggleAttribute('aria-current',false);$('go2').toggleAttribute('aria-current',false);
+  $('go'+n).setAttribute('aria-current','step');
+  if(n===2)renderStep2();
+  update();
+}
+$('go1').addEventListener('click',()=>showStep(1));
+$('go2').addEventListener('click',()=>showStep(2));
+$('toStep2').addEventListener('click',()=>{showStep(2);window.scrollTo({top:0,behavior:'smooth'})});
+
+// ---------- upload skill ----------
 async function readSkill(file){
   if(/\.(zip|skill)$/i.test(file.name)){
     if(!window.JSZip)throw new Error('Zip support failed to load. Upload the SKILL.md file instead.');
@@ -915,7 +1214,7 @@ $('up').addEventListener('change',async e=>{
   if(last){state.sel=last.id;renderSelect();renderFields();if(!$('toast').textContent)toast(added+' skill'+(added>1?'s':'')+' added')}
 });
 
-// ---------- events ----------
+// ---------- events: step 1 ----------
 $('skill').addEventListener('change',e=>{state.sel=e.target.value;renderFields()});
 $('remove').addEventListener('click',()=>{
   const sk=curSkill();if(sk.builtin)return;
@@ -927,33 +1226,222 @@ $('fields').addEventListener('input',e=>{const k=e.target.dataset?.k;if(k!=null)
 $('slug').addEventListener('input',e=>{state.slugs[state.sel]=e.target.value.trim();update()});
 document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{state.mode=$('modeSkill').checked?'skill':'plain';update()}));
 $('form').addEventListener('submit',e=>e.preventDefault());
+$('form2').addEventListener('submit',e=>e.preventDefault());
 $('sample').addEventListener('click',()=>{const sk=curSkill();if(sk.sample){state.vals[sk.id]={...sk.sample};renderFields();toast('Sample filled')}});
 $('clearAll').addEventListener('click',()=>{state.vals[state.sel]={};renderFields();toast('Fields cleared')});
-$('copy').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(cur.plain);toast('Copied')}
-  catch(e){const r=document.createRange();r.selectNodeContents($('md'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selected, press Ctrl/Cmd+C')}
+
+// ---------- events: step 2 ----------
+$('form2').addEventListener('input',e=>{
+  const t=e.target,w=web();
+  if(t.dataset.w){w[t.dataset.w]=t.value}
+  else if(t.dataset.ri!=null){w.refs[+t.dataset.ri][t.dataset.rk]=t.value}
+  else if(t.dataset.sid){const s=shots.find(x=>x.id===t.dataset.sid);if(s)s.note=t.value}
+  else return;
+  update();
 });
+$('form2').addEventListener('change',e=>{
+  const t=e.target,w=web();
+  if(t.dataset.list){const l=w[t.dataset.list],v=t.value,i=l.indexOf(v);if(t.checked&&i<0)l.push(v);if(!t.checked&&i>=0)l.splice(i,1);update()}
+  else if(t.name==='stack'){w.stack=t.value;update()}
+});
+$('addRef').addEventListener('click',()=>{const w=web();w.refs.push({url:'',note:''});renderRefs();update();$('refs').querySelector(`[data-ri="${w.refs.length-1}"]`).focus()});
+$('refs').addEventListener('click',e=>{const i=e.target.dataset?.rdel;if(i==null)return;const w=web();w.refs.splice(+i,1);if(!w.refs.length)w.refs.push({url:'',note:''});renderRefs();update()});
+$('shots').addEventListener('click',e=>{const id=e.target.dataset?.sdel;if(!id)return;const s=shots.find(x=>x.id===id);if(s)URL.revokeObjectURL(s.url);shots=shots.filter(x=>x.id!==id);renderShots();update()});
+$('shotIn').addEventListener('change',e=>{addShots([...e.target.files]);e.target.value=''});
+const drop=$('drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>addShots([...e.dataTransfer.files]));
+document.addEventListener('paste',e=>{
+  if(state.step!==2)return;
+  const files=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file'&&/^image\//.test(i.type)).map(i=>i.getAsFile()).filter(Boolean);
+  if(files.length){e.preventDefault();addShots(files)}
+});
+
+// ---------- output actions ----------
 const tab=raw=>{$('tabRaw').setAttribute('aria-selected',raw);$('tabView').setAttribute('aria-selected',!raw);$('md').hidden=!raw;$('rendered').hidden=raw;if(!raw)$('rendered').innerHTML=render(cur.marked)};
 $('tabRaw').addEventListener('click',()=>tab(true));
 $('tabView').addEventListener('click',()=>tab(false));
-
-// downloads: plain browser download outside Claude, platform download inside
-if(!window.claude?.use){
-  const b=$('dl');b.hidden=false;
-  b.addEventListener('click',()=>{
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([cur.plain],{type:'text/markdown;charset=utf-8'}));
-    a.download=fileName();document.body.appendChild(a);a.click();
-    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Saved '+fileName());
-  });
+async function copyOut(){
+  try{await navigator.clipboard.writeText(cur.plain);return true}
+  catch(e){const r=document.createRange();r.selectNodeContents($('md'));const s=getSelection();s.removeAllRanges();s.addRange(r);return false}
 }
-window.claude?.use?.('downloads').then(d=>{
-  if(!d)return;const b=$('dl');b.hidden=false;
-  b.addEventListener('click',async()=>{
-    try{await d.save({filename:fileName(),data:cur.plain});toast('Saved '+fileName())}
-    catch(e){toast('Download cancelled, use Copy instead')}
-  });
-}).catch(()=>{});
+$('copy').addEventListener('click',async()=>toast(await copyOut()?'Copied':'Selected, press Ctrl/Cmd+C'));
+$('gpt').addEventListener('click',async()=>{
+  const ok=await copyOut();
+  const w=window.open('https://chatgpt.com/','_blank','noopener');
+  const extra=state.step===2&&shots.length?` Attach your ${shots.length} screenshot${shots.length>1?'s':''} too.`:'';
+  toast((ok?'Copied. Paste it into ChatGPT with Ctrl/Cmd+V.':'Selected, press Ctrl/Cmd+C, then paste it into ChatGPT.')+extra+(w?'':' Pop-up blocked: open chatgpt.com yourself.'));
+});
+
+let dlApi=null;
+async function saveFile(name,data){
+  if(dlApi){try{await dlApi.save({filename:name,data});toast('Saved '+name)}catch(e){toast('Download cancelled, use Copy instead')}return}
+  const blob=data instanceof Blob?data:new Blob([data],{type:'text/markdown;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Saved '+name);
+}
+$('dl').addEventListener('click',()=>saveFile(cur.file,cur.plain));
+$('zip').addEventListener('click',async()=>{
+  if(!window.JSZip){toast('Zip support failed to load. Download the .md and attach the images yourself.');return}
+  const z=new JSZip();z.file(cur.file,cur.plain);
+  shots.forEach((s,i)=>z.file('screenshots/'+shotName(s,i),s.file));
+  const blob=await z.generateAsync({type:'blob'});
+  saveFile(cur.slug+'.zip',blob);
+});
+
+// ---------- Claude Code kit ----------
+const BAT=`@echo off
+setlocal
+title Website build kit - Claude Code
+cd /d "%~dp0"
+echo.
+echo   Website build kit
+echo   =================
+echo.
+where node >nul 2>nul
+if errorlevel 1 goto nonode
+where git >nul 2>nul
+if errorlevel 1 goto nogit
+set "PATH=%USERPROFILE%\\.local\\bin;%PATH%"
+where claude >nul 2>nul
+if not errorlevel 1 goto run
+echo Claude Code is not installed yet.
+choice /c YN /m "Install it now"
+if errorlevel 2 goto noinstall
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://claude.ai/install.ps1 | iex"
+where claude >nul 2>nul
+if errorlevel 1 goto installfail
+:run
+echo Starting Claude Code in this folder.
+echo Sign in if it asks, then approve the steps it proposes.
+echo.
+call claude "Read CLAUDE.md and follow it to build the website."
+echo.
+pause
+exit /b 0
+:nonode
+echo Node.js is not installed. Download the LTS version from
+echo https://nodejs.org and run the installer, then double-click this file again.
+start "" https://nodejs.org
+pause
+exit /b 1
+:nogit
+echo Git for Windows is not installed. Claude Code needs it on Windows.
+echo Download it from https://git-scm.com/downloads/win, install it,
+echo then double-click this file again.
+start "" https://git-scm.com/downloads/win
+pause
+exit /b 1
+:noinstall
+echo Install Claude Code yourself: https://code.claude.com/docs/en/setup
+echo Then double-click this file again.
+pause
+exit /b 1
+:installfail
+echo The install did not finish. Close this window and double-click this file again.
+echo If it still fails, see https://code.claude.com/docs/en/setup
+pause
+exit /b 1
+`.replace(/\r?\n/g,'\r\n');
+const CMD=`#!/bin/bash
+cd "$(dirname "$0")" || exit 1
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+pause(){ read -n1 -r -p "Press any key to close this window." ; echo; }
+echo
+echo "  Website build kit"
+echo "  ================="
+echo
+if ! command -v node >/dev/null 2>&1; then
+  echo "Node.js is not installed. Download the LTS version from"
+  echo "https://nodejs.org and run the installer, then double-click this file again."
+  open "https://nodejs.org"; pause; exit 1
+fi
+if ! command -v claude >/dev/null 2>&1; then
+  read -r -p "Claude Code is not installed yet. Install it now? [y/N] " a
+  if [[ "$a" =~ ^[Yy] ]]; then
+    curl -fsSL https://claude.ai/install.sh | bash
+    export PATH="$HOME/.local/bin:$PATH"
+  fi
+  if ! command -v claude >/dev/null 2>&1; then
+    echo "Claude Code is not installed. See https://code.claude.com/docs/en/setup"
+    pause; exit 1
+  fi
+fi
+echo "Starting Claude Code in this folder."
+echo "Sign in if it asks, then approve the steps it proposes."
+echo
+claude "Read CLAUDE.md and follow it to build the website."
+`;
+function kitFiles(){
+  const site=wv('siteName').trim()||'New website';
+  const prev=state.mode;state.mode='plain';const c1=build1();state.mode=prev;
+  const b2=build2({kit:true});const content=wv('content').trim();
+  const claude=`# Website build kit: ${site}
+
+This folder was made with the Skill prompt builder. Your job is to build the website it describes.
+
+## Files
+
+- \`website-build-prompt.md\`: the full brief for the website. Follow it.
+- \`content-prompt.md\`: the research and copywriting brief that produces the page content.
+- \`content/website-content.md\`: the finished page content${content?'.':', once step 1 has been run.'}
+${shots.length?'- `screenshots/`: design references. Look at every one.\n':''}- \`site/\`: where the website goes. Create it.
+
+## Order of work
+
+1. Read \`website-build-prompt.md\` in full.
+2. If \`content/website-content.md\` is missing or empty, do the task in \`content-prompt.md\` first, using web search, and save the complete result there. Then stop and ask me to check the facts before you build.
+3. ${shots.length?'Look at each image in `screenshots/` and open':'Open'} each reference website if you can.
+4. Follow section 8 of \`website-build-prompt.md\`.
+
+## Rules
+
+- Never invent contact details, reviews, licences, prices or statistics. Use clearly marked placeholders.
+- Do not copy text, logos, photos or code from the reference websites.
+- Keep all work inside this folder.
+`;
+  const readme=`# ${site}: website build kit
+
+## Start
+
+- **Windows:** double-click \`Start Engine.bat\`.
+- **Mac:** double-click \`Start Engine.command\`. The first time, macOS may block it because it was downloaded. Right-click it and choose Open, or go to System Settings > Privacy & Security and click Open Anyway.
+
+The script checks for Node.js${''} (and Git on Windows), offers to install Claude Code if it is missing, then starts Claude Code in this folder with the instruction to read \`CLAUDE.md\`.
+
+You need a Claude account that includes Claude Code (Pro, Max, Team or Enterprise) or an Anthropic Console account. Claude Code asks you to sign in the first time.
+
+## Without the script
+
+Open a terminal in this folder and run:
+
+    claude "Read CLAUDE.md and follow it to build the website."
+
+## What you get
+
+- \`site/\`: the finished website, with \`DESIGN-PLAN.md\`, \`README.md\` (how to deploy it) and \`TODO.md\` (placeholders to fill in).
+- \`content/website-content.md\`: the page content, if Claude Code had to write it.
+
+## Deploy on Vercel
+
+Push the \`site/\` folder to a GitHub repository and import it in Vercel. \`site/README.md\` has the exact steps for the code that was built.
+`;
+  const f=[['README.md',readme],['CLAUDE.md',claude],['AGENTS.md','# Instructions\n\nRead `CLAUDE.md`. The same instructions apply to any coding agent working in this folder.\n'],
+    ['website-build-prompt.md',b2.plain],['content-prompt.md',c1.plain],['Start Engine.bat',BAT],['Start Engine.command',CMD,0o755]];
+  if(content)f.push(['content/website-content.md',content+'\n']);
+  return {site,f};
+}
+$('kit').addEventListener('click',async()=>{
+  if(!window.JSZip){toast('Zip support failed to load. Reload the page and try again.');return}
+  const {site,f}=kitFiles(),dir=(slugify(site)||'website')+'-build-kit/',z=new JSZip();
+  for(const [n,d,mode] of f)z.file(dir+n,d,mode?{unixPermissions:mode}:{unixPermissions:0o644});
+  shots.forEach((s,i)=>z.file(dir+'screenshots/'+shotName(s,i),s.file,{unixPermissions:0o644}));
+  const blob=await z.generateAsync({type:'blob',platform:'UNIX'});
+  saveFile(dir.slice(0,-1)+'.zip',blob);
+});
+if(!window.claude?.use)$('dl').hidden=false;
+window.claude?.use?.('downloads').then(d=>{if(!d)return;dlApi=d;$('dl').hidden=false}).catch(()=>{});
 
 // ---------- boot ----------
 function start(d){
@@ -961,7 +1449,8 @@ function start(d){
     else{const old=JSON.parse(localStorage.getItem('roofprompt-draft'));if(old){const{mode,slug,...rest}=old;state.vals.roofing=rest;state.mode=mode||'skill';if(slug)state.slugs.roofing=slug}}}catch(e){}
   if(d&&d.state)state={...state,...d.state};
   if(!skills().some(s=>s.id===state.sel))state.sel='roofing';
-  renderSelect();renderFields();
+  if(state.step!==2)state.step=1;
+  renderSelect();renderFields();showStep(state.step);
 }
 window.claude?.hot?.snapshot?.(()=>({state}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
